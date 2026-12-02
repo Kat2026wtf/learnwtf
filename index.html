@@ -1,170 +1,446 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>learnWTF Studio</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
-<style>
-:root{--r:#e10600;--k:#0a0a0a;--w:#fff;--g:#1c1c1c}*{box-sizing:border-box}
-body{margin:0;background:var(--k);color:var(--w);font:15px Inter,system-ui,sans-serif}
-h1,h2,h3,.logo,button,nav a{font-family:'Archivo Black',Impact,sans-serif;text-transform:uppercase}
-header{padding:14px 20px;border-bottom:3px solid var(--r);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.logo{font-size:28px}.logo b{color:var(--r)}nav{display:flex;gap:6px;flex-wrap:wrap}
-nav a{padding:8px 12px;border:2px solid #333;cursor:pointer;font-size:12px}nav a.on{background:var(--r);border-color:var(--r)}
-main{padding:20px;max-width:1100px;margin:auto}.tab{display:none}.tab.on{display:block}
-button{background:var(--r);color:#fff;border:0;padding:9px 14px;cursor:pointer;font-size:12px}button:hover{background:#fff;color:var(--r)}
-input,select,textarea{background:var(--g);color:#fff;border:1px solid #444;padding:8px;width:100%;font:inherit;margin:4px 0}
-input[type=checkbox]{width:auto}.card{background:var(--g);border-left:4px solid var(--r);padding:12px;margin:10px 0}
-.row{display:flex;gap:8px;align-items:center;padding:3px 0}.row a{flex:1;color:#fff}.m{color:#999}.s{color:var(--r);font-size:22px;font-family:'Archivo Black'}
-h2{border-bottom:2px solid var(--r);padding-bottom:6px}h3 small{color:var(--r)}a{color:var(--r);cursor:pointer}
-video,img,canvas{max-width:100%}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-#st{position:sticky;top:0;background:var(--r);padding:4px 12px;font-size:13px;z-index:9}dialog{background:#111;color:#fff;border:3px solid var(--r);max-width:800px;width:92%}
-pre{white-space:pre-wrap;max-height:50vh;overflow:auto}.chip{display:inline-block;margin:3px;background:#222;border:1px solid var(--r)}
-details{margin:8px 20px}summary{cursor:pointer;color:var(--r)}.done{text-decoration:line-through;color:#777}
-</style></head><body>
-<div id="st">Ready — add your API key in ⚙ Settings.</div>
-<header><div class="logo">learn<b>WTF</b> studio</div><nav id="nav"></nav></header>
-<details><summary>⚙ Settings (saved only in this browser)</summary><div class="grid" id="set"></div>
-<p class="m">Works with any OpenAI-compatible API: change Base URL + model names. Key is never uploaded anywhere except that API.</p></details>
-<main>
-<section class="tab" id="t0"><h2>1 · Library &amp; Knowledge Base</h2>
-<input type="file" id="fi" multiple onchange="up(this.files)"><p class="m">Auto-sorted by type, auto-renamed from content. Click a name to preview. ☑ = part of the chatbot's knowledge.</p>
-<div id="flist"></div><h3>Ask your library</h3><div id="ch" class="card m">Ask anything about your files…</div>
-<input id="q" placeholder="Ask the knowledge base…" onkeydown="if(event.key=='Enter')ask()"><button onclick="ask()">Ask</button></section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnWTF // AI Content & Media Command Center</title>
+  <style>
+    :root {
+      --bg-black: #09090b;
+      --panel-black: #121216;
+      --card-black: #18181d;
+      --border-dark: #27272f;
+      --wtf-red: #e50914;
+      --wtf-red-hover: #ff1a25;
+      --wtf-red-glow: rgba(229, 9, 20, 0.25);
+      --pure-white: #ffffff;
+      --muted-gray: #a1a1aa;
+    }
 
-<section class="tab" id="t1"><h2>2 · Social Suite</h2>
-<select id="vsel"></select><input type="file" id="vf" accept="video/*,audio/*">
-<select id="fit"><option value="1">9:16 — full frame with blurred background</option><option value="0">9:16 — center crop (fills screen)</option></select>
-<button onclick="runV()">Analyze: remove silence + find reels</button><p class="m">Max 2 hrs. Keep this tab open &amp; in front while rendering (reels render in real time).</p>
-<div id="lf"></div><div id="cl" class="grid"></div></section>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-<section class="tab" id="t2"><h2>3 · Content Ideas</h2>
-<textarea id="an" rows="5" placeholder="Paste your analytics (top posts, audience age/gender/location, best times…) or upload a CSV/XLSX/PDF/screenshot below"></textarea>
-<input type="file" id="anf" onchange="anUp(this.files[0])">
-<div>Platforms: <label><input class="pl" type="checkbox" value="Facebook" checked> Facebook</label> <label><input class="pl" type="checkbox" value="Instagram" checked> Instagram</label> <label><input class="pl" type="checkbox" value="YouTube" checked> YouTube</label> <label><input class="pl" type="checkbox" value="LinkedIn" checked> LinkedIn</label> <label><input class="pl" type="checkbox" value="TikTok" checked> TikTok</label></div>
-<button onclick="ideas()">Generate ideas</button><div id="id"></div></section>
+    body {
+      background-color: var(--bg-black);
+      color: var(--pure-white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-<section class="tab" id="t3"><h2>4 · To-Do (weekly email)</h2>
-<div class="row"><input id="ti" placeholder="Add a task" onkeydown="if(event.key=='Enter')addM()"><button onclick="addM()">Add</button></div>
-<div id="tl"></div><button onclick="mail().then(()=>log('Sent ✔')).catch(e=>log(e.message))">Email it to me now</button>
-<p class="m">Auto-sends weekly whenever this page is opened and 7+ days have passed (needs free EmailJS keys in Settings; otherwise opens your mail app). A static page can't send while closed.</p></section>
+    /* Header & Brand */
+    header {
+      background: var(--panel-black);
+      border-bottom: 2px solid var(--wtf-red);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
 
-<section class="tab" id="t4"><h2>5 · Image Studio</h2>
-<select id="mode"><option value="meme">Memes</option><option value="fin">Simple finance illustrations / graphics</option><option value="brand">Consistent WTF brand piece</option></select>
-<textarea id="brief" rows="3" placeholder="Describe the idea (or pick one from your library below)"></textarea>
-<label><input type="checkbox" id="badge" checked> learnWTF brand badge</label>
-<button onclick="gen()">Generate</button> <button onclick="libIdeas()">Ideas from my library</button><div id="ci"></div><div id="out"></div></section>
-</main><dialog id="modal"><button onclick="modal.close()">Close</button><div id="mb"></div></dialog>
-<script>
-const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),log=m=>$('#st').textContent=m;
-const S=JSON.parse(localStorage.wtf||'{}'),sv=()=>localStorage.wtf=JSON.stringify(S);
-const BRAND=`You are the expert social media content creator and creative director for learnWTF, a money-education brand: smart finance lessons with irreverent, sarcastic, R-rated-style attitude (cheeky, "wtf", "damn", "hell" are fine). Never sexual, explicit, hateful or inappropriate. Not financial advice. Brand colors: red (emphasis), black, white. `;
-[['key','API key (any provider)','password'],['ibase','Image Base URL (optional, else main)'],['ikey','Image API key (optional, else main)','password'],['sbase','Transcription Base URL (optional, else main)'],['skey','Transcription API key (optional, else main)','password'],['base','Base URL (default https://api.openai.com/v1)'],['chat','Chat model (gpt-4o-mini)'],['img','Image model (gpt-image-1)'],['stt','Transcribe model (whisper-1)'],['niche','Brand / niche'],['aud','Your suggested target audience'],['ejs','EmailJS service ID'],['ejt','EmailJS template ID'],['ejk','EmailJS public key'],['to','Your email']].forEach(([k,p,t])=>{const i=document.createElement('input');i.placeholder=p;i.id='s_'+k;i.type=t||'text';i.value=S[k]||'';i.oninput=()=>{S[k]=i.value;sv()};$('#set').append(i)});
-const PR={OpenAI:{base:'https://api.openai.com/v1',chat:'gpt-4o-mini',img:'gpt-image-1',stt:'whisper-1'},'Google Gemini (chat + images)':{base:'https://generativelanguage.googleapis.com/v1beta/openai',chat:'gemini-2.0-flash',img:'imagen-3.0-generate-002'},'Groq (transcription only, free tier)':{sbase:'https://api.groq.com/openai/v1',stt:'whisper-large-v3'},OpenRouter:{base:'https://openrouter.ai/api/v1',chat:'openai/gpt-4o-mini'}};
-const ps=document.createElement('select');ps.innerHTML='<option value="">Quick-fill a provider preset…</option>'+Object.keys(PR).map(k=>`<option>${k}</option>`).join('');
-ps.onchange=()=>{Object.entries(PR[ps.value]||{}).forEach(([k,v])=>{S[k]=v;$('#s_'+k).value=v});sv()};$('#set').prepend(ps);
-['Library','Social Suite','Ideas','To-Do','Image Studio'].forEach((n,i)=>{const a=document.createElement('a');a.textContent=`${i+1} ${n}`;a.onclick=()=>show(i);a.id='n'+i;$('#nav').append(a)});
-const show=i=>{document.querySelectorAll('.tab,nav a').forEach(e=>e.classList.remove('on'));$('#t'+i).classList.add('on');$('#n'+i).classList.add('on');if(i==3)drawT()};show(0);
-const A=async(p,b,form)=>{const w=p.startsWith('/images')?'i':p.startsWith('/audio')?'s':'',r=await fetch((S[w+'base']||S.base||'https://api.openai.com/v1').replace(/\/$/,'')+p,{method:'POST',headers:{Authorization:'Bearer '+(S[w+'key']||S.key),...(form?{}:{'Content-Type':'application/json'})},body:form||JSON.stringify(b)}),j=await r.json();if(!r.ok)throw Error(j.error?.message||r.status);return j};
-const chat=async(sys,usr,json)=>{const j=await A('/chat/completions',{model:S.chat||'gpt-4o-mini',messages:[{role:'system',content:BRAND+sys},...(Array.isArray(usr)?usr:[{role:'user',content:usr}])],...(json?{response_format:{type:'json_object'}}:{})}),t=j.choices[0].message.content;return json?JSON.parse(t):t};
-const idb=new Promise(r=>{const q=indexedDB.open('wtf',1);q.onupgradeneeded=()=>q.result.createObjectStore('f',{keyPath:'id'});q.onsuccess=()=>r(q.result)});
-const tx=async(m,f)=>{const d=await idb;return new Promise(r=>{const q=f(d.transaction('f',m).objectStore('f'));q.onsuccess=()=>r(q.result)})};
-const dbAll=()=>tx('readonly',s=>s.getAll()),dbPut=o=>tx('readwrite',s=>s.put(o)),dbDel=i=>tx('readwrite',s=>s.delete(i));
-/* ---------- TO-DO ---------- */
-let T=JSON.parse(localStorage.wtfT||'[]');const saveT=()=>localStorage.wtfT=JSON.stringify(T);
-const addT=(text,src)=>{if(!T.some(t=>t.text==text)){T.push({id:Date.now()+Math.random(),text,src,done:0});saveT()}};
-const addM=()=>{if($('#ti').value){addT($('#ti').value,'manual');$('#ti').value='';drawT()}};
-const drawT=()=>$('#tl').innerHTML=T.map(t=>`<div class="row"><input type=checkbox ${t.done?'checked':''} onchange="T.find(x=>x.id==${t.id}).done^=1;saveT();drawT()"><span class="${t.done?'done':''}" style="flex:1">${esc(t.text)} <small class=m>(${t.src})</small></span><button onclick="T=T.filter(x=>x.id!=${t.id});saveT();drawT()">✕</button></div>`).join('')||'<p class=m>Nothing yet.</p>';
-async function mail(){const body=T.filter(t=>!t.done).map(t=>'☐ '+t.text).join('\n')||'Nothing pending 🎉';
- if(!S.ejs){location.href=`mailto:${S.to||''}?subject=${encodeURIComponent('learnWTF weekly to-do')}&body=${encodeURIComponent(body)}`;return}
- const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:S.ejs,template_id:S.ejt,user_id:S.ejk,template_params:{to_email:S.to,subject:'learnWTF weekly to-do',message:body}})});
- if(!r.ok)throw Error(await r.text());localStorage.wtfL=Date.now()}
-if(S.ejs&&Date.now()-(+localStorage.wtfL||0)>6048e5)mail().catch(()=>0);
-/* ---------- LIBRARY ---------- */
-let F=[],H=[];pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-const ext=f=>f.name.split('.').pop().toLowerCase();
-const cat=f=>f.type.startsWith('video')?'Video':f.type.startsWith('image')?'Images':f.type.startsWith('audio')?'Audio':/^(pdf|docx?|txt|md|rtf|html)$/.test(ext(f))?'Documents':/^(xlsx?|csv|json)$/.test(ext(f))?'Data':'Other';
-const b64=f=>new Promise(r=>{const x=new FileReader;x.onload=()=>r(x.result);x.readAsDataURL(f)});
-async function extract(f){const e=ext(f);
- if(/^(txt|md|csv|json|html|rtf)$/.test(e))return f.text();
- if(e=='pdf'){const p=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let s='';for(let i=1;i<=Math.min(p.numPages,40);i++)s+=(await(await p.getPage(i)).getTextContent()).items.map(x=>x.str).join(' ')+'\n';return s}
- if(e=='docx')return(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value;
- if(/^xlsx?$/.test(e)){const w=XLSX.read(await f.arrayBuffer());return w.SheetNames.map(n=>n+'\n'+XLSX.utils.sheet_to_csv(w.Sheets[n])).join('\n')}
- if(f.type.startsWith('image'))return chat('Describe this image in detail, including any visible text or numbers.',[{role:'user',content:[{type:'text',text:'Describe.'},{type:'image_url',image_url:{url:await b64(f)}}]}]);
- if(f.type.startsWith('audio')&&f.size<25e6){const fd=new FormData;fd.append('file',f);fd.append('model',S.stt||'whisper-1');return(await A('/audio/transcriptions',0,fd)).text}
- return''}
-async function up(files){for(const f of files){const o={id:crypto.randomUUID(),name:f.name,cat:cat(f),blob:f,text:'',kb:1};log('Reading '+f.name+'…');
- try{o.text=await extract(f);if(o.text.trim()){const n=await chat('Return JSON {"name":"concise descriptive file title, max 6 words, no extension"}','Original name: '+f.name+'\nContent:\n'+o.text.slice(0,3000),1);o.name=n.name.replace(/[\\/:*?"<>|]/g,'')+'.'+ext(f)}}catch(e){log(e.message)}
- await dbPut(o);addT(`Use "${o.name}" in a post`,'upload')}log('Library updated ✔');loadF()}
-async function loadF(){F=await dbAll();const g={};F.forEach(f=>(g[f.cat]??=[]).push(f));
- $('#flist').innerHTML=Object.keys(g).sort().map(c=>`<h3>${c} <small>${g[c].length}</small></h3>`+g[c].map(f=>`<div class=row><input type=checkbox ${f.kb?'checked':''} onchange="tog('${f.id}')"><a onclick="prev('${f.id}')">${esc(f.name)}</a><button onclick="dbDel('${f.id}').then(loadF)">✕</button></div>`).join('')).join('')||'<p class=m>No files yet.</p>';
- $('#vsel').innerHTML='<option value="">— pick a video from your library, or upload below —</option>'+F.filter(f=>f.cat=='Video').map(f=>`<option value="${f.id}">${esc(f.name)}</option>`)}
-const tog=id=>{const f=F.find(x=>x.id==id);f.kb^=1;dbPut(f)};
-function prev(id){const f=F.find(x=>x.id==id),u=URL.createObjectURL(f.blob);
- const b=f.cat=='Images'?`<img src="${u}">`:f.cat=='Video'?`<video src="${u}" controls></video>`:f.cat=='Audio'?`<audio src="${u}" controls></audio>`:ext(f)=='pdf'?`<iframe src="${u}" style="width:100%;height:50vh"></iframe>`:'';
- $('#mb').innerHTML=`<h2>${esc(f.name)}</h2>${b}<pre>${esc((f.text||'(no text extracted)').slice(0,20000))}</pre>`;modal.showModal()}
-function kb(q){const fs=F.filter(f=>f.kb&&f.text);if(fs.reduce((a,f)=>a+f.text.length,0)<6e4)return fs.map(f=>`## ${f.name}\n${f.text}`).join('\n');
- const qs=q.toLowerCase().match(/\w{4,}/g)||[],ch=[];fs.forEach(f=>{for(let i=0;i<f.text.length;i+=1500){const c=f.text.slice(i,i+1500),l=c.toLowerCase();ch.push([qs.reduce((s,w)=>s+l.split(w).length-1,0),`## ${f.name}\n${c}`])}});return ch.sort((a,b)=>b[0]-a[0]).slice(0,12).map(c=>c[1]).join('\n')}
-async function ask(){const q=$('#q').value;if(!q)return;$('#q').value='';H.push({role:'user',content:q});$('#ch').innerHTML+=`<p><b>You:</b> ${esc(q)}</p>`;
- try{const a=await chat('Answer using ONLY this knowledge base; say so if the answer is not in it.\n'+kb(q),H.slice(-10));H.push({role:'assistant',content:a});$('#ch').innerHTML+=`<p><b style="color:#e10600">WTF:</b> ${esc(a).replace(/\n/g,'<br>')}</p>`}catch(e){log(e.message)}}
-/* ---------- SOCIAL SUITE ---------- */
-let V={},ff;const fmt=s=>new Date(s*1e3).toISOString().substr(11,8);
-async function runV(){try{let f=$('#vf').files[0]||F.find(x=>x.id==$('#vsel').value)?.blob;if(!f)return log('Pick or upload a video first.');
- const u=URL.createObjectURL(f),v=document.createElement('video');v.src=u;await new Promise(r=>v.onloadedmetadata=r);const d=v.duration;if(d>7260)return log('Max length is 2 hours.');
- V={file:f,url:u,dur:d,sil:[],words:[],segs:[]};log('Loading audio engine…');
- if(!ff){ff=FFmpeg.createFFmpeg({corePath:'https://unpkg.com/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js'});await ff.load()}
- let st=0;ff.setLogger(({message:m})=>{let x;if(x=m.match(/silence_start: ([\d.]+)/))st=+x[1];if(x=m.match(/silence_end: ([\d.]+)/))V.sil.push([st,+x[1]])});
- log('Detecting silences + extracting audio (slow for long videos)…');ff.FS('writeFile','in',await FFmpeg.fetchFile(f));
- await ff.run('-i','in','-vn','-ac','1','-ar','16000','-af','silencedetect=n=-32dB:d=0.7','-c:a','libmp3lame','-b:a','32k','-f','segment','-segment_time','600','-reset_timestamps','1','s%03d.mp3');ff.FS('unlink','in');
- const parts=ff.FS('readdir','/').filter(n=>/^s\d+\.mp3$/.test(n)).sort();
- for(const[i,n]of parts.entries()){log(`Transcribing ${i+1}/${parts.length}…`);const fd=new FormData;fd.append('file',new Blob([ff.FS('readFile',n)],{type:'audio/mpeg'}),n);fd.append('model',S.stt||'whisper-1');fd.append('response_format','verbose_json');fd.append('timestamp_granularities[]','word');fd.append('timestamp_granularities[]','segment');
-  const j=await A('/audio/transcriptions',0,fd),o=i*600;(j.words||[]).forEach(w=>V.words.push({w:w.word,s:w.start+o,e:w.end+o}));(j.segments||[]).forEach(s=>V.segs.push({t:s.text,s:s.start+o}));ff.FS('unlink',n)}
- const n=d>3600?10:d>1800?5:d>900?4:3;log('Scoring virality & picking reels…');
- const tr=V.segs.map(s=>`[${Math.round(s.s)}] ${s.t.trim()}`).join('\n').slice(0,300000);
- const r=await chat(`Return JSON {"longform":{"title":"","description":"","chapters":[{"t":seconds,"title":""}]},"reels":[{"start":seconds,"end":seconds,"title":"","hook":"","score":0-100 virality,"why":"","caption":"","hashtags":[""],"best_times":["Day h:mm AM/PM"]}]}. Exactly ${n} reels, 25-60s each, self-contained with a strong hook, non-overlapping, ordered by score. Use the transcript's second markers. Audience: ${S.aud||'general'}.`,`Video length ${Math.round(d)}s\n${tr}`,1);
- V.lf=r.longform;V.clips=r.reels.sort((a,b)=>b.score-a.score);V.clips.forEach(c=>addT(`Post reel "${c.title}" — ${c.best_times?.[0]||''}`,'reel'));drawV();log('Done ✔ — render each reel to preview.')}catch(e){log('Error: '+e.message)}}
-function drawV(){const cut=t=>t-V.sil.filter(s=>s[1]<=t).reduce((a,s)=>a+s[1]-s[0],0),l=V.lf||{};
- $('#lf').innerHTML=`<div class=card><h3>Long-form (silence-trimmed: ${fmt(V.dur-V.sil.reduce((a,s)=>a+s[1]-s[0],0))} of ${fmt(V.dur)})</h3><b>${esc(l.title||'')}</b><p>${esc(l.description||'')}</p><pre>${(l.chapters||[]).map(c=>fmt(cut(c.t))+' '+c.title).join('\n')}</pre><button onclick="lfPrev()">Preview silence-skipped long form</button><video id=lv controls style="width:100%;display:none"></video></div>`;
- $('#cl').innerHTML=V.clips.map((c,i)=>`<div class=card><span class=s>${c.score}</span> <b>${esc(c.title)}</b><p class=m>${fmt(c.start)}–${fmt(c.end)} · ${esc(c.why)}</p><p><b>Hook:</b> ${esc(c.hook)}</p><p>${esc(c.caption)}</p><p style="color:#e10600">${(c.hashtags||[]).map(h=>'#'+h.replace('#','')).join(' ')}</p><p class=m>Best times: ${esc((c.best_times||[]).join(' · '))}</p>
- <button onclick="rend(${i})">Render 9:16 + captions</button><div id="pv${i}"></div><textarea id="sg${i}" rows=2 placeholder="Suggest an edit (e.g. start later, punchier caption, more sarcastic)…"></textarea><button onclick="rev(${i})">Apply suggestion</button></div>`).join('')}
-function lfPrev(){const v=$('#lv');v.style.display='block';v.src=V.url;v.ontimeupdate=()=>{const s=V.sil.find(s=>v.currentTime>=s[0]+.15&&v.currentTime<s[1]-.15);if(s&&!v.seeking)v.currentTime=s[1]-.15};v.play()}
-async function rev(i){const c=V.clips[i],sg=$('#sg'+i).value;if(!sg)return;log('Revising…');try{const ctx=V.segs.filter(s=>s.s>c.start-60&&s.s<c.end+60).map(s=>`[${Math.round(s.s)}] ${s.t}`).join('\n');
- V.clips[i]={...c,...await chat('Revise this reel per the suggestion. Return the full JSON object with the same keys (start,end,title,hook,score,why,caption,hashtags,best_times).',`Reel: ${JSON.stringify(c)}\nSuggestion: ${sg}\nTranscript near it:\n${ctx}`,1)};drawV();log('Revised ✔ — re-render to preview.')}catch(e){log(e.message)}}
-async function rend(i){const c=V.clips[i],box=$('#pv'+i);try{const v=document.createElement('video');v.src=V.url;await new Promise(r=>v.onloadedmetadata=r);
- const W=720,H=1280,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),ac=new AudioContext,src=ac.createMediaElementSource(v),dst=ac.createMediaStreamDestination();src.connect(dst);
- const st=cv.captureStream(30);dst.stream.getAudioTracks().forEach(t=>st.addTrack(t));
- const mime=['video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)),rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:5e6}),ch=[];rec.ondataavailable=e=>ch.push(e.data);
- const sil=V.sil.filter(s=>s[1]>c.start&&s[0]<c.end),ws=V.words.filter(w=>w.e>c.start&&w.s<c.end),fit=$('#fit').value=='1',vw=v.videoWidth,vh=v.videoHeight;
- await new Promise(r=>{v.onseeked=r;v.currentTime=c.start});rec.start();await ac.resume();v.play();
- await new Promise(done=>{const f=()=>{const t=v.currentTime,s=sil.find(s=>t>=s[0]+.15&&t<s[1]-.15);if(s&&!v.seeking)v.currentTime=s[1]-.15;
-  x.fillStyle='#000';x.fillRect(0,0,W,H);const k=Math.max(W/vw,H/vh);
-  if(fit){if('filter'in x)x.filter='blur(25px)';x.drawImage(v,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k);x.filter='none';const q=W/vw;x.drawImage(v,0,(H-vh*q)/2,W,vh*q)}else x.drawImage(v,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k);
-  const i=ws.findIndex(w=>t>=w.s&&t<=w.e+.25);if(i>=0){const g=ws.slice(i-i%3,i-i%3+3);x.font='54px "Archivo Black",Impact';const wd=g.map(w=>x.measureText(w.w.toUpperCase()+' ').width);let px=(W-wd.reduce((a,b)=>a+b))/2;
-   g.forEach((w,j)=>{x.lineWidth=9;x.strokeStyle='#000';x.strokeText(w.w.toUpperCase(),px,H*.74);x.fillStyle=w==ws[i]?'#e10600':'#fff';x.fillText(w.w.toUpperCase(),px,H*.74);px+=wd[j]})}
-  x.fillStyle='#e10600';x.fillRect(0,H-12,W*Math.min(1,(t-c.start)/(c.end-c.start)),12);
-  if(t>=c.end||v.ended)return done();log(`Rendering reel ${i+1}: ${Math.round(100*(t-c.start)/(c.end-c.start))}%`);requestAnimationFrame(f)};f()});
- v.pause();const p=new Promise(r=>rec.onstop=r);rec.stop();await p;const b=new Blob(ch,{type:mime}),u=URL.createObjectURL(b);
- box.innerHTML=`<video src="${u}" controls style="width:100%;max-height:70vh"></video><a href="${u}" download="reel-${i+1}.${mime.includes('mp4')?'mp4':'webm'}"><button>Download</button></a>`;log('Reel ready ✔')}catch(e){log(e.message)}}
-/* ---------- IDEAS ---------- */
-async function anUp(f){log('Reading analytics…');$('#an').value+='\n'+await extract(f);log('Loaded ✔')}
-async function ideas(){try{log('Thinking like a director…');const pl=[...document.querySelectorAll('.pl:checked')].map(x=>x.value);
- const r=await chat(`Return JSON {"audience":{"suggested":"","actual":"based on the analytics","gap":"what to change"},"ideas":{"<Platform>":[{"title":"","format":"","hook":"","shoot":"exactly what to film next"}]},"shoot_next":[""]}. 4 ideas per platform using each platform's native formats; shoot_next = top 5 things to shoot.`,`Platforms: ${pl}\nNiche: ${S.niche}\nHer suggested audience: ${S.aud}\nAnalytics:\n${$('#an').value}\nLibrary:\n${kb('content ideas').slice(0,30000)}`,1);
- const a=r.audience||{};$('#id').innerHTML=`<div class=card><h3>Audience</h3><p><b>Suggested:</b> ${esc(a.suggested||'')}</p><p><b>Actual:</b> ${esc(a.actual||'')}</p><p><b>Gap:</b> ${esc(a.gap||'')}</p></div><div class=card><h3>Shoot next</h3>${(r.shoot_next||[]).map(s=>chk('Shoot: '+s)).join('')}</div>`+
- Object.entries(r.ideas||{}).map(([p,l])=>`<h3>${p}</h3>`+l.map(i=>`<div class=card>${chk(`[${p}] ${i.title}`,`<b>${esc(i.title)}</b>`)}<p class=m>${esc(i.format)} · Hook: ${esc(i.hook)}</p><p>🎬 ${esc(i.shoot)}</p></div>`).join('')).join('');log('Ideas ready ✔ — check the ones you want on your to-do.')}catch(e){log(e.message)}}
-const chk=(t,l)=>`<label class=row><input type=checkbox onchange="this.checked&&addT(${esc(JSON.stringify(t)).replace(/"/g,'&quot;')},'idea')"> ${l||esc(t)}</label>`;
-/* ---------- IMAGE STUDIO ---------- */
-const STY={meme:'a funny meme-style scene with expressive characters or objects',fin:'a clean, simple illustration/infographic that explains a finance concept with minimal icons',brand:'a bold, consistent brand poster graphic'};
-async function libIdeas(){try{log('Mining your library…');const r=await chat('Return JSON {"ideas":[{"mode":"meme|fin|brand","brief":""}]} with 6 punchy image ideas.',kb('money finance tips').slice(0,20000)||'No library yet: use general personal-finance topics.',1);
- $('#ci').innerHTML=r.ideas.map(i=>`<button class=chip onclick="mode.value='${i.mode}';brief.value=this.dataset.b" data-b="${esc(i.brief).replace(/"/g,'&quot;')}">${esc(i.brief.slice(0,50))}…</button>`).join('');log('Pick an idea ✔')}catch(e){log(e.message)}}
-const wrap=(x,t,m)=>{const o=[];let l='';t.split(' ').forEach(w=>{if(x.measureText(l+w).width>m){o.push(l);l=''}l+=w+' '});l&&o.push(l);return o};
-async function gen(){try{const m=$('#mode').value;log('Writing concept…');
- const p=await chat(`Return JSON {"image_prompt":"","top":"","bottom":"","caption":"","hashtags":[""]}. image_prompt describes ${STY[m]} and must contain NO text or letters. For memes top/bottom are short funny meme lines (edgy, safe). For other modes put a headline (max 8 words) in bottom and leave top empty.`,`Brief: ${$('#brief').value}\nLibrary:\n${kb($('#brief').value).slice(0,6000)}`,1);
- log('Generating image…');const j=await A('/images/generations',{model:S.img||'gpt-image-1',prompt:p.image_prompt+'. STRICT palette: red #e10600, black and white only. Bold flat graphic style. No text or letters.',size:'1024x1024',n:1,...(/gpt-image/.test(S.img||'gpt-image-1')?{}:{response_format:'b64_json'})}),d=j.data[0];
- const im=new Image;im.crossOrigin='anonymous';im.src=d.b64_json?'data:image/png;base64,'+d.b64_json:d.url;await im.decode();
- const cv=document.createElement('canvas'),W=cv.width=im.width,H=cv.height=im.height,x=cv.getContext('2d');x.drawImage(im,0,0);x.textAlign='center';const fs=W/12;x.font=`${fs}px "Archivo Black",Impact`;x.lineJoin='round';
- const txt=(t,y0,dir)=>{const L=wrap(x,(t||'').toUpperCase(),W*.92);L.forEach((l,i)=>{const y=dir>0?y0+fs*(i+1):y0-fs*(L.length-1-i);x.lineWidth=fs/5;x.strokeStyle='#000';x.strokeText(l,W/2,y);x.fillStyle=m=='meme'?'#fff':'#fff';x.fillText(l,W/2,y)})};
- if(m=='meme'){txt(p.top,10,1);txt(p.bottom,H-20,-1)}else if(p.bottom){x.fillStyle='#e10600';x.fillRect(0,H-fs*1.9,W,fs*1.9);x.fillStyle='#000';x.fillRect(0,H-fs*1.9-6,W,6);txt(p.bottom,H-fs*1.9+8,1)}
- if($('#badge').checked){x.textAlign='left';x.font=`${fs*.5}px "Archivo Black",Impact`;const a=x.measureText('LEARN').width,b=x.measureText('WTF').width,pd=14;x.fillStyle='#000';x.fillRect(16,16,a+b+pd*3,fs*.5+pd*2);x.fillStyle='#e10600';x.fillRect(16+a+pd*1.5,16,b+pd*1.5,fs*.5+pd*2);x.fillStyle='#fff';x.fillText('LEARN',16+pd,16+fs*.5+pd/2);x.fillText('WTF',16+a+pd*2.2,16+fs*.5+pd/2)}
- $('#out').innerHTML='';$('#out').append(cv);const u=cv.toDataURL('image/png');$('#out').insertAdjacentHTML('beforeend',`<p>${esc(p.caption||'')}</p><p style="color:#e10600">${(p.hashtags||[]).map(h=>'#'+h.replace('#','')).join(' ')}</p><a href="${u}" download="learnwtf.png"><button>Download PNG</button></a>`);log('Image ready ✔')}catch(e){log(e.message)}}
-loadF();drawT();
-</script></body></html>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      background: var(--wtf-red);
+      color: var(--pure-white);
+      font-weight: 900;
+      padding: 0.3rem 0.65rem;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      box-shadow: 0 0 15px var(--wtf-red-glow);
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand span {
+      color: var(--wtf-red);
+    }
+
+    .api-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    input, select, textarea {
+      background: var(--bg-black);
+      border: 1px solid var(--border-dark);
+      color: var(--pure-white);
+      padding: 0.55rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--wtf-red);
+    }
+
+    button {
+      background: var(--wtf-red);
+      color: var(--pure-white);
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    button:hover {
+      background: var(--wtf-red-hover);
+      box-shadow: 0 0 12px var(--wtf-red-glow);
+    }
+
+    button.secondary {
+      background: var(--card-black);
+      border: 1px solid var(--border-dark);
+    }
+
+    button.secondary:hover {
+      border-color: var(--pure-white);
+      background: #222229;
+      box-shadow: none;
+    }
+
+    /* Navigation Tabs */
+    nav {
+      display: flex;
+      background: var(--panel-black);
+      border-bottom: 1px solid var(--border-dark);
+      overflow-x: auto;
+      padding: 0 1.5rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted-gray);
+      border-radius: 0;
+      padding: 1rem 1.4rem;
+      border-bottom: 3px solid transparent;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--pure-white);
+      box-shadow: none;
+    }
+
+    .tab-btn.active {
+      color: var(--pure-white);
+      border-bottom: 3px solid var(--wtf-red);
+      background: rgba(229, 9, 20, 0.08);
+    }
+
+    /* Main Workspace */
+    main {
+      flex: 1;
+      padding: 2rem;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel-black);
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card p.sub {
+      color: var(--muted-gray);
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .red-accent {
+      color: var(--wtf-red);
+    }
+
+    /* Tab 1: File Vault & Chat */
+    .drop-zone {
+      border: 2px dashed var(--wtf-red);
+      background: rgba(229, 9, 20, 0.05);
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 1.25rem;
+    }
+
+    .drop-zone:hover {
+      background: rgba(229, 9, 20, 0.12);
+    }
+
+    .file-group-title {
+      background: var(--card-black);
+      padding: 0.4rem 0.8rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--wtf-red);
+      font-weight: 800;
+      border-left: 3px solid var(--wtf-red);
+      margin: 1rem 0 0.5rem;
+    }
+
+    .file-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.85rem;
+      background: var(--bg-black);
+      border: 1px solid var(--border-dark);
+      border-radius: 6px;
+      margin-bottom: 0.4rem;
+    }
+
+    .file-item span.file-link {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--pure-white);
+      text-decoration: underline;
+      text-decoration-color: var(--wtf-red);
+    }
+
+    .file-item span.file-link:hover {
+      color: var(--wtf-red);
+    }
+
+    .chat-box {
+      height: 360px;
+      overflow-y: auto;
+      background: var(--bg-black);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .msg {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      max-width: 85%;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .msg.user {
+      background: var(--wtf-red);
+      color: var(--pure-white);
+      align-self: flex-end;
+    }
+
+    .msg.ai {
+      background: var(--card-black);
+      border: 1px solid var(--border-dark);
+      align-self: flex-start;
+    }
+
+    /* Tab 2: Video & Reels */
+    .preview-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--bg-black);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    canvas#reelCanvas {
+      background: #000;
+      border: 2px solid var(--wtf-red);
+      border-radius: 8px;
+      max-height: 460px;
+      aspect-ratio: 9 / 16;
+    }
+
+    .reel-card {
+      background: var(--card-black);
+      border: 1px solid var(--border-dark);
+      border-radius: 8px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .virality-badge {
+      background: var(--wtf-red);
+      color: var(--pure-white);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    /* Tab 3: Social Strategy */
+    .platform-tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      background: var(--wtf-red);
+      font-weight: 800;
+      font-size: 0.75rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Tab 4: Image Studio */
+    .generated-img-wrap {
+      margin-top: 1rem;
+      text-align: center;
+      background: var(--bg-black);
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-dark);
+    }
+
+    .generated-img-wrap img {
+      max-width: 100%;
+      max-height: 480px;
+      border: 2px solid var(--wtf-red);
+      border-radius: 6px;
+    }
+
+    /* Tab 5: To-Do & Email */
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      background: var(--bg-black);
+      border: 1px solid var(--border-dark);
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+
+    .todo-item.done span {
+      text-decoration: line-through;
+      color: var(--muted-gray);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--panel-black);
+      border: 2px solid var(--wtf-red);
+      border-radius: 10px;
+      max-width: 750px;
+      width: 100%;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem;
+    }
+
+    .modal-body {
+      overflow-y: auto;
+      background: var(--bg-black);
+      padding: 1rem;
+      border-radius: 6px;
+      margin: 1rem 0;
+      white-space: pre-wrap;
+      font-family: monospace;
+      font-size: 0.85rem;
+      border: 1px solid var(--border-dark);
+    }
+
+    .status-pill {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: #1f1f27;
+      color: var(--muted-gray);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-badge">LEARN WTF</div>
+      <h1>R-RATED CONTENT <span>COMMAND</span></h1>
+    </div>
+    <div class="api-bar">
+      <input type="password" id="apiKeyInput" placeholder="Paste OpenAI API Key (sk-...)" style="width: 260px;" />
+      <select id="modelSelect">
+        <option value="gpt-4o">gpt-4o (Recommended)</option>
