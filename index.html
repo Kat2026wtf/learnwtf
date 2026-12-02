@@ -34,7 +34,7 @@
     }
     .login-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       background: var(--panel);
       border: 2px solid var(--red);
       border-radius: 8px;
@@ -117,7 +117,8 @@
       font-weight: 800;
       cursor: pointer;
     }
-    button.primary:hover { background: var(--red-bright); }
+    button.primary:hover:not(:disabled) { background: var(--red-bright); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     button.ghost {
       background: var(--panel-2);
       color: #fff;
@@ -127,6 +128,7 @@
       cursor: pointer;
       font-weight: 600;
     }
+    button.ghost:hover { border-color: var(--red); }
     .file-link {
       color: var(--red-bright);
       text-decoration: underline;
@@ -168,7 +170,7 @@
       bottom: 14px;
       left: 10px;
       right: 10px;
-      background: rgba(7, 7, 9, 0.86);
+      background: rgba(7, 7, 9, 0.88);
       border-left: 3px solid var(--red);
       padding: 6px 8px;
       font-size: 12px;
@@ -182,6 +184,7 @@
     .msg.ai { background: var(--panel-2); border-left: 3px solid #fff; }
     .todo-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
     .todo-item.done span { text-decoration: line-through; color: var(--muted); }
+    .row-actions { display: flex; gap: 10px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
@@ -193,15 +196,25 @@
         <div class="wtf-badge">WTF</div>
         <div>
           <strong style="font-size:20px;">LEARNWTF STUDIO</strong>
-          <div class="tag">25+ Years Forensic Accounting • R-Rated Financial Truth</div>
+          <div class="tag">25+ Years Forensic Accounting • Direct Financial Truth</div>
         </div>
       </div>
       <p class="tag" style="line-height:1.5; margin-bottom:16px;">
-        Enter your OpenAI API key to start this session. Your key stays strictly in memory for this browser tab and clears automatically when you refresh or close.
+        Paste any Gemini (<code>AQ.</code> / <code>AIza</code>), OpenAI (<code>sk-</code>), or Claude (<code>sk-ant-</code>) API key. Auto-Detect routes it cleanly across all tabs.
       </p>
-      <label class="tag">OpenAI API Key</label>
-      <input type="password" id="sessionApiKeyInput" placeholder="sk-..." autocomplete="off" />
-      <button class="primary" style="width:100%;" onclick="unlockApp()">Enter LearnWTF Studio</button>
+      <label class="tag">API Provider</label>
+      <select id="providerSelect">
+        <option value="auto">Auto-Detect from Key (Recommended)</option>
+        <option value="gemini">Google Gemini (AQ. / AIza)</option>
+        <option value="openai">OpenAI (sk-...)</option>
+        <option value="anthropic">Anthropic (sk-ant-...)</option>
+      </select>
+      <label class="tag">API Key</label>
+      <input type="password" id="sessionApiKeyInput" placeholder="Paste AQ...., AIza..., sk-..., or sk-ant-... key..." autocomplete="off" />
+      <div class="row-actions">
+        <button class="primary" style="flex:1;" onclick="unlockApp()">Enter LearnWTF Studio</button>
+        <button class="ghost" onclick="unlockDemoMode()">Test in Demo Mode</button>
+      </div>
       <div id="loginError" class="accent" style="font-size:13px; margin-top:10px;"></div>
     </div>
   </div>
@@ -213,20 +226,20 @@
         <div class="wtf-badge">WTF</div>
         <div>
           <strong>LEARNWTF</strong>
-          <div class="tag">Forensic Finance • Entrepreneurial Lifestyle • No-BS Edition</div>
+          <div class="tag">Forensic Finance • Entrepreneurial Lifestyle • Straight-Talk Edition</div>
         </div>
       </div>
       <div style="display:flex; align-items:center; gap:10px;">
-        <span class="tag">Session Key Active</span>
+        <span class="tag" id="activeProviderLabel">Provider Active</span>
         <button class="ghost" onclick="logoutSession()">Lock / Clear Key</button>
       </div>
     </header>
 
     <nav id="tabs">
-      <button class="active" data-tab="vault">1. Vault &amp; Forensic Chat</button>
-      <button data-tab="clips">2. Video &amp; 9:16 Reel Suite</button>
-      <button data-tab="strategy">3. Multi-Platform &amp; Shoot Radar</button>
-      <button data-tab="todo">4. Weekly To-Do &amp; Email</button>
+      <button class="active" data-tab="vault">1. Vault & Forensic Chat</button>
+      <button data-tab="clips">2. Video & 9:16 Reel Suite</button>
+      <button data-tab="strategy">3. Multi-Platform & Shoot Radar</button>
+      <button data-tab="todo">4. Weekly To-Do & Email</button>
       <button data-tab="visuals">5. WTF Visual Lab</button>
     </nav>
 
@@ -238,43 +251,43 @@
             <h2>Knowledge Base <span class="accent">Vault</span></h2>
             <p class="tag">Upload files from your computer. Sorted by file type, auto-renamed by content, and shared across all tabs.</p>
             <input type="file" id="vaultFileInput" multiple />
-            <button class="primary" id="uploadBtn" onclick="handleVaultUpload()">Upload &amp; Auto-Rename</button>
+            <button class="primary" id="uploadBtn" onclick="handleVaultUpload()">Upload & Auto-Rename</button>
             <div id="vaultGroups" style="margin-top:16px;"></div>
           </div>
 
           <div class="card">
-            <h2>File <span class="accent">Preview</span> &amp; Forensic Chatbot</h2>
+            <h2>File <span class="accent">Preview</span> & Forensic Chatbot</h2>
             <div id="filePreviewBox" class="msg ai" style="margin-bottom:14px; max-height:190px; overflow-y:auto;">Click any renamed file on the left to inspect its preview.</div>
             <div id="chatBox" class="chat-box"></div>
             <textarea id="chatInput" rows="2" placeholder="Ask LearnWTF about your uploaded docs, red flags, audit traps, or hooks..."></textarea>
-            <button class="primary" onclick="sendVaultChat()">Ask LearnWTF</button>
+            <button class="primary" id="chatBtn" onclick="sendVaultChat()">Ask LearnWTF</button>
           </div>
         </div>
       </section>
 
-      <!-- TAB 2: SOCIAL MEDIA VIDEO SUITE (MAX 2 HRS, SILENCE REMOVAL PLAN, 10/5/3 REELS, 9:16 PREVIEW, EDIT BOX) -->
+      <!-- TAB 2: SOCIAL MEDIA VIDEO SUITE -->
       <section id="clips" class="tab-panel">
         <div class="card">
-          <h2>Social Media <span class="accent">Video &amp; Reel</span> Suite</h2>
-          <p class="tag">Max 2 hrs • Strips dead-air silences • 10 reels (1–2 hr), 5 reels (30–60 min), 3 reels (&lt;15 min) • Virality scored • 9:16 preview &amp; edit box</p>
+          <h2>Social Media <span class="accent">Video & Reel</span> Suite</h2>
+          <p class="tag">Max 2 hrs • Strips dead-air silences • 10 reels (1–2 hr), 5 reels (30–60 min), 3 reels (<15 min) • Virality scored • 9:16 preview & edit box</p>
           <input type="file" id="videoInput" accept="video/*" onchange="onVideoSelected()" />
           <div id="videoMetaInfo" class="tag" style="margin-bottom:10px;"></div>
-          <button class="primary" id="processVideoBtn" onclick="processVideoSuite()">Analyze, Strip Silences &amp; Build 9:16 Reels</button>
+          <button class="primary" id="processVideoBtn" onclick="processVideoSuite()">Analyze, Strip Silences & Build 9:16 Reels</button>
         </div>
         <div id="longFormBox" class="card" style="display:none;"></div>
         <div id="reelsGrid" class="reel-grid"></div>
       </section>
 
-      <!-- TAB 3: CONTENT IDEAS (FB, IG, YT, LINKEDIN, TIKTOK) + SUGGESTED VS ACTUAL AUDIENCE + WHAT TO SHOOT NEXT -->
+      <!-- TAB 3: CONTENT IDEAS + AUDIENCE + WHAT TO SHOOT NEXT -->
       <section id="strategy" class="tab-panel">
         <div class="grid-2">
           <div class="card">
-            <h2>Audience &amp; <span class="accent">Platform</span> Strategy</h2>
+            <h2>Audience & <span class="accent">Platform</span> Strategy</h2>
             <label class="tag">Suggested Target Audience</label>
-            <textarea id="suggestedAudience" rows="2">Founders scaling past $1M, CFOs, operators, and investors tired of guru BS.</textarea>
+            <textarea id="suggestedAudience" rows="2">Founders scaling past $1M, CFOs, operators, and investors tired of bad math and hype.</textarea>
             <label class="tag">Actual Target Audience (From Your Analytics)</label>
-            <textarea id="actualAnalytics" rows="3">28–45 yr old business owners and finance skeptics; highest retention on forensic fraud breakdowns and hidden cash-flow leaks.</textarea>
-            <button class="primary" id="strategyBtn" onclick="generatePlatformStrategy()">Generate Ideas &amp; What to Shoot Next</button>
+            <textarea id="actualAnalytics" rows="3">28–45 yr old business owners and finance learners; highest retention on forensic breakdowns and cash-flow leaks.</textarea>
+            <button class="primary" id="strategyBtn" onclick="generatePlatformStrategy()">Generate Ideas & What to Shoot Next</button>
           </div>
           <div class="card">
             <h3>Suggested vs. <span class="accent">Actual Audience</span></h3>
@@ -286,14 +299,14 @@
         <div id="platformIdeasGrid" class="reel-grid"></div>
       </section>
 
-      <!-- TAB 4: MINI TO-DO LIST + WEEKLY AUTO-EMAIL DIGEST -->
+      <!-- TAB 4: MINI TO-DO LIST + WEEKLY EMAIL DIGEST -->
       <section id="todo" class="tab-panel">
         <div class="card">
-          <h2>Weekly <span class="accent">To-Do List</span> &amp; Email Dispatch</h2>
+          <h2>Weekly <span class="accent">To-Do List</span> & Email Dispatch</h2>
           <p class="tag">Automatically populated from your vault uploads and checked content ideas.</p>
           <label class="tag">Your Email Address for Weekly Digest</label>
           <input type="email" id="founderEmailInput" placeholder="you@learnwtf.com" onchange="saveTodoState()" />
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <div class="row-actions" style="margin-bottom:14px;">
             <button class="primary" onclick="emailWeeklyDigest()">Open Weekly Email Digest</button>
             <button class="ghost" onclick="copyWeeklyDigest()">Copy Weekly Digest</button>
           </div>
@@ -302,19 +315,20 @@
         </div>
       </section>
 
-      <!-- TAB 5: WTF VISUAL LAB (MEMES, FINANCE GRAPHICS, CONSISTENT WTF BRAND IDENTIFIER) -->
+      <!-- TAB 5: WTF VISUAL LAB -->
       <section id="visuals" class="tab-panel">
         <div class="grid-2">
           <div class="card">
             <h2>LearnWTF <span class="accent">Creative Director</span> Lab</h2>
             <label class="tag">Select Visual Format</label>
             <select id="visualMode">
-              <option value="meme">R-Rated Meme</option>
+              <option value="meme">Meme</option>
               <option value="finance_graphic">Simple Illustration / Graphic of Finance Concept</option>
               <option value="wtf_identifier">Consistent WTF Brand Identifier</option>
+              <option value="other">Other (Custom Director Request)</option>
             </select>
             <label class="tag">Concept / Brief (Uses Your Library Automatically)</label>
-            <textarea id="visualPrompt" rows="3" placeholder="e.g., Founder flexing fake EBITDA while payroll bounces on Friday..."></textarea>
+            <textarea id="visualPrompt" rows="3" placeholder="e.g., Founder celebrating revenue growth while ignoring cash flow, or any custom visual idea..."></textarea>
             <button class="primary" id="visualBtn" onclick="generateWtfVisual()">Generate Red / Black / White Visual</button>
           </div>
           <div class="card">
@@ -327,38 +341,95 @@
   </div>
 
   <script>
-    // Ephemeral in-memory key only (cleared on refresh/close)
-    let SESSION_OPENAI_KEY = "";
-    let vaultFiles = JSON.parse(localStorage.getItem("learnwtf_vault") || "[]");
-    let todoItems = JSON.parse(localStorage.getItem("learnwtf_todos") || "[]");
+    // Ephemeral in-memory session state only (cleared on refresh/lock)
+    let SESSION_API_KEY = "";
+    let SESSION_PROVIDER = "gemini";
+    let PROVIDER_SELECTION = "auto";
+    let DEMO_MODE = false;
+
+    let vaultFiles = safeLoad("learnwtf_vault", []);
+    let todoItems = safeLoad("learnwtf_todos", []);
     let selectedVideoUrl = "";
     let selectedVideoDuration = 0;
     let currentReels = [];
 
     const BRAND_SYSTEM_PROMPT = `
-You are the AI brain, forensic accountant, and R-rated social creative director for LearnWTF:
+You are the AI brain, forensic accountant, and social creative director for LearnWTF:
 financial education and entrepreneurial lifestyle founded by a forensic accountant with 25+ years
-of real-world experience exposing cooked books, cash-flow lies, and fake gurus.
-Tone: sharp, R-rated, unapologetic, profanity-friendly where punchy, zero corporate fluff, 100% financially accurate.
+of real-world experience spotting bad numbers, cash-flow traps, and sloppy assumptions.
+Keep her candid, punchy, straight-talking voice (casual terms like "stupid" or "ass" are fine when natural),
+while keeping all content clean enough to publish online across major social platforms.
 `;
+
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeSave(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // Ignore storage quota issues in restricted preview frames
+      }
+    }
+
+    // Detects AQ. and AIza as Gemini, sk-ant- as Anthropic, and sk- as OpenAI
+    function detectProviderFromKey(key) {
+      const k = (key || "").trim();
+      if (k.startsWith("AQ.") || k.startsWith("AIza")) return "gemini";
+      if (k.startsWith("sk-ant-")) return "anthropic";
+      if (k.startsWith("sk-")) return "openai";
+      return "gemini";
+    }
+
+    function resolveProvider(choice, key) {
+      if (choice && choice !== "auto") return choice;
+      return detectProviderFromKey(key);
+    }
 
     function unlockApp() {
       const key = document.getElementById("sessionApiKeyInput").value.trim();
-      if (!key.startsWith("sk-")) {
-        document.getElementById("loginError").textContent = "Enter a valid OpenAI API key starting with sk-";
+      const choice = document.getElementById("providerSelect").value;
+      if (!key) {
+        document.getElementById("loginError").textContent = "Please enter an API key or click Test in Demo Mode.";
         return;
       }
-      SESSION_OPENAI_KEY = key;
+      DEMO_MODE = false;
+      SESSION_API_KEY = key;
+      PROVIDER_SELECTION = choice;
+      SESSION_PROVIDER = resolveProvider(choice, key);
+      enterStudio(`Provider: ${SESSION_PROVIDER.toUpperCase()}`);
       document.getElementById("sessionApiKeyInput").value = "";
+    }
+
+    function unlockDemoMode() {
+      DEMO_MODE = true;
+      SESSION_API_KEY = "demo-session";
+      PROVIDER_SELECTION = "demo";
+      SESSION_PROVIDER = "demo";
+      enterStudio("DEMO MODE (Simulated AI)");
+    }
+
+    function enterStudio(label) {
+      document.getElementById("activeProviderLabel").textContent = label;
+      document.getElementById("loginError").textContent = "";
       document.getElementById("loginGate").style.display = "none";
       document.getElementById("appShell").style.display = "block";
-      document.getElementById("founderEmailInput").value = localStorage.getItem("learnwtf_email") || "";
+      try {
+        document.getElementById("founderEmailInput").value = localStorage.getItem("learnwtf_email") || "";
+      } catch {}
       renderVault();
       renderTodos();
     }
 
     function logoutSession() {
-      SESSION_OPENAI_KEY = "";
+      SESSION_API_KEY = "";
+      DEMO_MODE = false;
       document.getElementById("appShell").style.display = "none";
       document.getElementById("loginGate").style.display = "flex";
     }
@@ -372,25 +443,202 @@ Tone: sharp, R-rated, unapologetic, profanity-friendly where punchy, zero corpor
       });
     });
 
-    async function callOpenAIText(systemPrompt, userPrompt, jsonOutput = false) {
-      const res = await fetch("https://api.openai.com/v1/responses", {
+    function extractJsonString(text) {
+      const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fenced) return fenced[1].trim();
+      const firstBrace = text.indexOf("{");
+      const lastBrace = text.lastIndexOf("}");
+      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+        return text.slice(firstBrace, lastBrace + 1);
+      }
+      return text.trim();
+    }
+
+    function demoResponse(userPrompt, jsonOutput) {
+      if (jsonOutput) {
+        if (userPrompt.includes("slug") && userPrompt.includes("summary")) {
+          return JSON.stringify({
+            slug: "forensic-cash-flow-audit-notes",
+            summary: "Highlights cash burn vs. accrued revenue and flags unverified receivables. Useful source material for straight-talk founder breakdowns."
+          });
+        }
+        if (userPrompt.includes("silenceRemovalNotes") && userPrompt.includes("reels")) {
+          const countMatch = userPrompt.match(/exactly\s+(\d+)\s+9:16/i);
+          const count = countMatch ? Math.min(10, Math.max(1, parseInt(countMatch[1], 10))) : 3;
+          const reels = Array.from({ length: count }, (_, i) => ({
+            index: i + 1,
+            title: `Cash Leak #${i + 1}: Stop Calling IOUs Revenue`,
+            startSec: i * 25 + 5,
+            endSec: i * 25 + 40,
+            viralityScore: 94 - i * 2,
+            viralityWhy: "Immediate forensic callout + high retention hook in the first 3 seconds.",
+            onScreenCaption: `REVENUE ≠ CASH IN THE BANK (#${i + 1})`,
+            socialCaption: "25+ years of forensic accounting taught me one brutal truth: paper profit won't make payroll.",
+            hashtags: ["#LearnWTF", "#ForensicAccounting", "#CashFlow"],
+            bestPostingTime: "Thu 12:00 PM EST"
+          }));
+          return JSON.stringify({
+            longFormTitle: "Forensic Cut — No Dead Air, Pure Numbers",
+            silenceRemovalNotes: "Removed pauses longer than 1.2s and tightened openings for immediate pacing.",
+            reels
+          });
+        }
+        if (userPrompt.includes("audienceGapAnalysis") && userPrompt.includes("whatToShootNext")) {
+          return JSON.stringify({
+            audienceGapAnalysis: "Your core viewers are hands-on operators and learners who stay longest when you show exact red flags rather than generic motivation.",
+            platforms: {
+              Facebook: ["3 balance-sheet myths keeping small businesses broke", "Comment 'AUDIT' for a 5-point cash check"],
+              Instagram: ["9:16 whiteboard callout on fake runway math", "Carousel: 4 signs your bookkeeper missed a red flag"],
+              YouTube: ["25 Years Forensic Accounting: Spotting Cooked Books Early", "Deep dive: Why growing fast still kills cash flow"],
+              LinkedIn: ["What a 25-year forensic CPA checks before backing an operator", "Accrual vs. cash reality check for founders"],
+              TikTok: ["POV: You ask for the cash flow statement and get excuses", "Stop celebrating top-line hype without checking margin"]
+            },
+            whatToShootNext: [
+              { hook: "Show me your net income and I'll show you where the cash went.", format: "60s 9:16 Direct-to-Camera", whyItHits: "Direct challenge drives saves and shares." },
+              { hook: "Three numbers that expose a bad deal in 90 seconds.", format: "90s Breakdown + Red/Black/White Chart", whyItHits: "Matches highest-retention forensic format." }
+            ]
+          });
+        }
+        return JSON.stringify({
+          title: "Tighter Forensic Hook",
+          onScreenCaption: "CHECK THE CASH FIRST",
+          socialCaption: "Updated hook with sharper punch and zero fluff.",
+          hashtags: ["#LearnWTF", "#ForensicFinance"],
+          bestPostingTime: "Wed 11:00 AM EST",
+          viralityScore: 95,
+          viralityWhy: "Tightened opening line increases completion rate."
+        });
+      }
+      return "LearnWTF Forensic Read: Look at cash conversion and verify every assumption on paper before trusting the story. (Running in Demo Mode — enter any API key on login for live model responses.)";
+    }
+
+    async function invokeSingleProvider(provider, apiKey, systemPrompt, finalPrompt, jsonOutput) {
+      if (provider === "gemini") {
+        const headers = {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
+        };
+
+        // Discover active models for this key so deprecated/restricted model IDs do not cause a 404
+        let candidateModels = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"];
+        try {
+          const listRes = await fetch("https://generativelanguage.googleapis.com/v1beta/models", { headers });
+          if (listRes.ok) {
+            const listData = await listRes.json();
+            const supported = (listData.models || [])
+              .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+              .map((m) => (m.name || "").replace(/^models\//, ""))
+              .filter(Boolean);
+            const flashFirst = supported.filter((name) => name.includes("flash"));
+            const merged = [...flashFirst, ...supported, ...candidateModels];
+            candidateModels = merged.filter((m, idx) => m && merged.indexOf(m) === idx);
+          }
+        } catch {
+          // Fall back to static candidate list if /models discovery is blocked
+        }
+
+        const apiVersions = ["v1beta", "v1"];
+        let lastErr = "Gemini API error (HTTP 404)";
+
+        for (const model of candidateModels) {
+          for (const ver of apiVersions) {
+            const url = `https://generativelanguage.googleapis.com/${ver}/models/${encodeURIComponent(model)}:generateContent`;
+            const body = {
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              contents: [{ role: "user", parts: [{ text: finalPrompt }] }],
+              ...(jsonOutput && ver === "v1beta" ? { generationConfig: { responseMimeType: "application/json" } } : {})
+            };
+            const res = await fetch(url, {
+              method: "POST",
+              headers,
+              body: JSON.stringify(body)
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok) {
+              const out = data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+              return jsonOutput ? extractJsonString(out) : out;
+            }
+            lastErr = `${data.error?.message || "Gemini API error"} (HTTP ${res.status} on ${ver}/${model})`;
+            if (res.status !== 404 && res.status !== 400) {
+              throw new Error(lastErr);
+            }
+          }
+        }
+        throw new Error(lastErr);
+      }
+
+      if (provider === "anthropic") {
+        const res = await fetch("https://api.anthropic.com/v1/messages", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-api-key": apiKey,
+            "anthropic-version": "2023-06-01",
+            "anthropic-dangerous-direct-browser-access": "true"
+          },
+          body: JSON.stringify({
+            model: "claude-sonnet-5-5",
+            max_tokens: 2048,
+            system: systemPrompt,
+            messages: [{ role: "user", content: finalPrompt }]
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || "Claude API error");
+        const out = data.content?.map((c) => c.text || "").join("") || "";
+        return jsonOutput ? extractJsonString(out) : out;
+      }
+
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${SESSION_OPENAI_KEY}`
+          "Authorization": `Bearer ${apiKey}`
         },
         body: JSON.stringify({
           model: "gpt-6.2-sol",
-          input: [
+          messages: [
             { role: "system", content: systemPrompt },
-            { role: "user", content: userPrompt }
+            { role: "user", content: finalPrompt }
           ],
-          ...(jsonOutput ? { text: { format: { type: "json_object" } } } : {})
+          ...(jsonOutput ? { response_format: { type: "json_object" } } : {})
         })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error?.message || "OpenAI API error");
-      return data.output_text || data.output?.[0]?.content?.[0]?.text || "";
+      const out = data.choices?.[0]?.message?.content || "";
+      return jsonOutput ? extractJsonString(out) : out;
+    }
+
+    // Tries primary provider first, then automatically tries remaining providers if needed
+    async function callAIText(systemPrompt, userPrompt, jsonOutput = false) {
+      if (DEMO_MODE) {
+        return demoResponse(userPrompt, jsonOutput);
+      }
+
+      const finalPrompt = jsonOutput
+        ? `${userPrompt}\n\nRespond ONLY with valid JSON.`
+        : userPrompt;
+
+      const inferred = detectProviderFromKey(SESSION_API_KEY);
+      const order = [SESSION_PROVIDER, inferred, "gemini", "openai", "anthropic"].filter(
+        (p, i, arr) => p && arr.indexOf(p) === i
+      );
+
+      let lastErr = null;
+      for (const provider of order) {
+        try {
+          const result = await invokeSingleProvider(provider, SESSION_API_KEY, systemPrompt, finalPrompt, jsonOutput);
+          if (provider !== SESSION_PROVIDER) {
+            SESSION_PROVIDER = provider;
+            document.getElementById("activeProviderLabel").textContent = `Provider: ${provider.toUpperCase()}`;
+          }
+          return result;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error("Unable to complete request with provided API key.");
     }
 
     // TAB 1: UPLOAD, CATEGORIZE BY FILE TYPE, AUTO-RENAME BY CONTENT, PREVIEW & KB CHAT
@@ -419,10 +667,10 @@ Tone: sharp, R-rated, unapologetic, profanity-friendly where punchy, zero corpor
           if (file.type.startsWith("text/") || /\.(txt|md|csv|json)$/i.test(file.name)) {
             rawPreview = (await file.text()).slice(0, 6000);
           } else {
-            rawPreview = `Binary file (${category}) • Original name: ${file.name} • Size: ${Math.round(file.size / 1024)} KB`;
+            rawPreview = `Binary file (${category}) • Original name: ${file.name} • Size: ${Math.max(1, Math.round(file.size / 1024))} KB`;
           }
 
-          const rawJson = await callOpenAIText(
+          const rawJson = await callAIText(
             BRAND_SYSTEM_PROMPT,
             `Rename this file based on its content/purpose and write a 2-sentence forensic summary.
 Return strict JSON: {"slug":"short-kebab-case-name","summary":"2-sentence summary"}
@@ -430,7 +678,7 @@ File info/content:\n${rawPreview.slice(0, 2500)}`,
             true
           );
           const parsed = JSON.parse(rawJson);
-          const cleanSlug = (parsed.slug || "learnwtf-doc").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "");
+          const cleanSlug = (parsed.slug || "learnwtf-doc").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "") || "learnwtf-doc";
           const renamed = `${cleanSlug}${ext}`;
 
           const record = {
@@ -449,7 +697,7 @@ File info/content:\n${rawPreview.slice(0, 2500)}`,
             source: "Upload"
           });
         }
-        localStorage.setItem("learnwtf_vault", JSON.stringify(vaultFiles));
+        safeSave("learnwtf_vault", vaultFiles);
         saveTodoState();
         renderVault();
         renderTodos();
@@ -478,13 +726,17 @@ File info/content:\n${rawPreview.slice(0, 2500)}`,
               ${list
                 .map(
                   (f) =>
-                    `<div style="margin-top:6px;"><span class="file-link" onclick='previewVaultFile(${JSON.stringify(f.id)})'>${escapeHtml(f.renamed)}</span> <span class="tag">(${escapeHtml(f.originalName)})</span></div>`
+                    `<div style="margin-top:6px;"><span class="file-link" data-preview-id="${escapeHtml(f.id)}">${escapeHtml(f.renamed)}</span> <span class="tag">(${escapeHtml(f.originalName)})</span></div>`
                 )
                 .join("")}
             </div>`
             )
             .join("")
         : '<div class="tag">No files uploaded yet.</div>';
+
+      el.querySelectorAll("[data-preview-id]").forEach((node) => {
+        node.addEventListener("click", () => previewVaultFile(node.dataset.previewId));
+      });
     }
 
     function previewVaultFile(id) {
@@ -502,9 +754,11 @@ File info/content:\n${rawPreview.slice(0, 2500)}`,
       const input = document.getElementById("chatInput");
       const q = input.value.trim();
       if (!q) return;
+      const btn = document.getElementById("chatBtn");
       const box = document.getElementById("chatBox");
       box.innerHTML += `<div class="msg user">${escapeHtml(q)}</div>`;
       input.value = "";
+      btn.disabled = true;
 
       const kb = vaultFiles
         .slice(0, 8)
@@ -512,7 +766,7 @@ File info/content:\n${rawPreview.slice(0, 2500)}`,
         .join("\n---\n");
 
       try {
-        const reply = await callOpenAIText(
+        const reply = await callAIText(
           `${BRAND_SYSTEM_PROMPT}\nAnswer strictly grounded in the uploaded LearnWTF knowledge base below.`,
           `KNOWLEDGE BASE:\n${kb || "No files uploaded yet."}\n\nQUESTION:\n${q}`
         );
@@ -520,10 +774,12 @@ File info/content:\n${rawPreview.slice(0, 2500)}`,
         box.scrollTop = box.scrollHeight;
       } catch (err) {
         box.innerHTML += `<div class="msg ai">Error: ${escapeHtml(err.message)}</div>`;
+      } finally {
+        btn.disabled = false;
       }
     }
 
-    // TAB 2: VIDEO SUITE (MAX 2 HRS, 10/5/3 REELS, SILENCE CUTS, 9:16 PREVIEW, VIRALITY SCORE, EDIT BOX)
+    // TAB 2: VIDEO SUITE
     function onVideoSelected() {
       const file = document.getElementById("videoInput").files[0];
       if (!file) return;
@@ -558,7 +814,7 @@ File info/content:\n${rawPreview.slice(0, 2500)}`,
       btn.disabled = true;
 
       try {
-        const rawJson = await callOpenAIText(
+        const rawJson = await callAIText(
           BRAND_SYSTEM_PROMPT,
           `A creator uploaded "${file.name}" (${Math.max(1, Math.round(mins))} minutes long, max 120 min).
 Vault context: ${getVaultSummary() || "Forensic accounting, bad books, cash flow traps"}
@@ -611,18 +867,18 @@ Return strict JSON:
         .map(
           (r, idx) => `
           <div class="card">
-            <div class="pill">VIRALITY: ${r.viralityScore}/100</div>
+            <div class="pill">VIRALITY: ${escapeHtml(r.viralityScore)}/100</div>
             <span class="tag">${escapeHtml(r.bestPostingTime || "")}</span>
-            <h3 style="margin-top:8px;">#${r.index}: ${escapeHtml(r.title)}</h3>
+            <h3 style="margin-top:8px;">#${escapeHtml(r.index || idx + 1)}: ${escapeHtml(r.title)}</h3>
             <div class="preview-916">
-              <video id="vid_${idx}" src="${selectedVideoUrl}#t=${r.startSec || 0},${r.endSec || 35}" controls muted playsinline></video>
+              <video id="vid_${idx}" src="${selectedVideoUrl}#t=${Number(r.startSec) || 0},${Number(r.endSec) || 35}" controls muted playsinline></video>
               <div class="caption-overlay">${escapeHtml(r.onScreenCaption || "")}</div>
             </div>
             <p style="font-size:13px;"><strong>Post Caption:</strong> ${escapeHtml(r.socialCaption || "")}</p>
             <p class="tag">${(r.hashtags || []).map(escapeHtml).join(" ")}</p>
             <p class="tag">${escapeHtml(r.viralityWhy || "")}</p>
-            <input type="text" id="reelEdit_${idx}" placeholder="Suggestion edit box (e.g., sharper R-rated hook, shorter caption)..." />
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="reelEdit_${idx}" placeholder="Suggestion edit box (e.g., sharper hook, shorter caption)..." />
+            <div class="row-actions">
               <button class="ghost" onclick="editReel(${idx})">Apply Edit</button>
               <button class="primary" onclick="downloadReelPack(${idx})">Download 9:16 Clip + Captions</button>
             </div>
@@ -635,7 +891,7 @@ Return strict JSON:
       const note = document.getElementById(`reelEdit_${idx}`).value.trim();
       if (!note) return;
       try {
-        const updatedJson = await callOpenAIText(
+        const updatedJson = await callAIText(
           BRAND_SYSTEM_PROMPT,
           `Revise this reel using the creator's suggestion. Return strict JSON with "title", "onScreenCaption", "socialCaption", "hashtags", "bestPostingTime", "viralityScore", "viralityWhy".
 Current Reel: ${JSON.stringify(currentReels[idx])}
@@ -651,22 +907,23 @@ Creator Edit Suggestion: ${note}`,
 
     function downloadReelPack(idx) {
       const r = currentReels[idx];
+      if (!r) return;
       const text = `${r.title}\nVirality: ${r.viralityScore}/100\nBest Time: ${r.bestPostingTime}\nTimestamps: ${r.startSec}s - ${r.endSec}s\nOn-Screen Caption: ${r.onScreenCaption}\n\nSocial Caption:\n${r.socialCaption}\n\nHashtags: ${(r.hashtags || []).join(" ")}`;
       const blob = new Blob([text], { type: "text/plain" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `learnwtf-reel-${r.index}-9x16-kit.txt`;
+      a.download = `learnwtf-reel-${r.index || idx + 1}-9x16-kit.txt`;
       a.click();
     }
 
-    // TAB 3: CONTENT IDEAS ACROSS 5 PLATFORMS + AUDIENCE GAP + WHAT TO SHOOT NEXT
+    // TAB 3: CONTENT IDEAS + AUDIENCE GAP + WHAT TO SHOOT NEXT
     async function generatePlatformStrategy() {
       const btn = document.getElementById("strategyBtn");
       btn.textContent = "Analyzing Audiences & Platforms...";
       btn.disabled = true;
 
       try {
-        const rawJson = await callOpenAIText(
+        const rawJson = await callAIText(
           BRAND_SYSTEM_PROMPT,
           `Generate platform-tailored content ideas and next-shoot recommendations for LearnWTF.
 Vault Library: ${getVaultSummary() || "Forensic audits, cash-flow manipulation, founder comp"}
@@ -698,7 +955,8 @@ Return strict JSON:
           )
           .join("");
 
-        document.getElementById("platformIdeasGrid").innerHTML = Object.entries(data.platforms || {})
+        const ideasGrid = document.getElementById("platformIdeasGrid");
+        ideasGrid.innerHTML = Object.entries(data.platforms || {})
           .map(
             ([platform, ideas]) => `
             <div class="card">
@@ -708,13 +966,17 @@ Return strict JSON:
                   (idea) => `
                   <div style="margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:8px;">
                     <div style="font-size:14px;">${escapeHtml(idea)}</div>
-                    <button class="ghost" style="margin-top:6px;" onclick='checkIdeaToTodo(${JSON.stringify(`[${platform}] ${idea}`)})'>✓ Check into Weekly To-Do</button>
+                    <button class="ghost" style="margin-top:6px;" data-todo-text="${escapeHtml(`[${platform}] ${idea}`)}">✓ Check into Weekly To-Do</button>
                   </div>`
                 )
                 .join("")}
             </div>`
           )
           .join("");
+
+        ideasGrid.querySelectorAll("[data-todo-text]").forEach((b) => {
+          b.addEventListener("click", () => checkIdeaToTodo(b.dataset.todoText));
+        });
       } catch (err) {
         alert("Strategy error: " + err.message);
       } finally {
@@ -733,12 +995,14 @@ Return strict JSON:
       });
       saveTodoState();
       renderTodos();
-      alert("Added to Weekly To-Do List.");
+      document.getElementById("todoStatus").textContent = `Added to Weekly To-Do List: ${text}`;
     }
 
     function saveTodoState() {
-      localStorage.setItem("learnwtf_todos", JSON.stringify(todoItems));
-      localStorage.setItem("learnwtf_email", document.getElementById("founderEmailInput").value.trim());
+      safeSave("learnwtf_todos", todoItems);
+      try {
+        localStorage.setItem("learnwtf_email", document.getElementById("founderEmailInput").value.trim());
+      } catch {}
     }
 
     function renderTodos() {
@@ -748,12 +1012,16 @@ Return strict JSON:
             .map(
               (t) => `
               <div class="todo-item ${t.done ? "done" : ""}">
-                <input type="checkbox" ${t.done ? "checked" : ""} style="width:auto; margin:0;" onchange='toggleTodo("${t.id}")' />
+                <input type="checkbox" ${t.done ? "checked" : ""} style="width:auto; margin:0;" data-toggle-id="${escapeHtml(t.id)}" />
                 <span><strong>[${escapeHtml(t.source)}]</strong> ${escapeHtml(t.text)}</span>
               </div>`
             )
             .join("")
         : '<div class="tag">No items yet. Upload files in Tab 1 or check ideas in Tab 3.</div>';
+
+      el.querySelectorAll("[data-toggle-id]").forEach((cb) => {
+        cb.addEventListener("change", () => toggleTodo(cb.dataset.toggleId));
+      });
     }
 
     function toggleTodo(id) {
@@ -774,7 +1042,10 @@ Return strict JSON:
     }
 
     function copyWeeklyDigest() {
-      navigator.clipboard.writeText(buildWeeklyDigestText());
+      const text = buildWeeklyDigestText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
       document.getElementById("todoStatus").textContent = "Weekly digest copied to clipboard.";
     }
 
@@ -785,7 +1056,81 @@ Return strict JSON:
       window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
     }
 
-    // TAB 5: IMAGE GENERATION (MEMES, FINANCE GRAPHICS, CONSISTENT WTF BRAND IDENTIFIER)
+    // TAB 5: IMAGE GENERATION (WORKS ACROSS ALL PROVIDERS + DEMO MODE)
+    function renderCanvasVisual(mode, concept, headline, subline) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1024;
+      canvas.height = 1024;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#070709";
+      ctx.fillRect(0, 0, 1024, 1024);
+
+      ctx.strokeStyle = "#e11d48";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(36, 36, 952, 952);
+
+      ctx.fillStyle = "#e11d48";
+      ctx.fillRect(76, 76, 150, 64);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 36px Inter, system-ui, sans-serif";
+      ctx.fillText("WTF", 104, 121);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 22px Inter, system-ui, sans-serif";
+      ctx.fillText(`LEARNWTF • ${mode.replace("_", " ").toUpperCase()}`, 250, 116);
+
+      ctx.fillStyle = "#e11d48";
+      ctx.fillRect(76, 210, 12, 540);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 54px Inter, system-ui, sans-serif";
+      const words = (headline || concept || "CHECK THE NUMBERS").split(/\s+/);
+      let line = "";
+      let y = 265;
+      for (const w of words) {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > 820) {
+          ctx.fillText(line, 116, y);
+          line = w;
+          y += 66;
+        } else {
+          line = test;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, 116, y);
+        y += 80;
+      }
+
+      ctx.fillStyle = "#e11d48";
+      ctx.font = "800 28px Inter, system-ui, sans-serif";
+      ctx.fillText("FORENSIC REALITY CHECK", 116, Math.max(y + 10, 560));
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "500 28px Inter, system-ui, sans-serif";
+      const subWords = (subline || concept).split(/\s+/);
+      let sLine = "";
+      let sy = Math.max(y + 52, 602);
+      for (const w of subWords) {
+        const test = sLine ? `${sLine} ${w}` : w;
+        if (ctx.measureText(test).width > 820) {
+          ctx.fillText(sLine, 116, sy);
+          sLine = w;
+          sy += 38;
+        } else {
+          sLine = test;
+        }
+      }
+      if (sLine) ctx.fillText(sLine, 116, sy);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 22px Inter, system-ui, sans-serif";
+      ctx.fillText("25+ YRS FORENSIC ACCOUNTING • NO FLUFF", 76, 936);
+
+      return canvas.toDataURL("image/png");
+    }
+
     async function generateWtfVisual() {
       const mode = document.getElementById("visualMode").value;
       const concept = document.getElementById("visualPrompt").value.trim();
@@ -796,9 +1141,10 @@ Return strict JSON:
       btn.disabled = true;
 
       const modeInstructions = {
-        meme: "Design a sharp, R-rated social media meme for LearnWTF (25-year forensic accountant exposing fake business numbers). Bold high-contrast typography, stark black background, pure white text, high-emphasis crimson red accents.",
+        meme: "Design a sharp, publishable social media meme for LearnWTF (25-year forensic accountant exposing bad business numbers). Bold high-contrast typography, stark black background, pure white text, high-emphasis crimson red accents.",
         finance_graphic: "Design a clean, minimalist editorial finance concept illustration/diagram for LearnWTF. Strict three-color palette ONLY: jet black (#070709), pure white (#ffffff), and high-emphasis red (#e11d48).",
-        wtf_identifier: "Design a consistent, iconic 'WTF' brand identifier stamp/badge/emblem for LearnWTF. Bold geometric 'WTF' monogram, jet black background, pure white and high-emphasis crimson red (#e11d48) forensic audit stamp aesthetic."
+        wtf_identifier: "Design a consistent, iconic 'WTF' brand identifier stamp/badge/emblem for LearnWTF. Bold geometric 'WTF' monogram, jet black background, pure white and high-emphasis crimson red (#e11d48) forensic audit stamp aesthetic.",
+        other: "Act as the creative director for LearnWTF and fulfill whatever custom visual request the user describes while honoring the brand's forensic finance & entrepreneurial voice and strict red, black, and white color palette."
       };
 
       const prompt = `${modeInstructions[mode]}
@@ -807,26 +1153,45 @@ Brand Library Context: ${getVaultSummary().slice(0, 600)}
 STRICT COLOR RULE: Use ONLY red, black, and white.`;
 
       try {
-        const res = await fetch("https://api.openai.com/v1/images/generations", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${SESSION_OPENAI_KEY}`
-          },
-          body: JSON.stringify({
-            model: "gpt-image-2.6-flare",
-            prompt,
-            size: "1024x1024"
-          })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error?.message || "Image generation failed");
-        const b64 = data.data?.[0]?.b64_json;
-        const url = b64 ? `data:image/png;base64,${b64}` : data.data?.[0]?.url;
+        let imgUrl = "";
+        let usedOpenAiImage = false;
+
+        if (SESSION_PROVIDER === "openai" && !DEMO_MODE) {
+          const res = await fetch("https://api.openai.com/v1/images/generations", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${SESSION_API_KEY}`
+            },
+            body: JSON.stringify({
+              model: "gpt-image-2.6",
+              prompt,
+              size: "1024x1024"
+            })
+          });
+          const data = await res.json();
+          if (res.ok) {
+            imgUrl = data.data?.[0]?.b64_json
+              ? `data:image/png;base64,${data.data[0].b64_json}`
+              : data.data?.[0]?.url;
+            usedOpenAiImage = Boolean(imgUrl);
+          }
+        }
+
+        if (!usedOpenAiImage) {
+          const copyJson = await callAIText(
+            BRAND_SYSTEM_PROMPT,
+            `Create a punchy visual headline (max 7 words) and short subline (max 14 words) for a ${mode} about: ${concept}.
+Return strict JSON: {"headline":"string","subline":"string"}`,
+            true
+          );
+          const parsed = JSON.parse(copyJson);
+          imgUrl = renderCanvasVisual(mode, concept, parsed.headline, parsed.subline);
+        }
 
         document.getElementById("visualOutput").innerHTML = `
-          <img src="${url}" alt="LearnWTF Generated Visual" style="width:100%; border-radius:6px; border:2px solid var(--red);" />
-          <div style="margin-top:10px;"><a class="primary" style="text-decoration:none; display:inline-block;" href="${url}" download="learnwtf-${mode}.png">Download PNG</a></div>
+          <img src="${imgUrl}" alt="LearnWTF Generated Visual" style="width:100%; border-radius:6px; border:2px solid var(--red);" />
+          <div style="margin-top:10px;"><a class="primary" style="text-decoration:none; display:inline-block;" href="${imgUrl}" download="learnwtf-${escapeHtml(mode)}.png">Download PNG</a></div>
         `;
       } catch (err) {
         document.getElementById("visualOutput").textContent = "Error: " + err.message;
@@ -837,7 +1202,7 @@ STRICT COLOR RULE: Use ONLY red, black, and white.`;
     }
 
     function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[c]));
     }
   </script>
 </body>
