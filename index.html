@@ -1,144 +1,167 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>learnwtf — Creator Command Center</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>learnWTF Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
 <style>
-:root{--bg:#090909;--panel:#141414;--panel2:#1d1d1d;--line:#303030;--muted:#a5a5a5;--red:#ef233c;--red2:#b80f27;--white:#f7f7f7;--green:#56d68d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh}.top{position:sticky;top:0;z-index:10;background:#090909ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.topin{max-width:1440px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:950;letter-spacing:-1.8px;font-size:28px}.brand span{color:var(--red)}.subbrand{font-size:10px;letter-spacing:3px;color:#aaa;margin-top:-5px}.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#666}.dot.on{background:var(--green);box-shadow:0 0 10px #56d68d88}.keybar{max-width:1440px;margin:auto;padding:0 24px 14px;display:flex;gap:9px;align-items:center}.keybar input{flex:1;min-width:120px}.keybar small{color:var(--muted);max-width:260px}.wrap{max-width:1440px;margin:auto;padding:24px}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 18px;border-bottom:1px solid var(--line)}.tab{white-space:nowrap;background:transparent;border:1px solid var(--line);color:#bbb;padding:10px 15px;border-radius:8px;font-weight:750}.tab.active{background:var(--red);border-color:var(--red);color:white}.page{display:none;padding-top:24px}.page.active{display:block}.eyebrow{color:var(--red);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.heading{font-size:clamp(27px,4vw,40px);font-weight:950;letter-spacing:-1.5px;margin:5px 0 8px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;min-width:0}.c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}.card h3{margin:0 0 12px;font-size:16px}.btn{border:0;background:var(--red);color:white;padding:10px 14px;border-radius:8px;font-weight:850}.btn:hover{background:#ff4057}.btn.secondary{background:#292929;border:1px solid #444;color:white}.btn.ghost{background:transparent;border:1px solid #444;color:#ddd}.btn.danger{background:#42121a;border:1px solid #8d1b2c}.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{width:100%;background:#0d0d0d;border:1px solid #3a3a3a;border-radius:8px;color:white;padding:11px 12px;outline:none}.field:focus{border-color:var(--red)}textarea.field{min-height:100px;resize:vertical}.label{display:block;color:#bbb;font-size:12px;font-weight:750;margin:12px 0 6px}.drop{border:1px dashed #666;border-radius:12px;padding:28px;text-align:center;background:#101010}.drop.drag{border-color:var(--red);background:#240d12}.drop input{display:none}.filelist{display:grid;gap:8px;margin-top:14px}.file{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1c1c1c;border:1px solid #333;border-radius:9px;padding:10px 12px}.file button.name{background:none;border:0;color:white;text-align:left;font-weight:750;min-width:0;overflow-wrap:anywhere}.tag{font-size:10px;border:1px solid #555;border-radius:30px;padding:3px 8px;color:#ccc;white-space:nowrap}.preview{white-space:pre-wrap;background:#090909;border:1px solid #333;border-radius:9px;padding:13px;max-height:420px;overflow:auto;color:#ddd;font:13px/1.6 ui-monospace,monospace}.chatlog{height:380px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:#0c0c0c;border:1px solid #333;border-radius:10px}.bubble{max-width:88%;padding:11px 13px;border-radius:12px;white-space:pre-wrap}.bubble.user{align-self:flex-end;background:#5b101c}.bubble.ai{align-self:flex-start;background:#222}.bubble small{display:block;color:#aaa;font-size:10px;margin-bottom:4px}.metric{font-size:28px;font-weight:950}.metriclabel{font-size:11px;color:#999;text-transform:uppercase;letter-spacing:1px}.video{width:100%;max-height:440px;background:black;border-radius:10px}.idea,.task,.clip{padding:13px;background:#1d1d1d;border:1px solid #333;border-radius:10px;margin-top:9px}.idea h4,.clip h4{margin:0 0 5px}.score{color:#ff5368;font-weight:900}.pill{display:inline-block;background:#321018;color:#ff8796;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:850}.task{display:flex;gap:10px;align-items:flex-start}.task input{accent-color:var(--red);margin-top:5px}.task.done .tasktext{text-decoration:line-through;color:#777}.notice{padding:12px;border-left:3px solid var(--red);background:#211014;color:#ddd;border-radius:6px;font-size:12px}.small{font-size:12px}.hidden{display:none!important}.thumb{max-width:100%;max-height:360px;border-radius:10px;border:1px solid #333}.footer{color:#777;font-size:11px;padding:25px 0;text-align:center}.spin{display:inline-block;width:13px;height:13px;border:2px solid #ffffff55;border-top-color:white;border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:850px){.c8,.c7,.c6,.c5,.c4,.c3{grid-column:span 12}.topin{padding:13px 16px}.wrap{padding:16px}.keybar{padding:0 16px 12px;flex-wrap:wrap}.keybar small{max-width:none}.brand{font-size:24px}}
-</style>
-</head>
-<body>
-<div class="shell">
-<header class="top">
- <div class="topin"><div><div class="brand">learn<span>wtf</span></div><div class="subbrand">THE CREATOR COMMAND CENTER</div></div><div class="status"><span class="dot" id="apiDot"></span><span id="apiStatus">API not connected</span></div></div>
- <div class="keybar"><input class="field" id="apiKey" type="password" autocomplete="off" placeholder="Paste OpenAI API key to start this session"><button class="btn" id="connectBtn">Connect</button><button class="btn secondary" id="clearKeyBtn">Clear key</button><small>Key stays in memory only. Re-enter it after closing or refreshing this page.</small></div>
-</header>
-<main class="wrap">
- <nav class="tabs">
-  <button class="tab active" data-tab="library">01 · Library + AI</button>
-  <button class="tab" data-tab="studio">02 · Video Studio</button>
-  <button class="tab" data-tab="ideas">03 · Content Radar</button>
-  <button class="tab" data-tab="tasks">04 · Action List</button>
-  <button class="tab" data-tab="visuals">05 · WTF Lab</button>
- </nav>
+:root{--r:#e10600;--k:#0a0a0a;--w:#fff;--g:#1c1c1c}*{box-sizing:border-box}
+body{margin:0;background:var(--k);color:var(--w);font:15px Inter,system-ui,sans-serif}
+h1,h2,h3,.logo,button,nav a{font-family:'Archivo Black',Impact,sans-serif;text-transform:uppercase}
+header{padding:14px 20px;border-bottom:3px solid var(--r);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{font-size:28px}.logo b{color:var(--r)}nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{padding:8px 12px;border:2px solid #333;cursor:pointer;font-size:12px}nav a.on{background:var(--r);border-color:var(--r)}
+main{padding:20px;max-width:1100px;margin:auto}.tab{display:none}.tab.on{display:block}
+button{background:var(--r);color:#fff;border:0;padding:9px 14px;cursor:pointer;font-size:12px}button:hover{background:#fff;color:var(--r)}
+input,select,textarea{background:var(--g);color:#fff;border:1px solid #444;padding:8px;width:100%;font:inherit;margin:4px 0}
+input[type=checkbox]{width:auto}.card{background:var(--g);border-left:4px solid var(--r);padding:12px;margin:10px 0}
+.row{display:flex;gap:8px;align-items:center;padding:3px 0}.row a{flex:1;color:#fff}.m{color:#999}.s{color:var(--r);font-size:22px;font-family:'Archivo Black'}
+h2{border-bottom:2px solid var(--r);padding-bottom:6px}h3 small{color:var(--r)}a{color:var(--r);cursor:pointer}
+video,img,canvas{max-width:100%}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+#st{position:sticky;top:0;background:var(--r);padding:4px 12px;font-size:13px;z-index:9}dialog{background:#111;color:#fff;border:3px solid var(--r);max-width:800px;width:92%}
+pre{white-space:pre-wrap;max-height:50vh;overflow:auto}.chip{display:inline-block;margin:3px;background:#222;border:1px solid var(--r)}
+details{margin:8px 20px}summary{cursor:pointer;color:var(--r)}.done{text-decoration:line-through;color:#777}
+</style></head><body>
+<div id="st">Ready — add your API key in ⚙ Settings.</div>
+<header><div class="logo">learn<b>WTF</b> studio</div><nav id="nav"></nav></header>
+<details><summary>⚙ Settings (saved only in this browser)</summary><div class="grid" id="set"></div>
+<p class="m">Works with any OpenAI-compatible API: change Base URL + model names. Key is never uploaded anywhere except that API.</p></details>
+<main>
+<section class="tab" id="t0"><h2>1 · Library &amp; Knowledge Base</h2>
+<input type="file" id="fi" multiple onchange="up(this.files)"><p class="m">Auto-sorted by type, auto-renamed from content. Click a name to preview. ☑ = part of the chatbot's knowledge.</p>
+<div id="flist"></div><h3>Ask your library</h3><div id="ch" class="card m">Ask anything about your files…</div>
+<input id="q" placeholder="Ask the knowledge base…" onkeydown="if(event.key=='Enter')ask()"><button onclick="ask()">Ask</button></section>
 
- <section class="page active" id="library">
-  <div class="eyebrow">Your brand brain</div><div class="heading">The knowledge vault.</div><p class="muted">Drop in brand docs, scripts, offers, FAQs and research. learnwtf reads supported files, suggests clear names and uses their text as context for the assistant.</p>
-  <div class="grid">
-   <div class="card c5">
-    <h3>Upload & organize</h3>
-    <div class="drop" id="fileDrop"><div style="font-size:28px">＋</div><b>Drop files here or browse</b><p class="muted small">PDF, TXT, MD, CSV, JSON, HTML, DOCX and common images. Stored in this browser.</p><label class="btn" for="files">Choose files</label><input id="files" type="file" multiple accept=".pdf,.txt,.md,.csv,.json,.html,.htm,.docx,.png,.jpg,.jpeg,.webp"></div>
-    <label class="label">Filter by type</label><select class="field" id="typeFilter"><option value="all">All file types</option><option>PDF</option><option>DOCX</option><option>TEXT</option><option>DATA</option><option>IMAGE</option><option>OTHER</option></select>
-    <div class="filelist" id="fileList"></div>
-   </div>
-   <div class="card c7">
-    <div class="row" style="justify-content:space-between"><h3>File preview</h3><span class="tag" id="fileCount">0 FILES</span></div>
-    <div id="filePreview" class="preview">Select a file name to preview its extracted content. Original file bytes are kept locally in this browser.</div>
-    <div class="row" style="margin-top:10px"><button class="btn secondary" id="renameAllBtn">AI-name all files</button><button class="btn danger" id="deleteAllBtn">Clear library</button></div>
-    <p class="muted small">For PDFs and DOCX, text extraction runs in your browser using open-source browser libraries. Scanned PDFs may need OCR and are not automatically read in this starter build.</p>
-   </div>
-   <div class="card c12">
-    <h3>Ask your brand assistant</h3><div class="chatlog" id="chatLog"><div class="bubble ai"><small>LEARNWTF ASSISTANT</small>I'm ready. Add brand files above, connect your OpenAI key, then ask me about your offers, audience, messaging or content.</div></div>
-    <div class="row" style="margin-top:10px"><input class="field" id="chatInput" placeholder="Ask a question about your brand knowledge base…"><button class="btn" id="sendChat">Send</button></div>
-   </div>
-  </div>
- </section>
+<section class="tab" id="t1"><h2>2 · Social Suite</h2>
+<select id="vsel"></select><input type="file" id="vf" accept="video/*,audio/*">
+<select id="fit"><option value="1">9:16 — full frame with blurred background</option><option value="0">9:16 — center crop (fills screen)</option></select>
+<button onclick="runV()">Analyze: remove silence + find reels</button><p class="m">Max 2 hrs. Keep this tab open &amp; in front while rendering (reels render in real time).</p>
+<div id="lf"></div><div id="cl" class="grid"></div></section>
 
- <section class="page" id="studio">
-  <div class="eyebrow">Repurpose with intent</div><div class="heading">Video into a content engine.</div><p class="muted">Upload a source video, preview it, describe the audience and generate an AI-directed cut list, hooks, captions and posting copy. This browser-first version does not silently upload or edit your source video.</p>
-  <div class="grid">
-   <div class="card c5"><h3>Source video</h3><div class="drop"><label class="btn" for="videoFile">Choose video</label><input id="videoFile" type="file" accept="video/*"><p class="muted small" id="videoMeta">Up to 2 hours requested. Actual workable size depends on your laptop memory and browser.</p></div><video id="videoPreview" class="video hidden" controls></video>
-    <label class="label">Target audience</label><textarea class="field" id="videoAudience" placeholder="e.g. women building wealth, new investors, entrepreneurs…"></textarea>
-    <label class="label">Video transcript (optional, improves clip selection)</label><textarea class="field" id="transcript" placeholder="Paste a transcript or key talking points. Automatic transcription is not enabled in this browser-only starter."></textarea>
-    <label class="label">Editing direction</label><textarea class="field" id="editDirection" placeholder="Punchy, candid, useful, funny, strong opening hook…"></textarea>
-    <button class="btn" id="makeClips" style="margin-top:12px;width:100%">Generate clip plan + captions</button>
-   </div>
-   <div class="card c7"><div class="row" style="justify-content:space-between"><h3>Director's cut list</h3><span class="tag" id="clipCount">0 CLIPS</span></div><div id="clipResults" class="muted small">Your clip plan will appear here. Each suggestion includes a timestamp range, hook, caption, hashtags and a directional performance score.</div><label class="label">Suggestion edit box</label><textarea class="field" id="clipFeedback" placeholder="Tell the director what to change: stronger hooks, less jargon, more humor, different audience…"></textarea><button class="btn secondary" id="reviseClips" style="margin-top:9px">Revise clip plan</button><button class="btn ghost" id="downloadPlan" style="margin-top:9px">Download plan as .txt</button></div>
-  </div>
-  <div class="notice" style="margin-top:15px">Production note: the AI proposes edits and timestamps; it does not render finished reels, remove silence, or create downloadable 9:16 video files in this browser-only prototype. A real rendered export needs a video-processing engine such as FFmpeg.wasm and significant local memory for long source files.</div>
- </section>
+<section class="tab" id="t2"><h2>3 · Content Ideas</h2>
+<textarea id="an" rows="5" placeholder="Paste your analytics (top posts, audience age/gender/location, best times…) or upload a CSV/XLSX/PDF/screenshot below"></textarea>
+<input type="file" id="anf" onchange="anUp(this.files[0])">
+<div>Platforms: <label><input class="pl" type="checkbox" value="Facebook" checked> Facebook</label> <label><input class="pl" type="checkbox" value="Instagram" checked> Instagram</label> <label><input class="pl" type="checkbox" value="YouTube" checked> YouTube</label> <label><input class="pl" type="checkbox" value="LinkedIn" checked> LinkedIn</label> <label><input class="pl" type="checkbox" value="TikTok" checked> TikTok</label></div>
+<button onclick="ideas()">Generate ideas</button><div id="id"></div></section>
 
- <section class="page" id="ideas">
-  <div class="eyebrow">Find the next conversation</div><div class="heading">Content radar.</div><p class="muted">Build ideas from your existing library, stated audience and any analytics you upload or paste. Live trend discovery and private account analytics require platform access; this version works from your own supplied data and AI reasoning.</p>
-  <div class="grid">
-   <div class="card c4"><h3>Audience & goals</h3><label class="label">Your intended audience</label><textarea class="field" id="targetAudience" placeholder="Who do you want to reach?"></textarea><label class="label">Actual audience / analytics notes</label><textarea class="field" id="actualAudience" placeholder="Age ranges, top locations, saves, watch time, comments, audience questions…"></textarea><label class="label">Primary goal</label><select class="field" id="contentGoal"><option>Grow reach and followers</option><option>Build trust and authority</option><option>Generate leads</option><option>Sell a product or service</option><option>Increase community engagement</option></select><button class="btn" id="generateIdeas" style="margin-top:13px;width:100%">Generate content opportunities</button></div>
-   <div class="card c8"><div class="row" style="justify-content:space-between"><h3>Platform opportunity board</h3><span class="tag">5 CHANNELS</span></div><div class="row" style="margin-bottom:12px"><span class="pill">FACEBOOK</span><span class="pill">INSTAGRAM</span><span class="pill">YOUTUBE</span><span class="pill">LINKEDIN</span><span class="pill">TIKTOK</span></div><div id="ideaResults" class="muted small">Generate a board of platform-specific ideas, hooks and what to shoot next.</div></div>
-  </div>
- </section>
+<section class="tab" id="t3"><h2>4 · To-Do (weekly email)</h2>
+<div class="row"><input id="ti" placeholder="Add a task" onkeydown="if(event.key=='Enter')addM()"><button onclick="addM()">Add</button></div>
+<div id="tl"></div><button onclick="mail().then(()=>log('Sent ✔')).catch(e=>log(e.message))">Email it to me now</button>
+<p class="m">Auto-sends weekly whenever this page is opened and 7+ days have passed (needs free EmailJS keys in Settings; otherwise opens your mail app). A static page can't send while closed.</p></section>
 
- <section class="page" id="tasks">
-  <div class="eyebrow">Turn ideas into output</div><div class="heading">The action list.</div><p class="muted">A lightweight local task board. Uploads and checked content ideas can be turned into tasks. Weekly email reminders can be prepared in your mail app; a browser-only page cannot send itself a scheduled email while closed.</p>
-  <div class="grid">
-   <div class="card c5"><h3>Add a task</h3><input class="field" id="taskInput" placeholder="What needs to get done?"><div class="row" style="margin-top:9px"><select class="field" id="taskPriority" style="flex:1"><option>High</option><option selected>Normal</option><option>Low</option></select><button class="btn" id="addTask">Add task</button></div><label class="label">Weekly email recipient</label><input class="field" id="emailTo" type="email" placeholder="you@example.com"><button class="btn secondary" id="emailTasks" style="margin-top:10px;width:100%">Prepare weekly email</button><p class="muted small">Opens a pre-filled email draft using your device's mail handler. It does not send automatically.</p></div>
-   <div class="card c7"><div class="row" style="justify-content:space-between"><h3>This week's priorities</h3><span class="tag" id="taskCount">0 OPEN</span></div><div id="taskList"></div></div>
-  </div>
- </section>
-
- <section class="page" id="visuals">
-  <div class="eyebrow">Meme it. Teach it. Brand it.</div><div class="heading">The WTF lab.</div><p class="muted">Create shareable memes, finance explainers and branded social graphics using your library as creative context. Red, black and white only. Edgy, sharp and candid without hateful or explicit content.</p>
-  <div class="grid">
-   <div class="card c4"><h3>Creative brief</h3><label class="label">Format</label><select class="field" id="visualType"><option value="Meme">Meme</option><option value="Finance concept illustration">Finance concept illustration / graphic</option><option value="WTF brand social graphic">WTF brand social graphic</option></select><label class="label">Topic / message</label><textarea class="field" id="visualPrompt" placeholder="e.g. compound interest explained like your money finally got a job…"></textarea><label class="label">Aspect ratio</label><select class="field" id="visualRatio"><option value="1024x1024">Square — 1:1</option><option value="1024x1536">Portrait — 2:3</option><option value="1536x1024">Landscape — 3:2</option></select><button class="btn" id="generateImage" style="margin-top:13px;width:100%">Generate WTF visual</button></div>
-   <div class="card c8"><h3>Creative preview</h3><div id="imageOutput" class="drop" style="min-height:300px">Your generated artwork appears here.</div><div class="row" style="margin-top:10px"><button class="btn secondary" id="downloadImage" disabled>Download image</button><button class="btn ghost" id="imageCaption" disabled>Write caption + hashtags</button></div><div id="imageCopy" class="preview hidden" style="margin-top:10px"></div></div>
-  </div>
- </section>
- <div class="footer">learnwtf · Browser-first creator workspace · Keep your API key private. Never paste it into shared or public computers.</div>
-</main>
-</div>
+<section class="tab" id="t4"><h2>5 · Image Studio</h2>
+<select id="mode"><option value="meme">Memes</option><option value="fin">Simple finance illustrations / graphics</option><option value="brand">Consistent WTF brand piece</option></select>
+<textarea id="brief" rows="3" placeholder="Describe the idea (or pick one from your library below)"></textarea>
+<label><input type="checkbox" id="badge" checked> learnWTF brand badge</label>
+<button onclick="gen()">Generate</button> <button onclick="libIdeas()">Ideas from my library</button><div id="ci"></div><div id="out"></div></section>
+</main><dialog id="modal"><button onclick="modal.close()">Close</button><div id="mb"></div></dialog>
 <script>
-const $=id=>document.getElementById(id);
-let apiKey='', files=[], selectedFile=null, clipPlan='', imageData='', ideas=[], tasks=JSON.parse(localStorage.getItem('learnwtf_tasks')||'[]'), videoUrl='';
-const DB_NAME='learnwtf_local_v1';
-let db;
-function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id'});r.onsuccess=()=>{db=r.result;resolve(db)};r.onerror=()=>reject(r.error)})}
-function dbPut(v){return new Promise((res,rej)=>{const t=db.transaction('files','readwrite');t.objectStore('files').put(v);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
-function dbAll(){return new Promise((res,rej)=>{const r=db.transaction('files').objectStore('files').getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-function dbDelete(id){return new Promise((res,rej)=>{const t=db.transaction('files','readwrite');t.objectStore('files').delete(id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
-function connect(){const k=$('apiKey').value.trim();if(!k){alert('Paste your OpenAI API key first.');return}apiKey=k;$('apiDot').classList.add('on');$('apiStatus').textContent='OpenAI key active · memory only';$('apiKey').value='';}
-function clearKey(){apiKey='';$('apiDot').classList.remove('on');$('apiStatus').textContent='API not connected';}
-$('connectBtn').onclick=connect;$('clearKeyBtn').onclick=clearKey;
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
-async function openai(path,body,opts={}){if(!apiKey)throw Error('Connect your OpenAI API key first.');const headers={Authorization:'Bearer '+apiKey,...(opts.headers||{})};let res;if(opts.form){res=await fetch('https://api.openai.com/v1/'+path,{method:'POST',headers,body});}else{headers['Content-Type']='application/json';res=await fetch('https://api.openai.com/v1/'+path,{method:'POST',headers,body:JSON.stringify(body)});}const data=await res.json().catch(()=>({}));if(!res.ok)throw Error(data.error?.message||'OpenAI request failed ('+res.status+').');return data}
-async function ask(prompt,system='You are learnwtf, a sharp, strategic social media creative director. Be useful, candid, brand-safe and specific.'){const d=await openai('chat/completions',{model:'gpt-4o-mini',temperature:.7,messages:[{role:'system',content:system},{role:'user',content:prompt}]});return d.choices?.[0]?.message?.content||'No response returned.'}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function ext(n){return (n.split('.').pop()||'').toLowerCase()}
-function kind(f){const e=ext(f.name);if(e==='pdf')return'PDF';if(e==='docx')return'DOCX';if(['txt','md','html','htm'].includes(e))return'TEXT';if(['csv','json','xlsx'].includes(e))return'DATA';if(['png','jpg','jpeg','webp'].includes(e))return'IMAGE';return'OTHER'}
-function contentName(text,name){const clean=(text||'').replace(/\s+/g,' ').trim();if(!clean)return name.replace(/\.[^.]+$/,'');return clean.split(/[.!?]/)[0].slice(0,65).replace(/[^\p{L}\p{N}\s-]/gu,'').trim()||name}
-async function extract(f){const e=ext(f.name);if(['txt','md','csv','json','html','htm'].includes(e))return await f.text();if(e==='pdf'){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let out='';for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p);const c=await page.getTextContent();out+=c.items.map(x=>x.str).join(' ')+'\\n'}return out}if(e==='docx'){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js');const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});return r.value}return '[No text extraction for this file type. Original file is available locally.]'}
-function loadScript(src){return new Promise((res,rej)=>{if([...document.scripts].some(s=>s.src===src))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(Error('Could not load browser file reader. Check internet access.'));document.head.appendChild(s)})}
-async function addFiles(list){for(const f of list){try{const text=await extract(f),id=crypto.randomUUID(),item={id,originalName:f.name,name:contentName(text,f.name),type:kind(f),size:f.size,text,blob:f};files.push(item);await dbPut(item)}catch(e){alert('Could not read '+f.name+': '+e.message)}}renderFiles()}
-function renderFiles(){const filter=$('typeFilter').value;const shown=files.filter(f=>filter==='all'||f.type===filter);$('fileCount').textContent=files.length+' FILES';$('fileList').innerHTML=shown.map(f=>`<div class="file"><button class="name" data-open="${f.id}">${esc(f.name)}</button><span class="tag">${f.type}</span><button class="btn ghost" data-del="${f.id}">×</button></div>`).join('')||'<p class="muted small">No files in this category yet.</p>';document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>previewFile(b.dataset.open));document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{await dbDelete(b.dataset.del);files=files.filter(x=>x.id!==b.dataset.del);renderFiles()})}
-function previewFile(id){selectedFile=files.find(f=>f.id===id);$('filePreview').textContent=selectedFile?(selectedFile.text||'[No preview available]'):'Select a file.'}
-$('files').onchange=e=>addFiles(e.target.files);$('typeFilter').onchange=renderFiles;
-const drop=$('fileDrop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');addFiles(e.dataTransfer.files)};
-$('deleteAllBtn').onclick=async()=>{if(!confirm('Delete all files from this browser library?'))return;for(const f of files)await dbDelete(f.id);files=[];renderFiles();$('filePreview').textContent='Library cleared.'};
-$('renameAllBtn').onclick=async()=>{try{if(!files.length)return alert('Upload files first.');for(const f of files){if(!f.text||f.text.startsWith('[No text'))continue;f.name=(await ask('Give this file a concise descriptive filename based on its contents. Return only the filename without extension.\\n\\n'+f.text.slice(0,5000))).trim().replace(/[\\/:*?"<>|]/g,'').slice(0,80)||f.name;await dbPut(f)}renderFiles()}catch(e){alert(e.message)}};
-function addBubble(role,text){const d=document.createElement('div');d.className='bubble '+role;d.innerHTML='<small>'+(role==='user'?'YOU':'LEARNWTF ASSISTANT')+'</small>'+esc(text);$('chatLog').appendChild(d);$('chatLog').scrollTop=$('chatLog').scrollHeight}
-async function sendChat(){const q=$('chatInput').value.trim();if(!q)return;addBubble('user',q);$('chatInput').value='';$('sendChat').disabled=true;try{const context=files.filter(f=>f.text).map(f=>'FILE: '+f.name+'\\n'+f.text.slice(0,9000)).join('\\n\\n').slice(0,45000);const a=await ask('Use this knowledge base when relevant. If information is missing, say so.\\n\\nKNOWLEDGE BASE:\\n'+context+'\\n\\nUSER QUESTION:\\n'+q);addBubble('ai',a)}catch(e){addBubble('ai','Error: '+e.message)}finally{$('sendChat').disabled=false}}
-$('sendChat').onclick=sendChat;$('chatInput').onkeydown=e=>{if(e.key==='Enter')sendChat()};
-$('videoFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(f);$('videoPreview').src=videoUrl;$('videoPreview').classList.remove('hidden');$('videoMeta').textContent=f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB · '+( $('videoPreview').duration?$('videoPreview').duration.toFixed(0)+' sec':'Preview loaded')};
-$('videoPreview').onloadedmetadata=()=>{$('videoMeta').textContent=$('videoFile').files[0].name+' · '+($('videoFile').files[0].size/1048576).toFixed(1)+' MB · '+($('videoPreview').duration/60).toFixed(1)+' min'};
-function seconds(s){const n=Math.max(0,Math.round(s));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
-async function makeClips(revision=''){const f=$('videoFile').files[0];if(!f)return alert('Choose a video first.');const duration=$('videoPreview').duration||0;if(duration>7200)return alert('This file is longer than two hours.');const mins=duration/60;const count=mins>=60?10:mins>=30?5:mins<15?3:4;$('makeClips').disabled=true;$('makeClips').innerHTML='<span class="spin"></span> Directing…';try{const prompt=`Create exactly ${count} strong short-form clip suggestions from this video. Video length: ${mins.toFixed(1)} minutes. Return valid JSON only: {"clips":[{"title":"","start_seconds":0,"end_seconds":45,"hook":"","caption":"","hashtags":["#"],"virality_score":80,"why_it_works":""}]}. Timecodes must fit the video. Aim for 20-60 sec clips, varied moments, strong hooks. Score is a directional creative estimate, not a prediction. Include a concise long-form improvement checklist after JSON only if schema supports? Do not add extra keys. Audience: ${$('videoAudience').value}. Direction: ${$('editDirection').value}. Transcript/notes: ${$('transcript').value.slice(0,18000)}. Revision request: ${revision}.`;const raw=await ask(prompt,'You are an expert short-form video editor and social strategist. Return strict JSON only.');const json=JSON.parse(raw.replace(/```json|```/g,'').trim());clipPlan=JSON.stringify(json,null,2);renderClips(json.clips||[])}catch(e){$('clipResults').textContent='Could not create clip plan: '+e.message+' — If the model returned non-JSON, try again.'}finally{$('makeClips').disabled=false;$('makeClips').textContent='Generate clip plan + captions'}}
-function renderClips(clips){$('clipCount').textContent=clips.length+' CLIPS';$('clipResults').innerHTML=clips.map((c,i)=>`<div class="clip"><div class="row" style="justify-content:space-between"><h4>${i+1}. ${esc(c.title)}</h4><span class="score">${esc(c.virality_score)}/100</span></div><span class="tag">${seconds(c.start_seconds)} – ${seconds(c.end_seconds)}</span><p><b>Hook:</b> ${esc(c.hook)}</p><p>${esc(c.caption)}</p><p class="muted small">${(c.hashtags||[]).map(esc).join(' ')}</p><p class="muted small">${esc(c.why_it_works)}</p><button class="btn ghost" data-taskclip="${i}">Add to action list</button></div>`).join('')||'No clips returned.';document.querySelectorAll('[data-taskclip]').forEach(b=>b.onclick=()=>{const c=clips[+b.dataset.taskclip];addTask('Edit clip: '+c.title,'High')})}
-$('makeClips').onclick=()=>makeClips();$('reviseClips').onclick=()=>{if(!clipPlan)return alert('Generate a clip plan first.');makeClips($('clipFeedback').value)};
-$('downloadPlan').onclick=()=>{if(!clipPlan)return alert('No plan yet.');download(new Blob([clipPlan],{type:'text/plain'}),'learnwtf-clip-plan.txt')};
-function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
-$('generateIdeas').onclick=async()=>{if(!apiKey)return alert('Connect your API key first.');$('generateIdeas').disabled=true;$('ideaResults').textContent='Finding the next useful angle…';try{const kb=files.filter(f=>f.text).map(f=>f.name+': '+f.text.slice(0,2500)).join('\\n').slice(0,14000);const prompt=`Create 10 specific content ideas, distributed across Facebook, Instagram, YouTube, LinkedIn and TikTok. Ground in the content library and audience data below. Include platform, idea title, hook, suggested format, what to shoot next, and directional score /100. Flag any assumptions. Return JSON array only. Brand library: ${kb}. Intended audience: ${$('targetAudience').value}. Actual audience analytics supplied by user: ${$('actualAudience').value}. Goal: ${$('contentGoal').value}.`;const raw=await ask(prompt,'You are a social media strategist who develops original platform-native content. Return strict JSON array only.');ideas=JSON.parse(raw.replace(/```json|```/g,'').trim());renderIdeas()}catch(e){$('ideaResults').textContent='Could not generate ideas: '+e.message}finally{$('generateIdeas').disabled=false}};
-function renderIdeas(){$('ideaResults').innerHTML=ideas.map((x,i)=>`<div class="idea"><div class="row" style="justify-content:space-between"><h4>${esc(x.title)}</h4><span class="score">${esc(x.score)}/100</span></div><span class="pill">${esc(x.platform)}</span><p><b>Hook:</b> ${esc(x.hook)}</p><p>${esc(x.format||'')}</p><p><b>Shoot next:</b> ${esc(x.shoot_next||x.what_to_shoot_next||'')}</p><label class="row small"><input type="checkbox" data-idea="${i}"> Add to my action list</label></div>`).join('');document.querySelectorAll('[data-idea]').forEach(c=>c.onchange=()=>{if(c.checked){const x=ideas[+c.dataset.idea];addTask('Shoot: '+x.title,'Normal')}})}
-function saveTasks(){localStorage.setItem('learnwtf_tasks',JSON.stringify(tasks));renderTasks()}
-function addTask(t,p='Normal'){if(!t)return;tasks.unshift({id:crypto.randomUUID(),text:t,priority:p,done:false,created:new Date().toISOString()});saveTasks()}
-$('addTask').onclick=()=>{addTask($('taskInput').value.trim(),$('taskPriority').value);$('taskInput').value=''};
-function renderTasks(){const open=tasks.filter(t=>!t.done).length;$('taskCount').textContent=open+' OPEN';$('taskList').innerHTML=tasks.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-done="${t.id}" ${t.done?'checked':''}><div class="tasktext" style="flex:1"><b>${esc(t.text)}</b><div class="muted small">${esc(t.priority)} priority · ${new Date(t.created).toLocaleDateString()}</div></div><button class="btn ghost" data-remove="${t.id}">×</button></div>`).join('')||'<p class="muted small">No tasks yet. Add one or send ideas here.</p>';document.querySelectorAll('[data-done]').forEach(c=>c.onchange=()=>{const t=tasks.find(t=>t.id===c.dataset.done);t.done=c.checked;saveTasks()});document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{tasks=tasks.filter(t=>t.id!==b.dataset.remove);saveTasks()})}
-function weeklyEmail(){const to=$('emailTo').value.trim();if(!to)return alert('Enter your email address first.');const body='LEARNWTF — WEEKLY ACTION LIST\\n\\n'+tasks.filter(t=>!t.done).map(t=>'['+t.priority.toUpperCase()+'] '+t.text).join('\\n')+'\\n\\nCompleted: '+tasks.filter(t=>t.done).length+'\\n\\nSent from learnwtf.';location.href='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent('learnwtf weekly action list')+'&body='+encodeURIComponent(body)}
-$('emailTasks').onclick=weeklyEmail;
-$('generateImage').onclick=async()=>{const prompt=$('visualPrompt').value.trim();if(!prompt)return alert('Add a creative topic first.');if(!apiKey)return alert('Connect your OpenAI API key first.');$('generateImage').disabled=true;$('imageOutput').textContent='Creating artwork…';try{const kb=files.filter(f=>f.text).map(f=>f.text.slice(0,1200)).join('\\n').slice(0,7000);const full=`Create a polished ${$('visualType').value} for the learnwtf brand. Topic: ${prompt}. Reference brand knowledge: ${kb}. Art direction: bold, irreverent, intelligent, high contrast, editorial design. STRICT palette: black, white, vivid red only. Include a small consistent "learnwtf" wordmark/identifier in the lower edge. No green, gold, gradients outside red/black/white, no inappropriate imagery, no hateful content. Avoid tiny illegible text; prioritize a clear visual metaphor.`;const d=await openai('images/generations',{model:'gpt-image-1',prompt:full,size:$('visualRatio').value,quality:'medium',n:1});imageData=d.data?.[0]?.b64_json;if(!imageData)throw Error('No image data returned.');$('imageOutput').innerHTML='<img class="thumb" alt="Generated learnwtf graphic" src="data:image/png;base64,'+imageData+'">';$('downloadImage').disabled=false;$('imageCaption').disabled=false}catch(e){$('imageOutput').textContent='Image generation failed: '+e.message}finally{$('generateImage').disabled=false}};
-$('downloadImage').onclick=()=>{if(imageData)download(dataURLBlob('data:image/png;base64,'+imageData),'learnwtf-visual.png')};
-function dataURLBlob(u){const [meta,b64]=u.split(',');const bytes=atob(b64);const arr=new Uint8Array(bytes.length);for(let i=0;i<bytes.length;i++)arr[i]=bytes.charCodeAt(i);return new Blob([arr],{type:'image/png'})}
-$('imageCaption').onclick=async()=>{try{$('imageCopy').classList.remove('hidden');$('imageCopy').textContent=await ask('Write a social caption and 8 relevant hashtags for this learnwtf visual. Topic: '+$('visualPrompt').value)}catch(e){alert(e.message)}};
-(async()=>{try{await openDB();files=await dbAll();renderFiles()}catch(e){console.error(e)}renderTasks()})();
-window.addEventListener('beforeunload',()=>{clearKey();if(videoUrl)URL.revokeObjectURL(videoUrl)});
-</script>
-</body>
-</html>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),log=m=>$('#st').textContent=m;
+const S=JSON.parse(localStorage.wtf||'{}'),sv=()=>localStorage.wtf=JSON.stringify(S);
+const BRAND=`You are the expert social media content creator and creative director for learnWTF, a money-education brand: smart finance lessons with irreverent, sarcastic, R-rated-style attitude (cheeky, "wtf", "damn", "hell" are fine). Never sexual, explicit, hateful or inappropriate. Not financial advice. Brand colors: red (emphasis), black, white. `;
+[['key','API key','password'],['base','Base URL (default https://api.openai.com/v1)'],['chat','Chat model (gpt-4o-mini)'],['img','Image model (gpt-image-1)'],['stt','Transcribe model (whisper-1)'],['niche','Brand / niche'],['aud','Your suggested target audience'],['ejs','EmailJS service ID'],['ejt','EmailJS template ID'],['ejk','EmailJS public key'],['to','Your email']].forEach(([k,p,t])=>{const i=document.createElement('input');i.placeholder=p;i.type=t||'text';i.value=S[k]||'';i.oninput=()=>{S[k]=i.value;sv()};$('#set').append(i)});
+['Library','Social Suite','Ideas','To-Do','Image Studio'].forEach((n,i)=>{const a=document.createElement('a');a.textContent=`${i+1} ${n}`;a.onclick=()=>show(i);a.id='n'+i;$('#nav').append(a)});
+const show=i=>{document.querySelectorAll('.tab,nav a').forEach(e=>e.classList.remove('on'));$('#t'+i).classList.add('on');$('#n'+i).classList.add('on');if(i==3)drawT()};show(0);
+const A=async(p,b,form)=>{const r=await fetch((S.base||'https://api.openai.com/v1')+p,{method:'POST',headers:{Authorization:'Bearer '+S.key,...(form?{}:{'Content-Type':'application/json'})},body:form||JSON.stringify(b)}),j=await r.json();if(!r.ok)throw Error(j.error?.message||r.status);return j};
+const chat=async(sys,usr,json)=>{const j=await A('/chat/completions',{model:S.chat||'gpt-4o-mini',messages:[{role:'system',content:BRAND+sys},...(Array.isArray(usr)?usr:[{role:'user',content:usr}])],...(json?{response_format:{type:'json_object'}}:{})}),t=j.choices[0].message.content;return json?JSON.parse(t):t};
+const idb=new Promise(r=>{const q=indexedDB.open('wtf',1);q.onupgradeneeded=()=>q.result.createObjectStore('f',{keyPath:'id'});q.onsuccess=()=>r(q.result)});
+const tx=async(m,f)=>{const d=await idb;return new Promise(r=>{const q=f(d.transaction('f',m).objectStore('f'));q.onsuccess=()=>r(q.result)})};
+const dbAll=()=>tx('readonly',s=>s.getAll()),dbPut=o=>tx('readwrite',s=>s.put(o)),dbDel=i=>tx('readwrite',s=>s.delete(i));
+/* ---------- TO-DO ---------- */
+let T=JSON.parse(localStorage.wtfT||'[]');const saveT=()=>localStorage.wtfT=JSON.stringify(T);
+const addT=(text,src)=>{if(!T.some(t=>t.text==text)){T.push({id:Date.now()+Math.random(),text,src,done:0});saveT()}};
+const addM=()=>{if($('#ti').value){addT($('#ti').value,'manual');$('#ti').value='';drawT()}};
+const drawT=()=>$('#tl').innerHTML=T.map(t=>`<div class="row"><input type=checkbox ${t.done?'checked':''} onchange="T.find(x=>x.id==${t.id}).done^=1;saveT();drawT()"><span class="${t.done?'done':''}" style="flex:1">${esc(t.text)} <small class=m>(${t.src})</small></span><button onclick="T=T.filter(x=>x.id!=${t.id});saveT();drawT()">✕</button></div>`).join('')||'<p class=m>Nothing yet.</p>';
+async function mail(){const body=T.filter(t=>!t.done).map(t=>'☐ '+t.text).join('\n')||'Nothing pending 🎉';
+ if(!S.ejs){location.href=`mailto:${S.to||''}?subject=${encodeURIComponent('learnWTF weekly to-do')}&body=${encodeURIComponent(body)}`;return}
+ const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:S.ejs,template_id:S.ejt,user_id:S.ejk,template_params:{to_email:S.to,subject:'learnWTF weekly to-do',message:body}})});
+ if(!r.ok)throw Error(await r.text());localStorage.wtfL=Date.now()}
+if(S.ejs&&Date.now()-(+localStorage.wtfL||0)>6048e5)mail().catch(()=>0);
+/* ---------- LIBRARY ---------- */
+let F=[],H=[];pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const ext=f=>f.name.split('.').pop().toLowerCase();
+const cat=f=>f.type.startsWith('video')?'Video':f.type.startsWith('image')?'Images':f.type.startsWith('audio')?'Audio':/^(pdf|docx?|txt|md|rtf|html)$/.test(ext(f))?'Documents':/^(xlsx?|csv|json)$/.test(ext(f))?'Data':'Other';
+const b64=f=>new Promise(r=>{const x=new FileReader;x.onload=()=>r(x.result);x.readAsDataURL(f)});
+async function extract(f){const e=ext(f);
+ if(/^(txt|md|csv|json|html|rtf)$/.test(e))return f.text();
+ if(e=='pdf'){const p=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let s='';for(let i=1;i<=Math.min(p.numPages,40);i++)s+=(await(await p.getPage(i)).getTextContent()).items.map(x=>x.str).join(' ')+'\n';return s}
+ if(e=='docx')return(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value;
+ if(/^xlsx?$/.test(e)){const w=XLSX.read(await f.arrayBuffer());return w.SheetNames.map(n=>n+'\n'+XLSX.utils.sheet_to_csv(w.Sheets[n])).join('\n')}
+ if(f.type.startsWith('image'))return chat('Describe this image in detail, including any visible text or numbers.',[{role:'user',content:[{type:'text',text:'Describe.'},{type:'image_url',image_url:{url:await b64(f)}}]}]);
+ if(f.type.startsWith('audio')&&f.size<25e6){const fd=new FormData;fd.append('file',f);fd.append('model',S.stt||'whisper-1');return(await A('/audio/transcriptions',0,fd)).text}
+ return''}
+async function up(files){for(const f of files){const o={id:crypto.randomUUID(),name:f.name,cat:cat(f),blob:f,text:'',kb:1};log('Reading '+f.name+'…');
+ try{o.text=await extract(f);if(o.text.trim()){const n=await chat('Return JSON {"name":"concise descriptive file title, max 6 words, no extension"}','Original name: '+f.name+'\nContent:\n'+o.text.slice(0,3000),1);o.name=n.name.replace(/[\\/:*?"<>|]/g,'')+'.'+ext(f)}}catch(e){log(e.message)}
+ await dbPut(o);addT(`Use "${o.name}" in a post`,'upload')}log('Library updated ✔');loadF()}
+async function loadF(){F=await dbAll();const g={};F.forEach(f=>(g[f.cat]??=[]).push(f));
+ $('#flist').innerHTML=Object.keys(g).sort().map(c=>`<h3>${c} <small>${g[c].length}</small></h3>`+g[c].map(f=>`<div class=row><input type=checkbox ${f.kb?'checked':''} onchange="tog('${f.id}')"><a onclick="prev('${f.id}')">${esc(f.name)}</a><button onclick="dbDel('${f.id}').then(loadF)">✕</button></div>`).join('')).join('')||'<p class=m>No files yet.</p>';
+ $('#vsel').innerHTML='<option value="">— pick a video from your library, or upload below —</option>'+F.filter(f=>f.cat=='Video').map(f=>`<option value="${f.id}">${esc(f.name)}</option>`)}
+const tog=id=>{const f=F.find(x=>x.id==id);f.kb^=1;dbPut(f)};
+function prev(id){const f=F.find(x=>x.id==id),u=URL.createObjectURL(f.blob);
+ const b=f.cat=='Images'?`<img src="${u}">`:f.cat=='Video'?`<video src="${u}" controls></video>`:f.cat=='Audio'?`<audio src="${u}" controls></audio>`:ext(f)=='pdf'?`<iframe src="${u}" style="width:100%;height:50vh"></iframe>`:'';
+ $('#mb').innerHTML=`<h2>${esc(f.name)}</h2>${b}<pre>${esc((f.text||'(no text extracted)').slice(0,20000))}</pre>`;modal.showModal()}
+function kb(q){const fs=F.filter(f=>f.kb&&f.text);if(fs.reduce((a,f)=>a+f.text.length,0)<6e4)return fs.map(f=>`## ${f.name}\n${f.text}`).join('\n');
+ const qs=q.toLowerCase().match(/\w{4,}/g)||[],ch=[];fs.forEach(f=>{for(let i=0;i<f.text.length;i+=1500){const c=f.text.slice(i,i+1500),l=c.toLowerCase();ch.push([qs.reduce((s,w)=>s+l.split(w).length-1,0),`## ${f.name}\n${c}`])}});return ch.sort((a,b)=>b[0]-a[0]).slice(0,12).map(c=>c[1]).join('\n')}
+async function ask(){const q=$('#q').value;if(!q)return;$('#q').value='';H.push({role:'user',content:q});$('#ch').innerHTML+=`<p><b>You:</b> ${esc(q)}</p>`;
+ try{const a=await chat('Answer using ONLY this knowledge base; say so if the answer is not in it.\n'+kb(q),H.slice(-10));H.push({role:'assistant',content:a});$('#ch').innerHTML+=`<p><b style="color:#e10600">WTF:</b> ${esc(a).replace(/\n/g,'<br>')}</p>`}catch(e){log(e.message)}}
+/* ---------- SOCIAL SUITE ---------- */
+let V={},ff;const fmt=s=>new Date(s*1e3).toISOString().substr(11,8);
+async function runV(){try{let f=$('#vf').files[0]||F.find(x=>x.id==$('#vsel').value)?.blob;if(!f)return log('Pick or upload a video first.');
+ const u=URL.createObjectURL(f),v=document.createElement('video');v.src=u;await new Promise(r=>v.onloadedmetadata=r);const d=v.duration;if(d>7260)return log('Max length is 2 hours.');
+ V={file:f,url:u,dur:d,sil:[],words:[],segs:[]};log('Loading audio engine…');
+ if(!ff){ff=FFmpeg.createFFmpeg({corePath:'https://unpkg.com/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js'});await ff.load()}
+ let st=0;ff.setLogger(({message:m})=>{let x;if(x=m.match(/silence_start: ([\d.]+)/))st=+x[1];if(x=m.match(/silence_end: ([\d.]+)/))V.sil.push([st,+x[1]])});
+ log('Detecting silences + extracting audio (slow for long videos)…');ff.FS('writeFile','in',await FFmpeg.fetchFile(f));
+ await ff.run('-i','in','-vn','-ac','1','-ar','16000','-af','silencedetect=n=-32dB:d=0.7','-c:a','libmp3lame','-b:a','32k','-f','segment','-segment_time','600','-reset_timestamps','1','s%03d.mp3');ff.FS('unlink','in');
+ const parts=ff.FS('readdir','/').filter(n=>/^s\d+\.mp3$/.test(n)).sort();
+ for(const[i,n]of parts.entries()){log(`Transcribing ${i+1}/${parts.length}…`);const fd=new FormData;fd.append('file',new Blob([ff.FS('readFile',n)],{type:'audio/mpeg'}),n);fd.append('model',S.stt||'whisper-1');fd.append('response_format','verbose_json');fd.append('timestamp_granularities[]','word');fd.append('timestamp_granularities[]','segment');
+  const j=await A('/audio/transcriptions',0,fd),o=i*600;(j.words||[]).forEach(w=>V.words.push({w:w.word,s:w.start+o,e:w.end+o}));(j.segments||[]).forEach(s=>V.segs.push({t:s.text,s:s.start+o}));ff.FS('unlink',n)}
+ const n=d>3600?10:d>1800?5:d>900?4:3;log('Scoring virality & picking reels…');
+ const tr=V.segs.map(s=>`[${Math.round(s.s)}] ${s.t.trim()}`).join('\n').slice(0,300000);
+ const r=await chat(`Return JSON {"longform":{"title":"","description":"","chapters":[{"t":seconds,"title":""}]},"reels":[{"start":seconds,"end":seconds,"title":"","hook":"","score":0-100 virality,"why":"","caption":"","hashtags":[""],"best_times":["Day h:mm AM/PM"]}]}. Exactly ${n} reels, 25-60s each, self-contained with a strong hook, non-overlapping, ordered by score. Use the transcript's second markers. Audience: ${S.aud||'general'}.`,`Video length ${Math.round(d)}s\n${tr}`,1);
+ V.lf=r.longform;V.clips=r.reels.sort((a,b)=>b.score-a.score);V.clips.forEach(c=>addT(`Post reel "${c.title}" — ${c.best_times?.[0]||''}`,'reel'));drawV();log('Done ✔ — render each reel to preview.')}catch(e){log('Error: '+e.message)}}
+function drawV(){const cut=t=>t-V.sil.filter(s=>s[1]<=t).reduce((a,s)=>a+s[1]-s[0],0),l=V.lf||{};
+ $('#lf').innerHTML=`<div class=card><h3>Long-form (silence-trimmed: ${fmt(V.dur-V.sil.reduce((a,s)=>a+s[1]-s[0],0))} of ${fmt(V.dur)})</h3><b>${esc(l.title||'')}</b><p>${esc(l.description||'')}</p><pre>${(l.chapters||[]).map(c=>fmt(cut(c.t))+' '+c.title).join('\n')}</pre><button onclick="lfPrev()">Preview silence-skipped long form</button><video id=lv controls style="width:100%;display:none"></video></div>`;
+ $('#cl').innerHTML=V.clips.map((c,i)=>`<div class=card><span class=s>${c.score}</span> <b>${esc(c.title)}</b><p class=m>${fmt(c.start)}–${fmt(c.end)} · ${esc(c.why)}</p><p><b>Hook:</b> ${esc(c.hook)}</p><p>${esc(c.caption)}</p><p style="color:#e10600">${(c.hashtags||[]).map(h=>'#'+h.replace('#','')).join(' ')}</p><p class=m>Best times: ${esc((c.best_times||[]).join(' · '))}</p>
+ <button onclick="rend(${i})">Render 9:16 + captions</button><div id="pv${i}"></div><textarea id="sg${i}" rows=2 placeholder="Suggest an edit (e.g. start later, punchier caption, more sarcastic)…"></textarea><button onclick="rev(${i})">Apply suggestion</button></div>`).join('')}
+function lfPrev(){const v=$('#lv');v.style.display='block';v.src=V.url;v.ontimeupdate=()=>{const s=V.sil.find(s=>v.currentTime>=s[0]+.15&&v.currentTime<s[1]-.15);if(s&&!v.seeking)v.currentTime=s[1]-.15};v.play()}
+async function rev(i){const c=V.clips[i],sg=$('#sg'+i).value;if(!sg)return;log('Revising…');try{const ctx=V.segs.filter(s=>s.s>c.start-60&&s.s<c.end+60).map(s=>`[${Math.round(s.s)}] ${s.t}`).join('\n');
+ V.clips[i]={...c,...await chat('Revise this reel per the suggestion. Return the full JSON object with the same keys (start,end,title,hook,score,why,caption,hashtags,best_times).',`Reel: ${JSON.stringify(c)}\nSuggestion: ${sg}\nTranscript near it:\n${ctx}`,1)};drawV();log('Revised ✔ — re-render to preview.')}catch(e){log(e.message)}}
+async function rend(i){const c=V.clips[i],box=$('#pv'+i);try{const v=document.createElement('video');v.src=V.url;await new Promise(r=>v.onloadedmetadata=r);
+ const W=720,H=1280,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),ac=new AudioContext,src=ac.createMediaElementSource(v),dst=ac.createMediaStreamDestination();src.connect(dst);
+ const st=cv.captureStream(30);dst.stream.getAudioTracks().forEach(t=>st.addTrack(t));
+ const mime=['video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)),rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:5e6}),ch=[];rec.ondataavailable=e=>ch.push(e.data);
+ const sil=V.sil.filter(s=>s[1]>c.start&&s[0]<c.end),ws=V.words.filter(w=>w.e>c.start&&w.s<c.end),fit=$('#fit').value=='1',vw=v.videoWidth,vh=v.videoHeight;
+ await new Promise(r=>{v.onseeked=r;v.currentTime=c.start});rec.start();await ac.resume();v.play();
+ await new Promise(done=>{const f=()=>{const t=v.currentTime,s=sil.find(s=>t>=s[0]+.15&&t<s[1]-.15);if(s&&!v.seeking)v.currentTime=s[1]-.15;
+  x.fillStyle='#000';x.fillRect(0,0,W,H);const k=Math.max(W/vw,H/vh);
+  if(fit){if('filter'in x)x.filter='blur(25px)';x.drawImage(v,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k);x.filter='none';const q=W/vw;x.drawImage(v,0,(H-vh*q)/2,W,vh*q)}else x.drawImage(v,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k);
+  const i=ws.findIndex(w=>t>=w.s&&t<=w.e+.25);if(i>=0){const g=ws.slice(i-i%3,i-i%3+3);x.font='54px "Archivo Black",Impact';const wd=g.map(w=>x.measureText(w.w.toUpperCase()+' ').width);let px=(W-wd.reduce((a,b)=>a+b))/2;
+   g.forEach((w,j)=>{x.lineWidth=9;x.strokeStyle='#000';x.strokeText(w.w.toUpperCase(),px,H*.74);x.fillStyle=w==ws[i]?'#e10600':'#fff';x.fillText(w.w.toUpperCase(),px,H*.74);px+=wd[j]})}
+  x.fillStyle='#e10600';x.fillRect(0,H-12,W*Math.min(1,(t-c.start)/(c.end-c.start)),12);
+  if(t>=c.end||v.ended)return done();log(`Rendering reel ${i+1}: ${Math.round(100*(t-c.start)/(c.end-c.start))}%`);requestAnimationFrame(f)};f()});
+ v.pause();const p=new Promise(r=>rec.onstop=r);rec.stop();await p;const b=new Blob(ch,{type:mime}),u=URL.createObjectURL(b);
+ box.innerHTML=`<video src="${u}" controls style="width:100%;max-height:70vh"></video><a href="${u}" download="reel-${i+1}.${mime.includes('mp4')?'mp4':'webm'}"><button>Download</button></a>`;log('Reel ready ✔')}catch(e){log(e.message)}}
+/* ---------- IDEAS ---------- */
+async function anUp(f){log('Reading analytics…');$('#an').value+='\n'+await extract(f);log('Loaded ✔')}
+async function ideas(){try{log('Thinking like a director…');const pl=[...document.querySelectorAll('.pl:checked')].map(x=>x.value);
+ const r=await chat(`Return JSON {"audience":{"suggested":"","actual":"based on the analytics","gap":"what to change"},"ideas":{"<Platform>":[{"title":"","format":"","hook":"","shoot":"exactly what to film next"}]},"shoot_next":[""]}. 4 ideas per platform using each platform's native formats; shoot_next = top 5 things to shoot.`,`Platforms: ${pl}\nNiche: ${S.niche}\nHer suggested audience: ${S.aud}\nAnalytics:\n${$('#an').value}\nLibrary:\n${kb('content ideas').slice(0,30000)}`,1);
+ const a=r.audience||{};$('#id').innerHTML=`<div class=card><h3>Audience</h3><p><b>Suggested:</b> ${esc(a.suggested||'')}</p><p><b>Actual:</b> ${esc(a.actual||'')}</p><p><b>Gap:</b> ${esc(a.gap||'')}</p></div><div class=card><h3>Shoot next</h3>${(r.shoot_next||[]).map(s=>chk('Shoot: '+s)).join('')}</div>`+
+ Object.entries(r.ideas||{}).map(([p,l])=>`<h3>${p}</h3>`+l.map(i=>`<div class=card>${chk(`[${p}] ${i.title}`,`<b>${esc(i.title)}</b>`)}<p class=m>${esc(i.format)} · Hook: ${esc(i.hook)}</p><p>🎬 ${esc(i.shoot)}</p></div>`).join('')).join('');log('Ideas ready ✔ — check the ones you want on your to-do.')}catch(e){log(e.message)}}
+const chk=(t,l)=>`<label class=row><input type=checkbox onchange="this.checked&&addT(${esc(JSON.stringify(t)).replace(/"/g,'&quot;')},'idea')"> ${l||esc(t)}</label>`;
+/* ---------- IMAGE STUDIO ---------- */
+const STY={meme:'a funny meme-style scene with expressive characters or objects',fin:'a clean, simple illustration/infographic that explains a finance concept with minimal icons',brand:'a bold, consistent brand poster graphic'};
+async function libIdeas(){try{log('Mining your library…');const r=await chat('Return JSON {"ideas":[{"mode":"meme|fin|brand","brief":""}]} with 6 punchy image ideas.',kb('money finance tips').slice(0,20000)||'No library yet: use general personal-finance topics.',1);
+ $('#ci').innerHTML=r.ideas.map(i=>`<button class=chip onclick="mode.value='${i.mode}';brief.value=this.dataset.b" data-b="${esc(i.brief).replace(/"/g,'&quot;')}">${esc(i.brief.slice(0,50))}…</button>`).join('');log('Pick an idea ✔')}catch(e){log(e.message)}}
+const wrap=(x,t,m)=>{const o=[];let l='';t.split(' ').forEach(w=>{if(x.measureText(l+w).width>m){o.push(l);l=''}l+=w+' '});l&&o.push(l);return o};
+async function gen(){try{const m=$('#mode').value;log('Writing concept…');
+ const p=await chat(`Return JSON {"image_prompt":"","top":"","bottom":"","caption":"","hashtags":[""]}. image_prompt describes ${STY[m]} and must contain NO text or letters. For memes top/bottom are short funny meme lines (edgy, safe). For other modes put a headline (max 8 words) in bottom and leave top empty.`,`Brief: ${$('#brief').value}\nLibrary:\n${kb($('#brief').value).slice(0,6000)}`,1);
+ log('Generating image…');const j=await A('/images/generations',{model:S.img||'gpt-image-1',prompt:p.image_prompt+'. STRICT palette: red #e10600, black and white only. Bold flat graphic style. No text or letters.',size:'1024x1024',n:1}),d=j.data[0];
+ const im=new Image;im.crossOrigin='anonymous';im.src=d.b64_json?'data:image/png;base64,'+d.b64_json:d.url;await im.decode();
+ const cv=document.createElement('canvas'),W=cv.width=im.width,H=cv.height=im.height,x=cv.getContext('2d');x.drawImage(im,0,0);x.textAlign='center';const fs=W/12;x.font=`${fs}px "Archivo Black",Impact`;x.lineJoin='round';
+ const txt=(t,y0,dir)=>{const L=wrap(x,(t||'').toUpperCase(),W*.92);L.forEach((l,i)=>{const y=dir>0?y0+fs*(i+1):y0-fs*(L.length-1-i);x.lineWidth=fs/5;x.strokeStyle='#000';x.strokeText(l,W/2,y);x.fillStyle=m=='meme'?'#fff':'#fff';x.fillText(l,W/2,y)})};
+ if(m=='meme'){txt(p.top,10,1);txt(p.bottom,H-20,-1)}else if(p.bottom){x.fillStyle='#e10600';x.fillRect(0,H-fs*1.9,W,fs*1.9);x.fillStyle='#000';x.fillRect(0,H-fs*1.9-6,W,6);txt(p.bottom,H-fs*1.9+8,1)}
+ if($('#badge').checked){x.textAlign='left';x.font=`${fs*.5}px "Archivo Black",Impact`;const a=x.measureText('LEARN').width,b=x.measureText('WTF').width,pd=14;x.fillStyle='#000';x.fillRect(16,16,a+b+pd*3,fs*.5+pd*2);x.fillStyle='#e10600';x.fillRect(16+a+pd*1.5,16,b+pd*1.5,fs*.5+pd*2);x.fillStyle='#fff';x.fillText('LEARN',16+pd,16+fs*.5+pd/2);x.fillText('WTF',16+a+pd*2.2,16+fs*.5+pd/2)}
+ $('#out').innerHTML='';$('#out').append(cv);const u=cv.toDataURL('image/png');$('#out').insertAdjacentHTML('beforeend',`<p>${esc(p.caption||'')}</p><p style="color:#e10600">${(p.hashtags||[]).map(h=>'#'+h.replace('#','')).join(' ')}</p><a href="${u}" download="learnwtf.png"><button>Download PNG</button></a>`);log('Image ready ✔')}catch(e){log(e.message)}}
+loadF();drawT();
+</script></body></html>
