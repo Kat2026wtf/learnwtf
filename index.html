@@ -1,1922 +1,844 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LearnWTF | Knowledge Hub & AI Studio</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Playfair Display & Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        obsidian: '#0D0D11',
-                        cardBg: '#14141C',
-                        panelBorder: '#262636',
-                        gold: {
-                            DEFAULT: '#D4AF37',
-                            light: '#F3E5AB',
-                            dark: '#AA820A'
-                        },
-                        crimson: {
-                            DEFAULT: '#DC2626',
-                            glow: '#EF4444'
-                        },
-                        emeraldMoney: {
-                            DEFAULT: '#10B981',
-                            glow: '#34D399'
-                        }
-                    },
-                    fontFamily: {
-                        serif: ['Playfair Display', 'serif'],
-                        sans: ['Inter', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #0D0D11;
-            color: #E2E8F0;
-            font-family: 'Inter', sans-serif;
-        }
-        .gold-gradient-text {
-            background: linear-gradient(135deg, #FFF099 0%, #D4AF37 50%, #997A15 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .gold-border-glow {
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
-        }
-        .gold-border-glow:hover {
-            border-color: rgba(212, 175, 55, 0.6);
-            box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
-        }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #14141C;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #262636;
-            border-radius: 4px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #D4AF37;
-        }
-        .phone-frame {
-            width: 270px;
-            height: 480px;
-            border: 12px solid #1f1f2e;
-            border-radius: 36px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.8), 0 0 0 2px rgba(212,175,55,0.4);
-            position: relative;
-            overflow: hidden;
-            background: #050508;
-        }
-        .phone-notch {
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90px;
-            height: 18px;
-            background: #1f1f2e;
-            border-bottom-left-radius: 12px;
-            border-bottom-right-radius: 12px;
-            z-index: 30;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnWTF — Forensic Finance & Content Studio</title>
+  <style>
+    :root {
+      --bg: #070709;
+      --panel: #111115;
+      --panel-2: #18181f;
+      --fg: #ffffff;
+      --muted: #b4b4c0;
+      --red: #e11d48;
+      --red-bright: #ff244e;
+      --border: #292933;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+    }
+
+    /* LOGIN GATE */
+    #loginGate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #1f0910 0%, #070709 60%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--panel);
+      border: 2px solid var(--red);
+      border-radius: 8px;
+      padding: 28px;
+    }
+
+    header {
+      border-bottom: 2px solid var(--red);
+      padding: 16px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #040406;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .wtf-badge {
+      background: var(--red);
+      color: #fff;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 18px;
+    }
+    .tag { color: var(--muted); font-size: 13px; }
+    nav {
+      display: flex;
+      gap: 8px;
+      padding: 12px 26px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    nav button {
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid var(--border);
+      padding: 10px 15px;
+      cursor: pointer;
+      font-weight: 700;
+      border-radius: 4px;
+    }
+    nav button.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+    main { max-width: 1280px; margin: 0 auto; padding: 24px 26px 64px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    .accent { color: var(--red-bright); }
+    input, textarea, select {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-family: inherit;
+    }
+    button.primary {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    button.primary:hover { background: var(--red-bright); }
+    button.ghost {
+      background: var(--panel-2);
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .file-link {
+      color: var(--red-bright);
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 3px;
+      margin-right: 6px;
+    }
+    .reel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .preview-916 {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 360px;
+      background: #000;
+      border: 1px solid var(--red);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .preview-916 video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .caption-overlay {
+      position: absolute;
+      bottom: 14px;
+      left: 10px;
+      right: 10px;
+      background: rgba(7, 7, 9, 0.86);
+      border-left: 3px solid var(--red);
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    .chat-box { max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .msg { padding: 10px 12px; border-radius: 4px; font-size: 14px; white-space: pre-wrap; }
+    .msg.user { background: #261017; border-left: 3px solid var(--red); }
+    .msg.ai { background: var(--panel-2); border-left: 3px solid #fff; }
+    .todo-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .todo-item.done span { text-decoration: line-through; color: var(--muted); }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between custom-scrollbar bg-obsidian text-slate-200 antialiased selection:bg-gold selection:text-obsidian">
+<body>
 
-    <!-- TOP NAVIGATION BAR -->
-    <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-panelBorder/80 px-4 sm:px-8 py-3 transition-all duration-300">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            
-            <!-- Logo & Slogan -->
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson to-black border border-gold/40 flex items-center justify-center shadow-lg shadow-crimson/20">
-                    <i class="fa-solid font-bold text-gold text-xl">W</i>
-                </div>
-                <div>
-                    <h1 class="text-2xl font-serif font-extrabold tracking-wide gold-gradient-text">LearnWTF</h1>
-                    <p class="text-[10px] tracking-widest uppercase text-emeraldMoney font-semibold">Knowledge Hub & AI Studio</p>
-                </div>
-            </div>
-
-            <!-- Operational Navigation Tabs -->
-            <nav class="flex items-center bg-cardBg border border-panelBorder p-1 rounded-2xl gap-1 overflow-x-auto max-w-full custom-scrollbar">
-                <button type="button" onclick="switchTab('tab-knowledge')" id="nav-tab-knowledge" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all duration-200 bg-gold text-obsidian shadow-md">
-                    <i class="fa-solid fa-vault"></i> <span>Vault & AI</span>
-                </button>
-                <button type="button" onclick="switchTab('tab-tasks')" id="nav-tab-tasks" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all duration-200 text-slate-400 hover:text-gold hover:bg-panelBorder/40">
-                    <i class="fa-solid fa-calendar-check"></i> <span>Tasks & Calendar</span>
-                </button>
-                <button type="button" onclick="switchTab('tab-studio')" id="nav-tab-studio" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all duration-200 text-slate-400 hover:text-gold hover:bg-panelBorder/40">
-                    <i class="fa-solid fa-film"></i> <span>AI Video Studio</span>
-                </button>
-                <button type="button" onclick="switchTab('tab-scheduler')" id="nav-tab-scheduler" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all duration-200 text-slate-400 hover:text-gold hover:bg-panelBorder/40">
-                    <i class="fa-solid fa-share-nodes"></i> <span>Social Publisher</span>
-                </button>
-                <button type="button" onclick="switchTab('tab-ideas')" id="nav-tab-ideas" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all duration-200 text-slate-400 hover:text-gold hover:bg-panelBorder/40">
-                    <i class="fa-solid fa-lightbulb"></i> <span>Trends & Settings</span>
-                </button>
-                <button type="button" onclick="switchTab('tab-cost')" id="nav-tab-cost" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all duration-200 text-slate-400 hover:text-gold hover:bg-panelBorder/40">
-                    <i class="fa-solid fa-calculator"></i> <span>Cost Estimator</span>
-                </button>
-            </nav>
-
-            <!-- Status Badges & Key Config -->
-            <div class="flex items-center gap-3">
-                <div class="flex items-center gap-2 bg-cardBg border border-emeraldMoney/30 px-3 py-1.5 rounded-full text-xs" title="Local Vault Storage Active">
-                    <span class="relative flex h-2 w-2">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emeraldMoney opacity-75"></span>
-                      <span class="relative inline-flex rounded-full h-2 w-2 bg-emeraldMoney"></span>
-                    </span>
-                    <i class="fa-solid fa-hard-drive text-slate-300"></i>
-                    <span class="text-emeraldMoney font-medium text-[11px]">Local Vault</span>
-                </div>
-
-                <button type="button" onclick="openApiKeyModal()" id="apiKeyStatusBtn" class="flex items-center gap-2 bg-cardBg border border-gold/40 hover:border-gold px-3 py-1.5 rounded-full text-xs text-gold transition-all">
-                    <i class="fa-solid fa-key"></i>
-                    <span id="apiKeyStatusText" class="font-medium text-[11px]">API: Not Set</span>
-                </button>
-            </div>
+  <!-- SESSION LOGIN GATE (API KEY HELD IN MEMORY ONLY) -->
+  <div id="loginGate">
+    <div class="login-card">
+      <div class="brand" style="margin-bottom:14px;">
+        <div class="wtf-badge">WTF</div>
+        <div>
+          <strong style="font-size:20px;">LEARNWTF STUDIO</strong>
+          <div class="tag">25+ Years Forensic Accounting • R-Rated Financial Truth</div>
         </div>
+      </div>
+      <p class="tag" style="line-height:1.5; margin-bottom:16px;">
+        Enter your OpenAI API key to start this session. Your key stays strictly in memory for this browser tab and clears automatically when you refresh or close.
+      </p>
+      <label class="tag">OpenAI API Key</label>
+      <input type="password" id="sessionApiKeyInput" placeholder="sk-..." autocomplete="off" />
+      <button class="primary" style="width:100%;" onclick="unlockApp()">Enter LearnWTF Studio</button>
+      <div id="loginError" class="accent" style="font-size:13px; margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION -->
+  <div id="appShell" style="display:none;">
+    <header>
+      <div class="brand">
+        <div class="wtf-badge">WTF</div>
+        <div>
+          <strong>LEARNWTF</strong>
+          <div class="tag">Forensic Finance • Entrepreneurial Lifestyle • No-BS Edition</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="tag">Session Key Active</span>
+        <button class="ghost" onclick="logoutSession()">Lock / Clear Key</button>
+      </div>
     </header>
 
-    <!-- MAIN APP WRAPPER -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-8 py-6 flex-grow w-full">
+    <nav id="tabs">
+      <button class="active" data-tab="vault">1. Vault &amp; Forensic Chat</button>
+      <button data-tab="clips">2. Video &amp; 9:16 Reel Suite</button>
+      <button data-tab="strategy">3. Multi-Platform &amp; Shoot Radar</button>
+      <button data-tab="todo">4. Weekly To-Do &amp; Email</button>
+      <button data-tab="visuals">5. WTF Visual Lab</button>
+    </nav>
 
-        <!-- ========================================== -->
-        <!-- TAB 1: KNOWLEDGE HUB & CHATBOT             -->
-        <!-- ========================================== -->
-        <section id="tab-knowledge" class="tab-content space-y-6">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-panelBorder pb-4">
-                <div>
-                    <h2 class="text-2xl font-serif font-bold text-white flex items-center gap-2">
-                        <span>Knowledge Vault</span>
-                        <span class="text-xs font-sans px-2.5 py-0.5 rounded-full bg-emeraldMoney/20 text-emeraldMoney border border-emeraldMoney/30">Auto-Renamer Active</span>
-                    </h2>
-                    <p class="text-xs text-slate-400">Uploaded files are auto-renamed by AI content analysis, saved locally, and categorized for your personal AI chatbot.</p>
-                </div>
-                <div class="flex items-center gap-3">
-                    <span class="text-xs text-slate-400"><strong class="text-gold" id="file-count-display">4</strong> Files Stored</span>
-                    <button type="button" onclick="triggerFileInput()" class="px-4 py-2 bg-gradient-to-r from-gold to-gold-dark hover:brightness-110 text-obsidian font-bold text-xs rounded-xl shadow-lg flex items-center gap-2 transition-all">
-                        <i class="fa-solid fa-cloud-arrow-up"></i> Upload to Vault
-                    </button>
-                    <input type="file" id="cloudFileInput" class="hidden" multiple onchange="handleFileUpload(event)">
-                </div>
-            </div>
+    <main>
+      <!-- TAB 1: UPLOAD, SORT BY TYPE, AUTO-RENAME BY CONTENT, PREVIEW & KB CHAT -->
+      <section id="vault" class="tab-panel active">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Knowledge Base <span class="accent">Vault</span></h2>
+            <p class="tag">Upload files from your computer. Sorted by file type, auto-renamed by content, and shared across all tabs.</p>
+            <input type="file" id="vaultFileInput" multiple />
+            <button class="primary" id="uploadBtn" onclick="handleVaultUpload()">Upload &amp; Auto-Rename</button>
+            <div id="vaultGroups" style="margin-top:16px;"></div>
+          </div>
 
-            <!-- Drag & Drop Zone -->
-            <div id="drop-zone" onclick="triggerFileInput()" class="border-2 border-dashed border-panelBorder hover:border-gold/60 bg-cardBg/50 hover:bg-cardBg p-6 rounded-2xl text-center cursor-pointer transition-all group">
-                <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-gold/10 text-gold flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
-                </div>
-                <p class="text-sm font-semibold text-slate-200">Drag and drop MP3, MP4, Images or Documents here</p>
-                <p class="text-xs text-slate-400 mt-1">Smart Engine will auto-categorize, generate context titles, and rename raw files automatically.</p>
-            </div>
+          <div class="card">
+            <h2>File <span class="accent">Preview</span> &amp; Forensic Chatbot</h2>
+            <div id="filePreviewBox" class="msg ai" style="margin-bottom:14px; max-height:190px; overflow-y:auto;">Click any renamed file on the left to inspect its preview.</div>
+            <div id="chatBox" class="chat-box"></div>
+            <textarea id="chatInput" rows="2" placeholder="Ask LearnWTF about your uploaded docs, red flags, audit traps, or hooks..."></textarea>
+            <button class="primary" onclick="sendVaultChat()">Ask LearnWTF</button>
+          </div>
+        </div>
+      </section>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <!-- Media & Document Explorer -->
-                <div class="lg:col-span-2 space-y-4">
-                    <div class="flex items-center justify-between border-b border-panelBorder pb-2">
-                        <div class="flex gap-2 flex-wrap">
-                            <button type="button" onclick="filterVault('all')" id="vault-filter-all" class="vault-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-gold/20 text-gold border border-gold/40">All Files</button>
-                            <button type="button" onclick="filterVault('mp3')" id="vault-filter-mp3" class="vault-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Audio (.MP3)</button>
-                            <button type="button" onclick="filterVault('mp4')" id="vault-filter-mp4" class="vault-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Videos (.MP4)</button>
-                            <button type="button" onclick="filterVault('picture')" id="vault-filter-picture" class="vault-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Pictures</button>
-                            <button type="button" onclick="filterVault('document')" id="vault-filter-document" class="vault-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Documents</button>
-                        </div>
-                    </div>
+      <!-- TAB 2: SOCIAL MEDIA VIDEO SUITE (MAX 2 HRS, SILENCE REMOVAL PLAN, 10/5/3 REELS, 9:16 PREVIEW, EDIT BOX) -->
+      <section id="clips" class="tab-panel">
+        <div class="card">
+          <h2>Social Media <span class="accent">Video &amp; Reel</span> Suite</h2>
+          <p class="tag">Max 2 hrs • Strips dead-air silences • 10 reels (1–2 hr), 5 reels (30–60 min), 3 reels (&lt;15 min) • Virality scored • 9:16 preview &amp; edit box</p>
+          <input type="file" id="videoInput" accept="video/*" onchange="onVideoSelected()" />
+          <div id="videoMetaInfo" class="tag" style="margin-bottom:10px;"></div>
+          <button class="primary" id="processVideoBtn" onclick="processVideoSuite()">Analyze, Strip Silences &amp; Build 9:16 Reels</button>
+        </div>
+        <div id="longFormBox" class="card" style="display:none;"></div>
+        <div id="reelsGrid" class="reel-grid"></div>
+      </section>
 
-                    <div id="vault-file-list" class="space-y-3 max-h-[500px] overflow-y-auto pr-1 custom-scrollbar"></div>
-                </div>
+      <!-- TAB 3: CONTENT IDEAS (FB, IG, YT, LINKEDIN, TIKTOK) + SUGGESTED VS ACTUAL AUDIENCE + WHAT TO SHOOT NEXT -->
+      <section id="strategy" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Audience &amp; <span class="accent">Platform</span> Strategy</h2>
+            <label class="tag">Suggested Target Audience</label>
+            <textarea id="suggestedAudience" rows="2">Founders scaling past $1M, CFOs, operators, and investors tired of guru BS.</textarea>
+            <label class="tag">Actual Target Audience (From Your Analytics)</label>
+            <textarea id="actualAnalytics" rows="3">28–45 yr old business owners and finance skeptics; highest retention on forensic fraud breakdowns and hidden cash-flow leaks.</textarea>
+            <button class="primary" id="strategyBtn" onclick="generatePlatformStrategy()">Generate Ideas &amp; What to Shoot Next</button>
+          </div>
+          <div class="card">
+            <h3>Suggested vs. <span class="accent">Actual Audience</span></h3>
+            <div id="audienceGap" class="msg ai">Run generator to compare target vs. actual audience behavior.</div>
+            <h3 style="margin-top:14px;">What to <span class="accent">Shoot Next</span></h3>
+            <div id="shootNextList"></div>
+          </div>
+        </div>
+        <div id="platformIdeasGrid" class="reel-grid"></div>
+      </section>
 
-                <!-- AI Knowledge Chatbot Side Panel -->
-                <div class="bg-cardBg border border-panelBorder rounded-2xl p-4 flex flex-col h-[560px] shadow-xl">
-                    <div class="flex items-center justify-between border-b border-panelBorder pb-3 mb-3">
-                        <div class="flex items-center gap-2">
-                            <div class="w-8 h-8 rounded-lg bg-crimson/20 border border-crimson/50 text-crimson flex items-center justify-center font-bold">
-                                <i class="fa-solid fa-robot"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-sm font-bold text-white font-serif">Vault AI Assistant</h3>
-                                <p class="text-[10px] text-emeraldMoney">Queries active Public Vault files</p>
-                            </div>
-                        </div>
-                        <span class="text-[10px] bg-gold/10 text-gold border border-gold/30 px-2 py-0.5 rounded-full">RAG Enabled</span>
-                    </div>
+      <!-- TAB 4: MINI TO-DO LIST + WEEKLY AUTO-EMAIL DIGEST -->
+      <section id="todo" class="tab-panel">
+        <div class="card">
+          <h2>Weekly <span class="accent">To-Do List</span> &amp; Email Dispatch</h2>
+          <p class="tag">Automatically populated from your vault uploads and checked content ideas.</p>
+          <label class="tag">Your Email Address for Weekly Digest</label>
+          <input type="email" id="founderEmailInput" placeholder="you@learnwtf.com" onchange="saveTodoState()" />
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="primary" onclick="emailWeeklyDigest()">Open Weekly Email Digest</button>
+            <button class="ghost" onclick="copyWeeklyDigest()">Copy Weekly Digest</button>
+          </div>
+          <div id="todoStatus" class="tag" style="margin-bottom:10px;"></div>
+          <div id="todoList"></div>
+        </div>
+      </section>
 
-                    <div id="chat-messages" class="flex-grow overflow-y-auto space-y-3 custom-scrollbar pr-2 mb-3">
-                        <div class="bg-panelBorder/50 rounded-xl p-3 border border-panelBorder/80 text-xs">
-                            <p class="text-gold font-semibold mb-1"><i class="fa-solid fa-sparkles"></i> LearnWTF Vault AI</p>
-                            <p class="text-slate-300">Welcome back. I have indexed your public knowledge files. Ask me to summarize your podcasts, pull key metrics, or extract quotes!</p>
-                        </div>
-                    </div>
-
-                    <form onsubmit="handleVaultChat(event)" class="flex gap-2 pt-2 border-t border-panelBorder">
-                        <input type="text" id="chat-input-field" placeholder="Ask your public knowledge base..." class="flex-grow bg-obsidian border border-panelBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold transition-colors">
-                        <button type="submit" class="px-4 py-2 bg-gold hover:bg-gold-light text-obsidian font-bold text-xs rounded-xl transition-all">
-                            <i class="fa-solid fa-paper-plane"></i>
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- TAB 2: TASK MANAGER & CALENDAR            -->
-        <!-- ========================================== -->
-        <section id="tab-tasks" class="tab-content space-y-6 hidden">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-panelBorder pb-4">
-                <div>
-                    <h2 class="text-2xl font-serif font-bold text-white flex items-center gap-3">
-                        <span>Task Command Center</span>
-                        <div class="flex items-center gap-1.5 text-xs">
-                            <span class="px-2 py-0.5 rounded bg-gold/20 text-gold border border-gold/40">Work</span>
-                            <span class="px-2 py-0.5 rounded bg-emeraldMoney/20 text-emeraldMoney border border-emeraldMoney/40">School</span>
-                            <span class="px-2 py-0.5 rounded bg-crimson/20 text-crimson border border-crimson/40">Podcast</span>
-                        </div>
-                    </h2>
-                    <p class="text-xs text-slate-400">Organize workflows, school projects, and podcast production schedules.</p>
-                </div>
-                <button type="button" onclick="openAddTaskModal()" class="px-4 py-2 bg-gradient-to-r from-emeraldMoney to-teal-700 text-white font-bold text-xs rounded-xl shadow-lg flex items-center gap-2 hover:brightness-110 transition-all">
-                    <i class="fa-solid fa-plus"></i> Add New Task
-                </button>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-7 bg-cardBg border border-panelBorder rounded-2xl p-5 shadow-xl space-y-4">
-                    <div class="flex items-center justify-between border-b border-panelBorder pb-3">
-                        <h3 class="font-serif font-bold text-gold text-lg flex items-center gap-2">
-                            <i class="fa-solid fa-list-check"></i> Operational Queue
-                        </h3>
-                        <div class="flex gap-1">
-                            <button type="button" onclick="filterTasks('all')" class="task-filter-btn px-2.5 py-1 rounded text-xs bg-gold/20 text-gold border border-gold/30">All</button>
-                            <button type="button" onclick="filterTasks('Work')" class="task-filter-btn px-2.5 py-1 rounded text-xs text-slate-400 hover:text-gold">Work</button>
-                            <button type="button" onclick="filterTasks('School')" class="task-filter-btn px-2.5 py-1 rounded text-xs text-slate-400 hover:text-emeraldMoney">School</button>
-                            <button type="button" onclick="filterTasks('Podcast')" class="task-filter-btn px-2.5 py-1 rounded text-xs text-slate-400 hover:text-crimson">Podcast</button>
-                        </div>
-                    </div>
-
-                    <div id="tasks-container" class="space-y-3 max-h-[460px] overflow-y-auto pr-1 custom-scrollbar"></div>
-                </div>
-
-                <div class="lg:col-span-5 bg-cardBg border border-panelBorder rounded-2xl p-5 shadow-xl flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4 border-b border-panelBorder pb-3">
-                            <h3 class="font-serif font-bold text-white text-lg flex items-center gap-2">
-                                <i class="fa-solid fa-calendar-days text-gold"></i> Schedule Calendar
-                            </h3>
-                            <span class="text-xs text-gold font-semibold" id="calendar-month-year">November 2026</span>
-                        </div>
-                        
-                        <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-slate-400 mb-2">
-                            <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
-                        </div>
-
-                        <div id="calendar-days-grid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
-                    </div>
-
-                    <div class="mt-4 pt-3 border-t border-panelBorder">
-                        <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
-                            <span class="font-bold text-white">Upcoming Deadlines</span>
-                            <span class="text-emeraldMoney"><i class="fa-solid fa-circle text-[8px]"></i> Real-Time Synced</span>
-                        </div>
-                        <div id="calendar-deadlines-preview" class="space-y-2 text-xs"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- TAB 3: AI VIDEO STUDIO & VIRAL CLIPPER     -->
-        <!-- ========================================== -->
-        <section id="tab-studio" class="tab-content space-y-6 hidden">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-panelBorder pb-4">
-                <div>
-                    <h2 class="text-2xl font-serif font-bold text-white flex items-center gap-3">
-                        <span>AI Video Studio & Viral Clipper</span>
-                        <span class="text-xs font-sans px-2.5 py-0.5 rounded-full bg-crimson/20 text-crimson border border-crimson/40 font-semibold">
-                            <i class="fa-solid fa-fire"></i> 85%+ Virality Guarantee
-                        </span>
-                    </h2>
-                    <p class="text-xs text-slate-400">Processes videos up to 2 hrs. Auto-strips silences, cuts multi-cam angles, and isolates top vertical shorts.</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="triggerStudioUpload()" class="px-4 py-2 bg-crimson hover:bg-crimson-glow text-white font-bold text-xs rounded-xl shadow-lg flex items-center gap-2 transition-all">
-                        <i class="fa-solid fa-video"></i> Import Raw Video (Up to 2h)
-                    </button>
-                    <input type="file" id="studioFileInput" accept="video/mp4,video/*" class="hidden" onchange="handleStudioUpload(event)">
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                
-                <!-- Left Control Panel -->
-                <div class="lg:col-span-4 space-y-4">
-                    <div class="bg-cardBg border border-panelBorder rounded-2xl p-4 space-y-4 shadow-xl">
-                        <h3 class="font-serif font-bold text-gold text-base border-b border-panelBorder pb-2 flex items-center gap-2">
-                            <i class="fa-solid fa-sliders"></i> Smart Editing Parameters
-                        </h3>
-
-                        <div class="space-y-1">
-                            <div class="flex justify-between text-xs">
-                                <span class="text-slate-300">Silence Removal Threshold</span>
-                                <span class="text-gold font-mono">-35 dB</span>
-                            </div>
-                            <input type="range" class="w-full accent-gold bg-obsidian rounded-lg h-1.5 cursor-pointer" min="1" max="100" value="75">
-                        </div>
-
-                        <div class="space-y-2 text-xs">
-                            <label class="flex items-center justify-between cursor-pointer p-2 rounded-lg bg-obsidian border border-panelBorder hover:border-gold/30">
-                                <span>Auto Multi-Cam Angle Cuts</span>
-                                <input type="checkbox" checked class="accent-gold w-4 h-4 rounded">
-                            </label>
-                            <label class="flex items-center justify-between cursor-pointer p-2 rounded-lg bg-obsidian border border-panelBorder hover:border-gold/30">
-                                <span>Auto-Reframe to 9:16 Vertical</span>
-                                <input type="checkbox" checked class="accent-gold w-4 h-4 rounded">
-                            </label>
-                            <label class="flex items-center justify-between cursor-pointer p-2 rounded-lg bg-obsidian border border-panelBorder hover:border-gold/30">
-                                <span>Enforce Virality Threshold (&ge; 85%)</span>
-                                <input type="checkbox" checked class="accent-emeraldMoney w-4 h-4 rounded">
-                            </label>
-                        </div>
-
-                        <button type="button" onclick="runStudioClipper()" id="runClipperBtn" class="w-full py-3 bg-gradient-to-r from-gold via-yellow-500 to-gold-dark hover:brightness-110 text-obsidian font-extrabold text-xs rounded-xl shadow-xl flex items-center justify-center gap-2 transition-all uppercase tracking-wider">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Viral Shorts & Full Video
-                        </button>
-                    </div>
-
-                    <!-- AI Conversational Video Edit Prompt Chat -->
-                    <div class="bg-cardBg border border-panelBorder rounded-2xl p-4 space-y-3 shadow-xl">
-                        <h3 class="font-serif font-bold text-white text-xs flex items-center gap-2">
-                            <i class="fa-solid fa-comments text-gold"></i> AI Video Edit Prompt
-                        </h3>
-                        <p class="text-[11px] text-slate-400">Instruct the editor on custom visual tweaks or captions.</p>
-                        
-                        <div id="video-prompt-log" class="text-xs bg-obsidian p-2.5 rounded-xl border border-panelBorder max-h-28 overflow-y-auto space-y-1 text-slate-300">
-                            <p class="text-emeraldMoney"><i class="fa-solid fa-check"></i> Applied: Removed 4m 12s of silences & filler words.</p>
-                            <p class="text-gold"><i class="fa-solid fa-check"></i> Applied: Auto dynamic zoom on punchlines.</p>
-                        </div>
-
-                        <form onsubmit="handleVideoEditPrompt(event)" class="flex gap-2">
-                            <input type="text" id="video-edit-input" placeholder="e.g. Make captions gold or emerald" class="flex-grow bg-obsidian border border-panelBorder rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-gold">
-                            <button type="submit" class="px-3 py-1.5 bg-panelBorder hover:bg-gold text-slate-200 hover:text-obsidian rounded-xl text-xs font-bold transition-all">
-                                Send
-                            </button>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- Right Video Preview Stage -->
-                <div class="lg:col-span-8 bg-cardBg border border-panelBorder rounded-2xl p-5 shadow-xl flex flex-col justify-between space-y-6">
-                    <div>
-                        <div class="flex items-center justify-between border-b border-panelBorder pb-3 mb-4">
-                            <div class="flex items-center gap-3">
-                                <h3 class="font-serif font-bold text-white text-lg" id="current-preview-title">Stop Saving Paper Money (The Inflation Trap)</h3>
-                                <span class="px-2 py-0.5 rounded-full text-[10px] bg-emeraldMoney/20 text-emeraldMoney border border-emeraldMoney/40 font-bold" id="preview-virality-badge">Virality Score: 95%</span>
-                            </div>
-                            <span class="text-xs text-slate-400 font-mono" id="current-preview-duration">Duration: 00:45</span>
-                        </div>
-
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                            <!-- Adaptive Phone / Widescreen Frame -->
-                            <div class="md:col-span-5 flex flex-col items-center justify-center">
-                                <div id="studio-frame-wrapper" class="phone-frame flex flex-col justify-between p-3 group transition-all duration-300">
-                                    <div id="studio-phone-notch" class="phone-notch"></div>
-                                    <div id="phone-screen-content" onclick="toggleStudioVideoPlay()" class="h-full w-full rounded-2xl bg-gradient-to-b from-zinc-900 via-obsidian to-black border border-gold/20 flex flex-col justify-between p-3 relative overflow-hidden mt-1 cursor-pointer select-none">
-                                        <video id="studio-video-player" class="hidden absolute inset-0 w-full h-full object-cover z-0" playsinline loop></video>
-                                        <div id="studio-video-bg-pattern" class="absolute inset-0 opacity-20 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:16px_16px] animate-pulse"></div>
-                                        
-                                        <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/70 to-transparent pointer-events-none z-10"></div>
-                                        <div class="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-black/90 via-black/50 to-transparent pointer-events-none z-10"></div>
-
-                                        <div class="flex justify-between items-center z-20 pt-2">
-                                            <span id="phone-clip-badge" class="bg-crimson/90 backdrop-blur-sm text-white text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shadow">🔥 Viral Short (9:16)</span>
-                                            <span id="phone-views-badge" class="text-[10px] text-gold font-bold bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-full border border-gold/20"><i class="fa-solid fa-eye"></i> 1.2M+</span>
-                                        </div>
-
-                                        <div id="studio-center-controls" class="z-20 my-auto flex items-center justify-center transition-opacity duration-200">
-                                            <div id="studio-play-btn" class="w-12 h-12 rounded-full bg-black/60 backdrop-blur-md hover:bg-gold border border-gold/70 text-gold hover:text-obsidian flex items-center justify-center shadow-2xl transition-all transform hover:scale-110">
-                                                <i id="studio-play-icon" class="fa-solid fa-play text-base ml-0.5"></i>
-                                            </div>
-                                        </div>
-
-                                        <div class="z-20 space-y-2.5">
-                                            <div id="phone-caption-container" class="text-center px-2">
-                                                <span id="phone-caption-preview" class="inline-block text-sm font-black text-white uppercase tracking-wide leading-snug" style="text-shadow: 0 2px 10px rgba(0,0,0,0.95), 0 0 2px #000, 1px 1px 0 #000, -1px -1px 0 #000;">
-                                                    STOP SAVING <span class="text-gold">PAPER</span> MONEY
-                                                </span>
-                                            </div>
-
-                                            <div onclick="event.stopPropagation()" class="space-y-1 pt-1">
-                                                <div class="flex items-center justify-between text-[10px] text-slate-300 px-0.5">
-                                                    <span class="font-semibold text-white/90">@LearnWTF</span>
-                                                    <span id="phone-timecode-display" class="text-emeraldMoney font-mono font-bold">00:00 / 00:45</span>
-                                                </div>
-                                                <div class="w-full bg-white/20 h-1.5 rounded-full overflow-hidden cursor-pointer hover:h-2 transition-all" onclick="seekStudioVideo(event)">
-                                                    <div id="studio-progress-bar" class="bg-gold h-full w-0 transition-all duration-150"></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <p class="text-[10px] text-slate-400 mt-2 text-center"><i class="fa-solid fa-hand-pointer text-gold"></i> Click video to play/pause &bull; Captions positioned in safe zone</p>
-                            </div>
-
-                            <!-- Shorts Clip Chooser Grid -->
-                            <div class="md:col-span-7 space-y-3">
-                                <div class="flex items-center justify-between">
-                                    <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider">
-                                        Generated Cuts & Viral Shorts (&ge;85%)
-                                    </h4>
-                                    <span id="studio-source-status" class="text-[10px] text-gold font-mono">Demo Master Loaded</span>
-                                </div>
-
-                                <div id="shorts-list-container" class="space-y-2.5 max-h-[360px] overflow-y-auto pr-1 custom-scrollbar"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="pt-4 border-t border-panelBorder flex flex-col sm:flex-row items-center justify-between gap-3">
-                        <button type="button" onclick="downloadCurrentVideo()" class="w-full sm:w-auto px-4 py-2.5 bg-panelBorder hover:bg-slate-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all">
-                            <i class="fa-solid fa-download"></i> Download Video File
-                        </button>
-                        <button type="button" onclick="transferToScheduler()" class="w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-emeraldMoney to-teal-600 hover:brightness-110 text-white rounded-xl text-xs font-extrabold shadow-xl flex items-center justify-center gap-2 transition-all tracking-wider uppercase">
-                            <i class="fa-solid fa-paper-plane"></i> Export Selected Clip to Tab 4 Post Scheduler
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- TAB 4: MULTI-PLATFORM AUTO-SCHEDULER       -->
-        <!-- ========================================== -->
-        <section id="tab-scheduler" class="tab-content space-y-6 hidden">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-panelBorder pb-4">
-                <div>
-                    <h2 class="text-2xl font-serif font-bold text-white flex items-center gap-3">
-                        <span>Multi-Platform Publisher & Auto-Scheduler</span>
-                        <span class="text-xs font-sans px-2 py-0.5 rounded bg-gold/20 text-gold border border-gold/30 font-semibold">9:16 Format Optimized</span>
-                    </h2>
-                    <p class="text-xs text-slate-400">Connect accounts, automatically generate viral captions/hashtags, and schedule or publish immediately.</p>
-                </div>
-                <span class="text-xs text-slate-400" id="queue-count-badge"><strong>2</strong> Clips Queued for Posting</span>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div class="bg-cardBg border border-panelBorder p-3 rounded-2xl flex items-center justify-between hover:border-gold/40 transition-all">
-                    <div class="flex items-center gap-2.5">
-                        <i class="fa-brands fa-tiktok text-pink-500 text-xl"></i>
-                        <div>
-                            <p class="text-xs font-bold text-white">TikTok</p>
-                            <p class="text-[10px] text-emeraldMoney" id="status-tiktok">Connected</p>
-                        </div>
-                    </div>
-                    <input type="checkbox" checked onchange="toggleAccount('tiktok')" class="accent-gold w-4 h-4 cursor-pointer">
-                </div>
-                <div class="bg-cardBg border border-panelBorder p-3 rounded-2xl flex items-center justify-between hover:border-gold/40 transition-all">
-                    <div class="flex items-center gap-2.5">
-                        <i class="fa-brands fa-instagram text-rose-500 text-xl"></i>
-                        <div>
-                            <p class="text-xs font-bold text-white">IG Reels</p>
-                            <p class="text-[10px] text-emeraldMoney" id="status-instagram">Connected</p>
-                        </div>
-                    </div>
-                    <input type="checkbox" checked onchange="toggleAccount('instagram')" class="accent-gold w-4 h-4 cursor-pointer">
-                </div>
-                <div class="bg-cardBg border border-panelBorder p-3 rounded-2xl flex items-center justify-between hover:border-gold/40 transition-all">
-                    <div class="flex items-center gap-2.5">
-                        <i class="fa-brands fa-youtube text-red-600 text-xl"></i>
-                        <div>
-                            <p class="text-xs font-bold text-white">YT Shorts</p>
-                            <p class="text-[10px] text-emeraldMoney" id="status-youtube">Connected</p>
-                        </div>
-                    </div>
-                    <input type="checkbox" checked onchange="toggleAccount('youtube')" class="accent-gold w-4 h-4 cursor-pointer">
-                </div>
-                <div class="bg-cardBg border border-panelBorder p-3 rounded-2xl flex items-center justify-between hover:border-gold/40 transition-all">
-                    <div class="flex items-center gap-2.5">
-                        <i class="fa-brands fa-facebook text-blue-500 text-xl"></i>
-                        <div>
-                            <p class="text-xs font-bold text-white">FB Reels</p>
-                            <p class="text-[10px] text-emeraldMoney" id="status-facebook">Connected</p>
-                        </div>
-                    </div>
-                    <input type="checkbox" checked onchange="toggleAccount('facebook')" class="accent-gold w-4 h-4 cursor-pointer">
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-5 bg-cardBg border border-panelBorder rounded-2xl p-4 space-y-3 shadow-xl">
-                    <h3 class="font-serif font-bold text-gold text-base border-b border-panelBorder pb-2 flex items-center justify-between">
-                        <span><i class="fa-solid fa-list-ul"></i> Pending Video Queue</span>
-                        <span class="text-xs text-slate-400 font-sans">Tab 3 Imports</span>
-                    </h3>
-                    <div id="publisher-queue-list" class="space-y-3 max-h-[460px] overflow-y-auto pr-1 custom-scrollbar"></div>
-                </div>
-
-                <div class="lg:col-span-7 bg-cardBg border border-panelBorder rounded-2xl p-5 shadow-xl space-y-4">
-                    <div class="flex items-center justify-between border-b border-panelBorder pb-3">
-                        <h3 class="font-serif font-bold text-white text-base flex items-center gap-2">
-                            <i class="fa-solid fa-pen-to-square text-gold"></i> AI Caption & Hashtag Configuration
-                        </h3>
-                        <button type="button" onclick="generateFreshCaptions()" class="px-3 py-1 bg-gold/20 hover:bg-gold text-gold hover:text-obsidian border border-gold/40 rounded-xl text-xs font-bold transition-all">
-                            <i class="fa-solid fa-rotate"></i> Regenerate AI Captions
-                        </button>
-                    </div>
-
-                    <div class="space-y-2">
-                        <label class="text-xs text-slate-300 font-semibold flex justify-between">
-                            <span>Post Caption & Hook</span>
-                            <span class="text-emeraldMoney text-[10px]">Formatted for 9:16 Viewport</span>
-                        </label>
-                        <textarea id="post-caption-input" rows="4" class="w-full bg-obsidian border border-panelBorder rounded-xl p-3 text-xs text-white focus:outline-none focus:border-gold font-sans leading-relaxed custom-scrollbar" placeholder="Generated viral caption..."></textarea>
-                    </div>
-
-                    <div class="space-y-2">
-                        <label class="text-xs text-slate-300 font-semibold">AI Niche Hashtags</label>
-                        <input type="text" id="post-hashtags-input" class="w-full bg-obsidian border border-panelBorder rounded-xl px-3 py-2 text-xs text-gold font-mono focus:outline-none focus:border-gold" value="#WealthHacks #FinancialFreedom #LearnWTF #MoneyTok #PassiveIncome">
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                        <div>
-                            <label class="text-xs text-slate-300 font-semibold block mb-1">Publishing Date</label>
-                            <input type="date" id="schedule-date-input" class="w-full bg-obsidian border border-panelBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold">
-                        </div>
-                        <div>
-                            <label class="text-xs text-slate-300 font-semibold block mb-1">Publishing Time</label>
-                            <input type="time" id="schedule-time-input" value="18:30" class="w-full bg-obsidian border border-panelBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold">
-                        </div>
-                    </div>
-
-                    <div class="pt-4 border-t border-panelBorder flex flex-col sm:flex-row items-center justify-between gap-3">
-                        <button type="button" onclick="downloadActivePostVideo()" class="w-full sm:w-auto px-4 py-2.5 bg-panelBorder hover:bg-slate-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all">
-                            <i class="fa-solid fa-download"></i> Download Video & Reels
-                        </button>
-
-                        <div class="flex items-center gap-2 w-full sm:w-auto">
-                            <button type="button" onclick="schedulePostAction()" class="flex-1 sm:flex-none px-4 py-2.5 bg-gold hover:bg-gold-light text-obsidian font-extrabold rounded-xl text-xs shadow-lg transition-all">
-                                <i class="fa-solid fa-clock"></i> Schedule Post
-                            </button>
-                            <button type="button" onclick="publishNowAction()" class="flex-1 sm:flex-none px-5 py-2.5 bg-crimson hover:bg-crimson-glow text-white font-extrabold rounded-xl text-xs shadow-lg transition-all">
-                                <i class="fa-solid fa-paper-plane"></i> Post Immediately
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- TAB 5: NICHE CONTENT IDEAS & API CONFIG    -->
-        <!-- ========================================== -->
-        <section id="tab-ideas" class="tab-content space-y-6 hidden">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-panelBorder pb-4">
-                <div>
-                    <h2 class="text-2xl font-serif font-bold text-white flex items-center gap-3">
-                        <span>Niche Content AI Idea Engine & GitHub Setup</span>
-                        <span class="text-xs font-sans px-2.5 py-0.5 rounded-full bg-emeraldMoney/20 text-emeraldMoney border border-emeraldMoney/40 font-semibold">Zero Host Cost</span>
-                    </h2>
-                    <p class="text-xs text-slate-400">Content ideas adjust dynamically as you upload more videos. Configured for GitHub Pages execution.</p>
-                </div>
-                <button type="button" onclick="refreshTrendingIdeas()" class="px-4 py-2 bg-gold hover:bg-gold-light text-obsidian font-bold text-xs rounded-xl shadow-lg flex items-center gap-2 transition-all">
-                    <i class="fa-solid fa-arrows-rotate"></i> Refresh Niche Trends
-                </button>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-7 bg-cardBg border border-panelBorder rounded-2xl p-5 space-y-4 shadow-xl">
-                    <h3 class="font-serif font-bold text-gold text-base border-b border-panelBorder pb-3 flex items-center justify-between">
-                        <span><i class="fa-solid fa-fire text-crimson"></i> Personalized Trending Video Ideas</span>
-                        <span class="text-[11px] text-emeraldMoney font-sans font-normal">Adapted from your uploaded content</span>
-                    </h3>
-
-                    <div id="trending-ideas-container" class="space-y-3.5 max-h-[480px] overflow-y-auto pr-1 custom-scrollbar"></div>
-                </div>
-
-                <div class="lg:col-span-5 space-y-4">
-                    <div class="bg-cardBg border border-gold/40 rounded-2xl p-5 space-y-3 shadow-xl gold-border-glow">
-                        <h3 class="font-serif font-bold text-gold text-base flex items-center gap-2">
-                            <i class="fa-solid fa-key"></i> OpenAI ChatGPT API Key
-                        </h3>
-                        <p class="text-xs text-slate-300">
-                            Provide your personal OpenAI key to run AI Vault RAG, auto-captions, and clip analysis directly from your browser.
-                        </p>
-                        
-                        <div class="space-y-2">
-                            <input type="password" id="tab5-apikey-input" placeholder="sk-proj-..." class="w-full bg-obsidian border border-panelBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold font-mono">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[10px] text-slate-400"><i class="fa-solid fa-shield-halved text-emeraldMoney"></i> Stored in local browser vault</span>
-                                <button type="button" onclick="saveApiKeyTab5()" class="px-4 py-1.5 bg-gold hover:bg-gold-light text-obsidian font-bold text-xs rounded-xl transition-all">
-                                    Save Key
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-cardBg border border-panelBorder rounded-2xl p-5 space-y-3 shadow-xl">
-                        <h3 class="font-serif font-bold text-white text-base flex items-center gap-2">
-                            <i class="fa-brands fa-github text-gold"></i> GitHub Pages Host Guide
-                        </h3>
-                        <p class="text-xs text-slate-300 leading-relaxed">
-                            Run LearnWTF securely with <strong>zero server costs</strong>:
-                        </p>
-                        <ol class="list-decimal list-inside text-xs text-slate-400 space-y-2 pl-1">
-                            <li>Create a repository on <strong class="text-white">GitHub.com</strong> named <code class="text-gold font-mono">learnwtf</code>.</li>
-                            <li>Upload this <code class="text-gold font-mono">index.html</code> file to the root of the repository.</li>
-                            <li>Navigate to <strong>Settings &rarr; Pages</strong> and select <em>main branch / root</em>.</li>
-                            <li>Your app will be live at <code class="text-emeraldMoney font-mono">https://username.github.io/learnwtf</code>.</li>
-                        </ol>
-                        <div class="p-2.5 rounded-xl bg-obsidian border border-emeraldMoney/30 text-[11px] text-emeraldMoney flex items-center gap-2 mt-2">
-                            <i class="fa-solid fa-lock text-sm"></i>
-                            <span>Your API key stays safely hidden in your personal browser storage.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- TAB 6: REAL-TIME COST ESTIMATOR            -->
-        <!-- ========================================== -->
-        <section id="tab-cost" class="tab-content space-y-6 hidden">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-panelBorder pb-4">
-                <div>
-                    <h2 class="text-2xl font-serif font-bold text-white flex items-center gap-3">
-                        <span>API Cost & SaaS Savings Calculator</span>
-                        <span class="text-xs font-sans px-2.5 py-0.5 rounded-full bg-emeraldMoney/20 text-emeraldMoney border border-emeraldMoney/40 font-semibold">
-                            <i class="fa-solid fa-piggy-bank"></i> Pay-As-You-Go Efficiency
-                        </span>
-                    </h2>
-                    <p class="text-xs text-slate-400">Calculate real-time OpenAI spending for video transcription, AI vault queries, and viral caption generation vs. costly SaaS subscriptions.</p>
-                </div>
-                <div class="flex items-center gap-3">
-                    <div class="bg-cardBg border border-emeraldMoney/40 px-3 py-1.5 rounded-xl text-xs">
-                        <span class="text-slate-400">Estimated SaaS Savings: </span>
-                        <strong class="text-emeraldMoney font-mono text-sm" id="header-monthly-savings">$70.45/mo</strong>
-                    </div>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-7 space-y-4">
-                    <div class="bg-cardBg border border-panelBorder rounded-2xl p-5 space-y-5 shadow-xl">
-                        <h3 class="font-serif font-bold text-gold text-base border-b border-panelBorder pb-2 flex items-center justify-between">
-                            <span><i class="fa-solid fa-sliders text-gold"></i> Usage Estimates & Model Selection</span>
-                            <span class="text-[11px] font-sans text-slate-400">Adjust parameters</span>
-                        </h3>
-
-                        <div class="space-y-1">
-                            <label class="text-xs text-slate-300 font-semibold flex justify-between">
-                                <span>Primary Chat Model</span>
-                                <span class="text-gold text-[10px]" id="model-pricing-badge">GPT-4o ($2.50 / 1M Input Tokens)</span>
-                            </label>
-                            <select id="costModelSelect" onchange="calculateCosts()" class="w-full bg-obsidian border border-panelBorder rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-gold">
-                                <option value="gpt-4o" selected>GPT-4o (High Intelligence, $2.50 / $10.00 per 1M tokens)</option>
-                                <option value="gpt-4o-mini">GPT-4o-mini (Ultra Fast & Cheap, $0.15 / $0.60 per 1M tokens)</option>
-                                <option value="gpt-4-turbo">GPT-4 Turbo ($10.00 / $30.00 per 1M tokens)</option>
-                            </select>
-                        </div>
-
-                        <div class="space-y-2">
-                            <div class="flex justify-between text-xs">
-                                <span class="text-slate-300 font-semibold"><i class="fa-solid fa-microphone-lines text-gold"></i> Monthly Video/Audio Processed (Whisper AI)</span>
-                                <span class="text-emeraldMoney font-mono font-bold" id="video-min-display">120 mins/mo</span>
-                            </div>
-                            <input type="range" id="videoMinInput" min="0" max="1000" value="120" step="10" oninput="calculateCosts()" class="w-full accent-gold bg-obsidian rounded-lg h-2 cursor-pointer">
-                            <div class="flex justify-between text-[10px] text-slate-500">
-                                <span>0 mins</span>
-                                <span>500 mins (~8 hrs)</span>
-                                <span>1,000 mins (~16 hrs)</span>
-                            </div>
-                        </div>
-
-                        <div class="space-y-2">
-                            <div class="flex justify-between text-xs">
-                                <span class="text-slate-300 font-semibold"><i class="fa-solid fa-comments text-gold"></i> Monthly AI Vault Chat Prompts</span>
-                                <span class="text-gold font-mono font-bold" id="prompts-count-display">150 queries/mo</span>
-                            </div>
-                            <input type="range" id="promptsInput" min="0" max="1000" value="150" step="10" oninput="calculateCosts()" class="w-full accent-gold bg-obsidian rounded-lg h-2 cursor-pointer">
-                        </div>
-
-                        <div class="space-y-2">
-                            <div class="flex justify-between text-xs">
-                                <span class="text-slate-300 font-semibold"><i class="fa-solid fa-scissors text-crimson"></i> Monthly Viral Shorts & Captions Generated</span>
-                                <span class="text-crimson font-mono font-bold" id="shorts-count-display">25 clips/mo</span>
-                            </div>
-                            <input type="range" id="shortsCountInput" min="0" max="200" value="25" step="5" oninput="calculateCosts()" class="w-full accent-crimson bg-obsidian rounded-lg h-2 cursor-pointer">
-                        </div>
-
-                        <div class="pt-2 border-t border-panelBorder flex items-center gap-2">
-                            <span class="text-[11px] text-slate-400">Quick Presets:</span>
-                            <button type="button" onclick="setCostPreset('casual')" class="px-3 py-1 bg-panelBorder hover:bg-gold/20 text-slate-300 hover:text-gold text-xs rounded-lg transition-all">Casual Creator</button>
-                            <button type="button" onclick="setCostPreset('pro')" class="px-3 py-1 bg-panelBorder hover:bg-gold/20 text-slate-300 hover:text-gold text-xs rounded-lg transition-all">Pro Podcaster</button>
-                            <button type="button" onclick="setCostPreset('agency')" class="px-3 py-1 bg-panelBorder hover:bg-gold/20 text-slate-300 hover:text-gold text-xs rounded-lg transition-all">Media Agency</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-5 space-y-4">
-                    <div class="bg-cardBg border border-gold/40 rounded-2xl p-5 shadow-xl gold-border-glow space-y-4">
-                        <div class="flex items-center justify-between border-b border-panelBorder pb-3">
-                            <h3 class="font-serif font-bold text-white text-base">Estimated Direct API Cost</h3>
-                            <span class="text-[10px] bg-emeraldMoney/20 text-emeraldMoney border border-emeraldMoney/40 px-2 py-0.5 rounded-full font-bold">Zero Host Overhead</span>
-                        </div>
-
-                        <div class="text-center py-2">
-                            <p class="text-4xl font-serif font-extrabold gold-gradient-text" id="total-api-cost-display">$1.55</p>
-                            <p class="text-xs text-slate-400 mt-1">Per Month (Estimated OpenAI Token Usage)</p>
-                        </div>
-
-                        <div class="space-y-2 text-xs bg-obsidian p-3 rounded-xl border border-panelBorder">
-                            <div class="flex justify-between">
-                                <span class="text-slate-400"><i class="fa-solid fa-microphone text-gold"></i> Whisper Audio Transcription:</span>
-                                <span class="text-white font-mono font-bold" id="breakdown-whisper">$0.72</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-400"><i class="fa-solid fa-vault text-gold"></i> Knowledge Vault AI Chat:</span>
-                                <span class="text-white font-mono font-bold" id="breakdown-vault">$0.38</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-400"><i class="fa-solid fa-film text-crimson"></i> Shorts Reframe & Captions:</span>
-                                <span class="text-white font-mono font-bold" id="breakdown-shorts">$0.45</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-cardBg border border-panelBorder rounded-2xl p-5 shadow-xl space-y-3">
-                        <h3 class="font-serif font-bold text-emeraldMoney text-base flex items-center justify-between">
-                            <span><i class="fa-solid fa-scale-balanced"></i> Traditional SaaS vs LearnWTF</span>
-                            <span class="text-xs text-slate-400 font-sans">Monthly Cost</span>
-                        </h3>
-
-                        <div class="space-y-2 text-xs">
-                            <div class="flex justify-between items-center p-2 rounded-lg bg-obsidian border border-panelBorder">
-                                <span class="text-slate-300">Opus Clip Pro (Viral Shorts)</span>
-                                <span class="text-crimson font-mono line-through font-bold">$29.00/mo</span>
-                            </div>
-                            <div class="flex justify-between items-center p-2 rounded-lg bg-obsidian border border-panelBorder">
-                                <span class="text-slate-300">Notion AI + Vault Workspace</span>
-                                <span class="text-crimson font-mono line-through font-bold">$10.00/mo</span>
-                            </div>
-                            <div class="flex justify-between items-center p-2 rounded-lg bg-obsidian border border-panelBorder">
-                                <span class="text-slate-300">Buffer / Hootsuite Publisher</span>
-                                <span class="text-crimson font-mono line-through font-bold">$18.00/mo</span>
-                            </div>
-                            <div class="flex justify-between items-center p-2 rounded-lg bg-obsidian border border-panelBorder">
-                                <span class="text-slate-300">Descript / Silence Cutter</span>
-                                <span class="text-crimson font-mono line-through font-bold">$15.00/mo</span>
-                            </div>
-                        </div>
-
-                        <div class="pt-2 border-t border-panelBorder flex justify-between items-center">
-                            <div>
-                                <p class="text-[10px] text-slate-400 uppercase tracking-wider">Total SaaS Cost</p>
-                                <p class="text-sm font-bold text-crimson font-mono line-through">$72.00 / mo</p>
-                            </div>
-                            <div class="text-right">
-                                <p class="text-[10px] text-emeraldMoney uppercase tracking-wider font-bold">Your Monthly Savings</p>
-                                <p class="text-lg font-serif font-extrabold text-emeraldMoney font-mono" id="card-savings-display">$70.45 / mo</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+      <!-- TAB 5: WTF VISUAL LAB (MEMES, FINANCE GRAPHICS, CONSISTENT WTF BRAND IDENTIFIER) -->
+      <section id="visuals" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <h2>LearnWTF <span class="accent">Creative Director</span> Lab</h2>
+            <label class="tag">Select Visual Format</label>
+            <select id="visualMode">
+              <option value="meme">R-Rated Meme</option>
+              <option value="finance_graphic">Simple Illustration / Graphic of Finance Concept</option>
+              <option value="wtf_identifier">Consistent WTF Brand Identifier</option>
+            </select>
+            <label class="tag">Concept / Brief (Uses Your Library Automatically)</label>
+            <textarea id="visualPrompt" rows="3" placeholder="e.g., Founder flexing fake EBITDA while payroll bounces on Friday..."></textarea>
+            <button class="primary" id="visualBtn" onclick="generateWtfVisual()">Generate Red / Black / White Visual</button>
+          </div>
+          <div class="card">
+            <h3>Generated <span class="accent">Brand Asset</span></h3>
+            <div id="visualOutput" class="tag">Select a format and generate your asset.</div>
+          </div>
+        </div>
+      </section>
     </main>
+  </div>
 
-    <!-- FOOTER -->
-    <footer class="border-t border-panelBorder/80 bg-obsidian py-4 px-4 sm:px-8 text-center text-[11px] text-slate-500">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <p>&copy; 2026 <strong class="text-gold">LearnWTF</strong>. Private Client-Side Workspace.</p>
-            <p>Zero Server Cost &bull; Local Browser Vault Persistence</p>
-        </div>
-    </footer>
+  <script>
+    // Ephemeral in-memory key only (cleared on refresh/close)
+    let SESSION_OPENAI_KEY = "";
+    let vaultFiles = JSON.parse(localStorage.getItem("learnwtf_vault") || "[]");
+    let todoItems = JSON.parse(localStorage.getItem("learnwtf_todos") || "[]");
+    let selectedVideoUrl = "";
+    let selectedVideoDuration = 0;
+    let currentReels = [];
 
-    <!-- ========================================== -->
-    <!-- MODALS & TOAST NOTIFICATIONS               -->
-    <!-- ========================================== -->
-    <!-- API Key Modal -->
-    <div id="apiKeyModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-cardBg border border-gold/50 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-panelBorder pb-3">
-                <h3 class="font-serif font-bold text-gold text-lg flex items-center gap-2"><i class="fa-solid fa-key"></i> OpenAI API Configuration</h3>
-                <button type="button" onclick="closeApiKeyModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+    const BRAND_SYSTEM_PROMPT = `
+You are the AI brain, forensic accountant, and R-rated social creative director for LearnWTF:
+financial education and entrepreneurial lifestyle founded by a forensic accountant with 25+ years
+of real-world experience exposing cooked books, cash-flow lies, and fake gurus.
+Tone: sharp, R-rated, unapologetic, profanity-friendly where punchy, zero corporate fluff, 100% financially accurate.
+`;
+
+    function unlockApp() {
+      const key = document.getElementById("sessionApiKeyInput").value.trim();
+      if (!key.startsWith("sk-")) {
+        document.getElementById("loginError").textContent = "Enter a valid OpenAI API key starting with sk-";
+        return;
+      }
+      SESSION_OPENAI_KEY = key;
+      document.getElementById("sessionApiKeyInput").value = "";
+      document.getElementById("loginGate").style.display = "none";
+      document.getElementById("appShell").style.display = "block";
+      document.getElementById("founderEmailInput").value = localStorage.getItem("learnwtf_email") || "";
+      renderVault();
+      renderTodos();
+    }
+
+    function logoutSession() {
+      SESSION_OPENAI_KEY = "";
+      document.getElementById("appShell").style.display = "none";
+      document.getElementById("loginGate").style.display = "flex";
+    }
+
+    document.querySelectorAll("nav button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    async function callOpenAIText(systemPrompt, userPrompt, jsonOutput = false) {
+      const res = await fetch("https://api.openai.com/v1/responses", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${SESSION_OPENAI_KEY}`
+        },
+        body: JSON.stringify({
+          model: "gpt-6.2-sol",
+          input: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: userPrompt }
+          ],
+          ...(jsonOutput ? { text: { format: { type: "json_object" } } } : {})
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || "OpenAI API error");
+      return data.output_text || data.output?.[0]?.content?.[0]?.text || "";
+    }
+
+    // TAB 1: UPLOAD, CATEGORIZE BY FILE TYPE, AUTO-RENAME BY CONTENT, PREVIEW & KB CHAT
+    function detectCategory(filename) {
+      const ext = (filename.split(".").pop() || "").toLowerCase();
+      if (["mp4", "mov", "webm", "mkv", "avi"].includes(ext)) return "Video";
+      if (["mp3", "wav", "m4a"].includes(ext)) return "Audio";
+      if (["csv", "xlsx", "xls", "pdf", "doc", "docx", "txt", "md", "json"].includes(ext)) return "Documents & Spreadsheets";
+      if (["png", "jpg", "jpeg", "webp"].includes(ext)) return "Images";
+      return "Other";
+    }
+
+    async function handleVaultUpload() {
+      const input = document.getElementById("vaultFileInput");
+      if (!input.files.length) return;
+      const btn = document.getElementById("uploadBtn");
+      btn.textContent = "Analyzing & Renaming...";
+      btn.disabled = true;
+
+      try {
+        for (const file of Array.from(input.files)) {
+          const ext = file.name.includes(".") ? "." + file.name.split(".").pop().toLowerCase() : "";
+          const category = detectCategory(file.name);
+          let rawPreview = "";
+
+          if (file.type.startsWith("text/") || /\.(txt|md|csv|json)$/i.test(file.name)) {
+            rawPreview = (await file.text()).slice(0, 6000);
+          } else {
+            rawPreview = `Binary file (${category}) • Original name: ${file.name} • Size: ${Math.round(file.size / 1024)} KB`;
+          }
+
+          const rawJson = await callOpenAIText(
+            BRAND_SYSTEM_PROMPT,
+            `Rename this file based on its content/purpose and write a 2-sentence forensic summary.
+Return strict JSON: {"slug":"short-kebab-case-name","summary":"2-sentence summary"}
+File info/content:\n${rawPreview.slice(0, 2500)}`,
+            true
+          );
+          const parsed = JSON.parse(rawJson);
+          const cleanSlug = (parsed.slug || "learnwtf-doc").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "");
+          const renamed = `${cleanSlug}${ext}`;
+
+          const record = {
+            id: "f_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            originalName: file.name,
+            renamed,
+            category,
+            preview: rawPreview,
+            summary: parsed.summary || ""
+          };
+          vaultFiles.unshift(record);
+          todoItems.unshift({
+            id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+            text: `Turn uploaded ${category} (${renamed}) into LearnWTF content`,
+            done: false,
+            source: "Upload"
+          });
+        }
+        localStorage.setItem("learnwtf_vault", JSON.stringify(vaultFiles));
+        saveTodoState();
+        renderVault();
+        renderTodos();
+        input.value = "";
+      } catch (err) {
+        alert("Upload error: " + err.message);
+      } finally {
+        btn.textContent = "Upload & Auto-Rename";
+        btn.disabled = false;
+      }
+    }
+
+    function renderVault() {
+      const grouped = {};
+      vaultFiles.forEach((f) => {
+        grouped[f.category] = grouped[f.category] || [];
+        grouped[f.category].push(f);
+      });
+      const el = document.getElementById("vaultGroups");
+      el.innerHTML = Object.keys(grouped).length
+        ? Object.entries(grouped)
+            .map(
+              ([cat, list]) => `
+            <div style="margin-bottom:14px;">
+              <div class="pill">${escapeHtml(cat)}</div>
+              ${list
+                .map(
+                  (f) =>
+                    `<div style="margin-top:6px;"><span class="file-link" onclick='previewVaultFile(${JSON.stringify(f.id)})'>${escapeHtml(f.renamed)}</span> <span class="tag">(${escapeHtml(f.originalName)})</span></div>`
+                )
+                .join("")}
+            </div>`
+            )
+            .join("")
+        : '<div class="tag">No files uploaded yet.</div>';
+    }
+
+    function previewVaultFile(id) {
+      const f = vaultFiles.find((x) => x.id === id);
+      if (!f) return;
+      document.getElementById("filePreviewBox").textContent =
+        `RENAMED: ${f.renamed}\nTYPE: ${f.category}\nSUMMARY: ${f.summary}\n\nCONTENT PREVIEW:\n${f.preview}`;
+    }
+
+    function getVaultSummary() {
+      return vaultFiles.map((f) => `${f.renamed} (${f.category}): ${f.summary}`).join(" | ");
+    }
+
+    async function sendVaultChat() {
+      const input = document.getElementById("chatInput");
+      const q = input.value.trim();
+      if (!q) return;
+      const box = document.getElementById("chatBox");
+      box.innerHTML += `<div class="msg user">${escapeHtml(q)}</div>`;
+      input.value = "";
+
+      const kb = vaultFiles
+        .slice(0, 8)
+        .map((f) => `FILE: ${f.renamed}\nSUMMARY: ${f.summary}\nEXCERPT: ${f.preview.slice(0, 1200)}`)
+        .join("\n---\n");
+
+      try {
+        const reply = await callOpenAIText(
+          `${BRAND_SYSTEM_PROMPT}\nAnswer strictly grounded in the uploaded LearnWTF knowledge base below.`,
+          `KNOWLEDGE BASE:\n${kb || "No files uploaded yet."}\n\nQUESTION:\n${q}`
+        );
+        box.innerHTML += `<div class="msg ai">${escapeHtml(reply)}</div>`;
+        box.scrollTop = box.scrollHeight;
+      } catch (err) {
+        box.innerHTML += `<div class="msg ai">Error: ${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    // TAB 2: VIDEO SUITE (MAX 2 HRS, 10/5/3 REELS, SILENCE CUTS, 9:16 PREVIEW, VIRALITY SCORE, EDIT BOX)
+    function onVideoSelected() {
+      const file = document.getElementById("videoInput").files[0];
+      if (!file) return;
+      if (selectedVideoUrl) URL.revokeObjectURL(selectedVideoUrl);
+      selectedVideoUrl = URL.createObjectURL(file);
+
+      const probe = document.createElement("video");
+      probe.preload = "metadata";
+      probe.src = selectedVideoUrl;
+      probe.onloadedmetadata = () => {
+        if (probe.duration > 7200) {
+          alert("Max video length is 2 hours (120 minutes).");
+          document.getElementById("videoInput").value = "";
+          return;
+        }
+        selectedVideoDuration = Math.round(probe.duration);
+        const mins = Math.round(selectedVideoDuration / 60);
+        const target = mins >= 60 ? 10 : mins >= 30 ? 5 : 3;
+        document.getElementById("videoMetaInfo").textContent =
+          `Loaded: ${file.name} (${mins} min ${selectedVideoDuration % 60}s) → Will generate ${target} 9:16 reels + cleaned long-form cut.`;
+      };
+    }
+
+    async function processVideoSuite() {
+      const file = document.getElementById("videoInput").files[0];
+      if (!file) return alert("Select a video file first (max 2 hours).");
+
+      const mins = selectedVideoDuration / 60;
+      const reelCount = mins >= 60 ? 10 : mins >= 30 ? 5 : 3;
+      const btn = document.getElementById("processVideoBtn");
+      btn.textContent = "Stripping Silences & Scoring Reels...";
+      btn.disabled = true;
+
+      try {
+        const rawJson = await callOpenAIText(
+          BRAND_SYSTEM_PROMPT,
+          `A creator uploaded "${file.name}" (${Math.max(1, Math.round(mins))} minutes long, max 120 min).
+Vault context: ${getVaultSummary() || "Forensic accounting, bad books, cash flow traps"}
+Create a silence-trimmed long-form plan AND exactly ${reelCount} 9:16 short-form reels.
+Return strict JSON:
+{
+  "longFormTitle": "string",
+  "silenceRemovalNotes": "string",
+  "reels": [
+    {
+      "index": 1,
+      "title": "string",
+      "startSec": 15,
+      "endSec": 50,
+      "viralityScore": 91,
+      "viralityWhy": "string",
+      "onScreenCaption": "PUNCHY 9:16 BURNED CAPTION",
+      "socialCaption": "Full post caption",
+      "hashtags": ["#LearnWTF", "#ForensicAccounting"],
+      "bestPostingTime": "Tue 11:30 AM EST"
+    }
+  ]
+}`,
+          true
+        );
+        const plan = JSON.parse(rawJson);
+
+        const lf = document.getElementById("longFormBox");
+        lf.style.display = "block";
+        lf.innerHTML = `
+          <h3>Cleaned Long-Form Master: <span class="accent">${escapeHtml(plan.longFormTitle || file.name)}</span></h3>
+          <p class="tag">${escapeHtml(plan.silenceRemovalNotes || "Dead air and pauses flagged for removal.")}</p>
+          <video src="${selectedVideoUrl}" controls style="width:100%; max-height:300px; background:#000;"></video>
+          <div style="margin-top:8px;"><a class="file-link" href="${selectedVideoUrl}" download="learnwtf-longform-${escapeHtml(file.name)}">Download Long-Form Video</a></div>
+        `;
+
+        currentReels = (plan.reels || []).slice(0, reelCount);
+        renderReels();
+      } catch (err) {
+        alert("Video suite error: " + err.message);
+      } finally {
+        btn.textContent = "Analyze, Strip Silences & Build 9:16 Reels";
+        btn.disabled = false;
+      }
+    }
+
+    function renderReels() {
+      const grid = document.getElementById("reelsGrid");
+      grid.innerHTML = currentReels
+        .map(
+          (r, idx) => `
+          <div class="card">
+            <div class="pill">VIRALITY: ${r.viralityScore}/100</div>
+            <span class="tag">${escapeHtml(r.bestPostingTime || "")}</span>
+            <h3 style="margin-top:8px;">#${r.index}: ${escapeHtml(r.title)}</h3>
+            <div class="preview-916">
+              <video id="vid_${idx}" src="${selectedVideoUrl}#t=${r.startSec || 0},${r.endSec || 35}" controls muted playsinline></video>
+              <div class="caption-overlay">${escapeHtml(r.onScreenCaption || "")}</div>
             </div>
-            <p class="text-xs text-slate-300 leading-relaxed">Enter your personal OpenAI API Key. It stays stored exclusively in your browser's local cache and is never shared publicly.</p>
-            <input type="password" id="modalApiKeyInput" placeholder="sk-proj-..." class="w-full bg-obsidian border border-panelBorder rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-gold font-mono">
-            <div class="flex justify-end gap-2 pt-2">
-                <button type="button" onclick="closeApiKeyModal()" class="px-4 py-2 bg-panelBorder text-slate-300 rounded-xl text-xs font-bold">Cancel</button>
-                <button type="button" onclick="saveApiKeyModal()" class="px-5 py-2 bg-gold hover:bg-gold-light text-obsidian rounded-xl text-xs font-extrabold">Save Key</button>
+            <p style="font-size:13px;"><strong>Post Caption:</strong> ${escapeHtml(r.socialCaption || "")}</p>
+            <p class="tag">${(r.hashtags || []).map(escapeHtml).join(" ")}</p>
+            <p class="tag">${escapeHtml(r.viralityWhy || "")}</p>
+            <input type="text" id="reelEdit_${idx}" placeholder="Suggestion edit box (e.g., sharper R-rated hook, shorter caption)..." />
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="ghost" onclick="editReel(${idx})">Apply Edit</button>
+              <button class="primary" onclick="downloadReelPack(${idx})">Download 9:16 Clip + Captions</button>
             </div>
-        </div>
-    </div>
+          </div>`
+        )
+        .join("");
+    }
 
-    <!-- Add Task Modal -->
-    <div id="addTaskModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-cardBg border border-emeraldMoney/50 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-panelBorder pb-3">
-                <h3 class="font-serif font-bold text-white text-lg flex items-center gap-2"><i class="fa-solid fa-plus text-emeraldMoney"></i> Create New Task</h3>
-                <button type="button" onclick="closeAddTaskModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <form onsubmit="handleCreateTaskSubmit(event)" class="space-y-3">
-                <div>
-                    <label class="text-xs text-slate-300 font-semibold block mb-1">Task Title</label>
-                    <input type="text" id="newTaskTitle" required placeholder="e.g. Record Podcast Intro" class="w-full bg-obsidian border border-panelBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="text-xs text-slate-300 font-semibold block mb-1">Category</label>
-                        <select id="newTaskCategory" class="w-full bg-obsidian border border-panelBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold">
-                            <option value="Work">Work</option>
-                            <option value="School">School</option>
-                            <option value="Podcast">Podcast</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="text-xs text-slate-300 font-semibold block mb-1">Due Date</label>
-                        <input type="date" id="newTaskDate" value="2026-11-14" required class="w-full bg-obsidian border border-panelBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold">
-                    </div>
-                </div>
-                <div>
-                    <label class="text-xs text-slate-300 font-semibold block mb-1">Notes</label>
-                    <textarea id="newTaskNotes" rows="2" placeholder="Optional details..." class="w-full bg-obsidian border border-panelBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold"></textarea>
-                </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" onclick="closeAddTaskModal()" class="px-4 py-2 bg-panelBorder text-slate-300 rounded-xl text-xs font-bold">Cancel</button>
-                    <button type="submit" class="px-5 py-2 bg-emeraldMoney text-obsidian rounded-xl text-xs font-extrabold">Add Task</button>
-                </div>
-            </form>
-        </div>
-    </div>
+    async function editReel(idx) {
+      const note = document.getElementById(`reelEdit_${idx}`).value.trim();
+      if (!note) return;
+      try {
+        const updatedJson = await callOpenAIText(
+          BRAND_SYSTEM_PROMPT,
+          `Revise this reel using the creator's suggestion. Return strict JSON with "title", "onScreenCaption", "socialCaption", "hashtags", "bestPostingTime", "viralityScore", "viralityWhy".
+Current Reel: ${JSON.stringify(currentReels[idx])}
+Creator Edit Suggestion: ${note}`,
+          true
+        );
+        currentReels[idx] = { ...currentReels[idx], ...JSON.parse(updatedJson) };
+        renderReels();
+      } catch (err) {
+        alert("Edit error: " + err.message);
+      }
+    }
 
-    <!-- Toast Container -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    function downloadReelPack(idx) {
+      const r = currentReels[idx];
+      const text = `${r.title}\nVirality: ${r.viralityScore}/100\nBest Time: ${r.bestPostingTime}\nTimestamps: ${r.startSec}s - ${r.endSec}s\nOn-Screen Caption: ${r.onScreenCaption}\n\nSocial Caption:\n${r.socialCaption}\n\nHashtags: ${(r.hashtags || []).join(" ")}`;
+      const blob = new Blob([text], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `learnwtf-reel-${r.index}-9x16-kit.txt`;
+      a.click();
+    }
 
-    <!-- ========================================== -->
-    <!-- JAVASCRIPT LOGIC & STATE ENGINE           -->
-    <!-- ========================================== -->
-    <script>
-        const state = {
-            apiKey: localStorage.getItem('learnwtf_api_key') || '',
-            activeTab: 'tab-knowledge',
-            activeVaultFilter: 'all',
-            activeTaskFilter: 'all',
-            vaultFiles: JSON.parse(localStorage.getItem('learnwtf_vault_files')) || [
-                { id: 'f1', rawName: 'podcast_raw_01.mp3', smartName: 'Episode_42_Wealth_Hacks.mp3', type: 'mp3', access: 'public', date: '2026-11-08', size: '48.2 MB', context: 'Deep dive into passive income streams and asset allocation strategy.' },
-                { id: 'f2', rawName: 'video_shoot_final.mp4', smartName: 'Masterclass_Finance_Strategy_v1.mp4', type: 'mp4', access: 'public', date: '2026-11-09', size: '1.2 GB', duration: '01:42:15', context: '2 hour lecture covering market psychology and option leverage.' },
-                { id: 'f3', rawName: 'IMG_8842.png', smartName: 'Portfolio_Breakdown_Graph.png', type: 'picture', access: 'private', date: '2026-11-07', size: '4.1 MB', context: 'Infographic of asset distribution.' },
-                { id: 'f4', rawName: 'notes_lecture_3.docx', smartName: 'Syllabus_Real_Estate_Structuring.docx', type: 'document', access: 'public', date: '2026-11-05', size: '820 KB', context: 'School lecture notes on entity formation and asset protection.' }
-            ],
-            tasks: JSON.parse(localStorage.getItem('learnwtf_tasks')) || [
-                { id: 't1', title: 'Edit & Publish Episode 42 Podcast Clips', category: 'Podcast', date: '2026-11-11', completed: false, notes: 'Extract 3 viral shorts >= 85% virality.' },
-                { id: 't2', title: 'Complete Corporate Tax Structuring Assignment', category: 'School', date: '2026-11-13', completed: false, notes: 'Review Syllabus_Real_Estate_Structuring.docx in Vault.' },
-                { id: 't3', title: 'Q4 Portfolio Rebalance & Cashflow Audit', category: 'Work', date: '2026-11-15', completed: true, notes: 'Verify dividend yields and treasury allocations.' }
-            ],
-            uploadedVideoUrl: null,
-            uploadedVideoName: 'Masterclass_Finance_Strategy.mp4',
-            uploadedVideoDurationSec: 2535,
-            isVideoPlaying: false,
-            captionStyleColor: 'gold',
-            viralShorts: [
-                { id: 'master', isMaster: true, title: 'Full Master Video (Silences Cut & Multi-Cam)', virality: 94, duration: '42:15', startTime: 0, endTime: 2535, hook: 'Complete Edited Episode', viewsEst: 'Full Cut', captions: ['WELCOME BACK TO THE CHANNEL', 'TODAY WE BREAK DOWN REAL WEALTH', 'LET\'S DIVE STRAIGHT INTO IT'] },
-                { id: 's1', isMaster: false, title: 'Stop Saving Paper Money (The Inflation Trap)', virality: 95, duration: '00:45', startTime: 0, endTime: 45, hook: 'Extreme High Hook', viewsEst: '1.2M+', captions: ['STOP SAVING PAPER MONEY', 'INFLATION EATS YOUR CASH DAILY', 'OWN CASH-FLOWING ASSETS INSTEAD'] },
-                { id: 's2', isMaster: false, title: '3 Tax Secrets Ultra-Rich People Use', virality: 92, duration: '00:58', startTime: 45, endTime: 103, hook: 'High Financial Curiosity', viewsEst: '850K+', captions: ['THE ULTRA-RICH DON\'T PAY TAXES', 'HERE ARE THE 3 LEGAL ENTITIES', 'SAVE THIS BEFORE IT\'S GONE'] },
-                { id: 's3', isMaster: false, title: 'How To Build a 7-Figure Portfolio in College', virality: 88, duration: '00:52', startTime: 103, endTime: 155, hook: 'Strong Student Relevance', viewsEst: '620K+', captions: ['START BUILDING WEALTH IN COLLEGE', 'COMPOUND INTEREST IS YOUR EDGE', 'FOLLOW FOR DAILY PLAYBOOKS'] }
-            ],
-            selectedShortIndex: 1,
-            publisherQueue: [
-                { id: 'pq1', title: 'Stop Saving Paper Money (The Inflation Trap)', virality: 95, caption: '🚨 Paper money is losing value every single day. Here is how top investors store wealth instead. Save this clip before it gets taken down! 💸🔥', hashtags: '#LearnWTF #FinancialFreedom #WealthHacks #MoneyTok #Investing' },
-                { id: 'pq2', title: '3 Tax Secrets Ultra-Rich People Use', virality: 92, caption: 'Legally lower your tax burden with these 3 entity strategies taught in top finance schools. 📈🏆', hashtags: '#TaxHacks #RealEstate #BusinessOwner #WealthStrategy' }
-            ],
-            selectedQueueIndex: 0,
-            trendingIdeas: [
-                { id: 'i1', title: 'Why 90% of College Grads Fail at Wealth Building', category: 'School & Finance', trendScore: '98% Trending', scriptHook: '"They teach you calculus, but never taught you how to read a balance sheet..."' },
-                { id: 'i2', title: 'How to Launch a Podcast that Monetizes on Day 1', category: 'Podcast Masterclass', trendScore: '94% Trending', scriptHook: '"Sponsorships are dead. Here is the modern high-ticket affiliate funnel..."' },
-                { id: 'i3', title: 'The 3-Asset Portfolio for Financial Freedom', category: 'Work & Wealth', trendScore: '91% Trending', scriptHook: '"Stop diversification overload. Here are the 3 pillars of true cashflow..."' }
-            ]
-        };
+    // TAB 3: CONTENT IDEAS ACROSS 5 PLATFORMS + AUDIENCE GAP + WHAT TO SHOOT NEXT
+    async function generatePlatformStrategy() {
+      const btn = document.getElementById("strategyBtn");
+      btn.textContent = "Analyzing Audiences & Platforms...";
+      btn.disabled = true;
 
-        window.addEventListener('DOMContentLoaded', () => {
-            try {
-                updateApiKeyUI();
-                renderVaultFiles();
-                renderTasks();
-                renderCalendar();
-                renderStudioShorts();
-                renderPublisherQueue();
-                renderTrendingIdeas();
-                calculateCosts();
-            } catch (err) {
-                console.error('Initialization error:', err);
-            }
+      try {
+        const rawJson = await callOpenAIText(
+          BRAND_SYSTEM_PROMPT,
+          `Generate platform-tailored content ideas and next-shoot recommendations for LearnWTF.
+Vault Library: ${getVaultSummary() || "Forensic audits, cash-flow manipulation, founder comp"}
+Suggested Target Audience: ${document.getElementById("suggestedAudience").value}
+Actual Target Audience (Analytics): ${document.getElementById("actualAnalytics").value}
+
+Return strict JSON:
+{
+  "audienceGapAnalysis": "string",
+  "platforms": {
+    "Facebook": ["idea 1", "idea 2"],
+    "Instagram": ["idea 1", "idea 2"],
+    "YouTube": ["idea 1", "idea 2"],
+    "LinkedIn": ["idea 1", "idea 2"],
+    "TikTok": ["idea 1", "idea 2"]
+  },
+  "whatToShootNext": [
+    { "hook": "string", "format": "string", "whyItHits": "string" }
+  ]
+}`,
+          true
+        );
+        const data = JSON.parse(rawJson);
+        document.getElementById("audienceGap").textContent = data.audienceGapAnalysis || "";
+        document.getElementById("shootNextList").innerHTML = (data.whatToShootNext || [])
+          .map(
+            (s) =>
+              `<div class="msg user"><strong>${escapeHtml(s.hook)}</strong> (${escapeHtml(s.format)})<br><span class="tag">${escapeHtml(s.whyItHits)}</span></div>`
+          )
+          .join("");
+
+        document.getElementById("platformIdeasGrid").innerHTML = Object.entries(data.platforms || {})
+          .map(
+            ([platform, ideas]) => `
+            <div class="card">
+              <h3><span class="accent">${escapeHtml(platform)}</span></h3>
+              ${(ideas || [])
+                .map(
+                  (idea) => `
+                  <div style="margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:8px;">
+                    <div style="font-size:14px;">${escapeHtml(idea)}</div>
+                    <button class="ghost" style="margin-top:6px;" onclick='checkIdeaToTodo(${JSON.stringify(`[${platform}] ${idea}`)})'>✓ Check into Weekly To-Do</button>
+                  </div>`
+                )
+                .join("")}
+            </div>`
+          )
+          .join("");
+      } catch (err) {
+        alert("Strategy error: " + err.message);
+      } finally {
+        btn.textContent = "Generate Ideas & What to Shoot Next";
+        btn.disabled = false;
+      }
+    }
+
+    // TAB 4: MINI TO-DO LIST & WEEKLY EMAIL DIGEST
+    function checkIdeaToTodo(text) {
+      todoItems.unshift({
+        id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        text,
+        done: false,
+        source: "Checked Idea"
+      });
+      saveTodoState();
+      renderTodos();
+      alert("Added to Weekly To-Do List.");
+    }
+
+    function saveTodoState() {
+      localStorage.setItem("learnwtf_todos", JSON.stringify(todoItems));
+      localStorage.setItem("learnwtf_email", document.getElementById("founderEmailInput").value.trim());
+    }
+
+    function renderTodos() {
+      const el = document.getElementById("todoList");
+      el.innerHTML = todoItems.length
+        ? todoItems
+            .map(
+              (t) => `
+              <div class="todo-item ${t.done ? "done" : ""}">
+                <input type="checkbox" ${t.done ? "checked" : ""} style="width:auto; margin:0;" onchange='toggleTodo("${t.id}")' />
+                <span><strong>[${escapeHtml(t.source)}]</strong> ${escapeHtml(t.text)}</span>
+              </div>`
+            )
+            .join("")
+        : '<div class="tag">No items yet. Upload files in Tab 1 or check ideas in Tab 3.</div>';
+    }
+
+    function toggleTodo(id) {
+      const item = todoItems.find((x) => x.id === id);
+      if (item) item.done = !item.done;
+      saveTodoState();
+      renderTodos();
+    }
+
+    function buildWeeklyDigestText() {
+      const open = todoItems.filter((t) => !t.done);
+      return (
+        "LEARNWTF WEEKLY ACTION LIST\n===========================\n\n" +
+        (open.length
+          ? open.map((t, i) => `${i + 1}. [${t.source}] ${t.text}`).join("\n")
+          : "All tasks completed this week.")
+      );
+    }
+
+    function copyWeeklyDigest() {
+      navigator.clipboard.writeText(buildWeeklyDigestText());
+      document.getElementById("todoStatus").textContent = "Weekly digest copied to clipboard.";
+    }
+
+    function emailWeeklyDigest() {
+      const email = document.getElementById("founderEmailInput").value.trim();
+      const subject = encodeURIComponent("LearnWTF Weekly Hit List");
+      const body = encodeURIComponent(buildWeeklyDigestText());
+      window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
+    }
+
+    // TAB 5: IMAGE GENERATION (MEMES, FINANCE GRAPHICS, CONSISTENT WTF BRAND IDENTIFIER)
+    async function generateWtfVisual() {
+      const mode = document.getElementById("visualMode").value;
+      const concept = document.getElementById("visualPrompt").value.trim();
+      if (!concept) return alert("Enter a concept or brief first.");
+
+      const btn = document.getElementById("visualBtn");
+      btn.textContent = "Generating Red / Black / White Asset...";
+      btn.disabled = true;
+
+      const modeInstructions = {
+        meme: "Design a sharp, R-rated social media meme for LearnWTF (25-year forensic accountant exposing fake business numbers). Bold high-contrast typography, stark black background, pure white text, high-emphasis crimson red accents.",
+        finance_graphic: "Design a clean, minimalist editorial finance concept illustration/diagram for LearnWTF. Strict three-color palette ONLY: jet black (#070709), pure white (#ffffff), and high-emphasis red (#e11d48).",
+        wtf_identifier: "Design a consistent, iconic 'WTF' brand identifier stamp/badge/emblem for LearnWTF. Bold geometric 'WTF' monogram, jet black background, pure white and high-emphasis crimson red (#e11d48) forensic audit stamp aesthetic."
+      };
+
+      const prompt = `${modeInstructions[mode]}
+Concept: ${concept}
+Brand Library Context: ${getVaultSummary().slice(0, 600)}
+STRICT COLOR RULE: Use ONLY red, black, and white.`;
+
+      try {
+        const res = await fetch("https://api.openai.com/v1/images/generations", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${SESSION_OPENAI_KEY}`
+          },
+          body: JSON.stringify({
+            model: "gpt-image-2.6-flare",
+            prompt,
+            size: "1024x1024"
+          })
         });
-
-        function saveStateToLocal() {
-            try {
-                localStorage.setItem('learnwtf_vault_files', JSON.stringify(state.vaultFiles));
-                localStorage.setItem('learnwtf_tasks', JSON.stringify(state.tasks));
-            } catch (e) {
-                console.warn('Local storage quota exceeded:', e);
-            }
-        }
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
-            const toast = document.createElement('div');
-            const bgClass = type === 'success' ? 'bg-emeraldMoney border-emerald-400 text-obsidian' :
-                             type === 'crimson' ? 'bg-crimson border-red-400 text-white' :
-                             'bg-cardBg border-gold/50 text-gold';
-            
-            toast.className = `pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl border text-xs font-bold shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 ${bgClass}`;
-            toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-bell'}"></i> <span>${message}</span>`;
-            
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            }, 10);
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
-
-        // TAB NAVIGATION LOGIC
-        function switchTab(tabId) {
-            state.activeTab = tabId;
-            document.querySelectorAll('.tab-content').forEach(el => {
-                el.classList.add('hidden');
-            });
-            const targetSection = document.getElementById(tabId);
-            if (targetSection) {
-                targetSection.classList.remove('hidden');
-            }
-
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.className = "tab-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all duration-200 text-slate-400 hover:text-gold hover:bg-panelBorder/40";
-            });
-
-            const activeNavBtn = document.getElementById(`nav-${tabId}`);
-            if (activeNavBtn) {
-                activeNavBtn.className = "tab-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all duration-200 bg-gold text-obsidian shadow-md";
-            }
-        }
-
-        // API KEY MANAGEMENT LOGIC
-        function updateApiKeyUI() {
-            const statusBtnText = document.getElementById('apiKeyStatusText');
-            const statusBtn = document.getElementById('apiKeyStatusBtn');
-            const tab5Input = document.getElementById('tab5-apikey-input');
-
-            if (state.apiKey && state.apiKey.trim().length > 5) {
-                if (statusBtnText) statusBtnText.innerText = "API: Active";
-                if (statusBtn) statusBtn.className = "flex items-center gap-2 bg-cardBg border border-emeraldMoney/40 hover:border-emeraldMoney px-3 py-1.5 rounded-full text-xs text-emeraldMoney transition-all";
-                if (tab5Input) tab5Input.value = state.apiKey;
-            } else {
-                if (statusBtnText) statusBtnText.innerText = "API: Not Set";
-                if (statusBtn) statusBtn.className = "flex items-center gap-2 bg-cardBg border border-crimson/40 hover:border-crimson px-3 py-1.5 rounded-full text-xs text-crimson transition-all";
-            }
-        }
-
-        function openApiKeyModal() { document.getElementById('apiKeyModal').classList.remove('hidden'); }
-        function closeApiKeyModal() { document.getElementById('apiKeyModal').classList.add('hidden'); }
-
-        function saveApiKeyModal() {
-            const val = document.getElementById('modalApiKeyInput').value.trim();
-            if(val) {
-                state.apiKey = val;
-                localStorage.setItem('learnwtf_api_key', val);
-                updateApiKeyUI();
-                closeApiKeyModal();
-                showToast("OpenAI Key saved successfully!", "success");
-            }
-        }
-
-        function saveApiKeyTab5() {
-            const val = document.getElementById('tab5-apikey-input').value.trim();
-            if(val) {
-                state.apiKey = val;
-                localStorage.setItem('learnwtf_api_key', val);
-                updateApiKeyUI();
-                showToast("OpenAI Key updated in Local Vault!", "success");
-            }
-        }
-
-        // ==========================================
-        // TAB 1: VAULT & AUTO-RENAMER LOGIC
-        // ==========================================
-        function triggerFileInput() {
-            document.getElementById('cloudFileInput').click();
-        }
-
-        function handleFileUpload(event) {
-            const files = event.target.files;
-            if (!files || files.length === 0) return;
-
-            Array.from(files).forEach((file, i) => {
-                const ext = file.name.split('.').pop().toLowerCase();
-                let type = 'document';
-                if (['mp3', 'wav', 'aac', 'm4a'].includes(ext)) type = 'mp3';
-                else if (['mp4', 'mov', 'avi', 'mkv'].includes(ext)) type = 'mp4';
-                else if (['png', 'jpg', 'jpeg', 'webp', 'svg'].includes(ext)) type = 'picture';
-
-                const smartPrefixes = {
-                    mp3: 'Podcast_Episode_Raw_',
-                    mp4: 'Masterclass_Recording_',
-                    picture: 'Finance_Visual_Chart_',
-                    document: 'Knowledge_Syllabus_Doc_'
-                };
-                const smartName = `${smartPrefixes[type]}${Math.floor(Math.random() * 90 + 10)}_${file.name.replace(/\.[^/.]+$/, "")}.${ext}`;
-
-                const newVaultFile = {
-                    id: 'f_' + Date.now() + i,
-                    rawName: file.name,
-                    smartName: smartName,
-                    type: type,
-                    access: 'public',
-                    date: new Date().toISOString().split('T')[0],
-                    size: (file.size / (1024 * 1024)).toFixed(1) + ' MB',
-                    context: `Auto-indexed document saved locally in Knowledge Vault.`
-                };
-                state.vaultFiles.unshift(newVaultFile);
-            });
-
-            saveStateToLocal();
-            renderVaultFiles();
-            showToast(`Uploaded & Auto-Renamed ${files.length} file(s) into Knowledge Vault!`, "success");
-            refreshTrendingIdeas();
-        }
-
-        function deleteVaultFile(fileId) {
-            state.vaultFiles = state.vaultFiles.filter(f => f.id !== fileId);
-            saveStateToLocal();
-            renderVaultFiles();
-            showToast("File removed from Knowledge Vault.", "crimson");
-        }
-
-        function filterVault(filterType) {
-            state.activeVaultFilter = filterType;
-            document.querySelectorAll('.vault-filter-btn').forEach(btn => {
-                btn.className = "vault-filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-400 hover:text-white";
-            });
-            const activeFilterBtn = document.getElementById(`vault-filter-${filterType}`);
-            if (activeFilterBtn) {
-                activeFilterBtn.className = "vault-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-gold/20 text-gold border border-gold/40";
-            }
-            renderVaultFiles();
-        }
-
-        function toggleFileAccess(fileId) {
-            const file = state.vaultFiles.find(f => f.id === fileId);
-            if (file) {
-                file.access = file.access === 'public' ? 'private' : 'public';
-                saveStateToLocal();
-                renderVaultFiles();
-                showToast(`File set to ${file.access.toUpperCase()} access mode.`, file.access === 'public' ? 'success' : 'crimson');
-            }
-        }
-
-        function convertFileToTask(fileId) {
-            const file = state.vaultFiles.find(f => f.id === fileId);
-            if (!file) return;
-
-            const newTask = {
-                id: 't_' + Date.now(),
-                title: `Review Vault Doc: ${file.smartName}`,
-                category: file.type === 'mp3' || file.type === 'mp4' ? 'Podcast' : 'School',
-                date: new Date().toISOString().split('T')[0],
-                completed: false,
-                notes: `Generated from Vault file (${file.size}). Context: ${file.context}`
-            };
-            state.tasks.unshift(newTask);
-            saveStateToLocal();
-            renderTasks();
-            renderCalendar();
-            showToast(`Converted "${file.smartName}" to Task in Tab 2!`, "success");
-        }
-
-        function renderVaultFiles() {
-            const container = document.getElementById('vault-file-list');
-            if (!container) return;
-            document.getElementById('file-count-display').innerText = state.vaultFiles.length;
-
-            const filtered = state.vaultFiles.filter(f => state.activeVaultFilter === 'all' || f.type === state.activeVaultFilter);
-
-            if (filtered.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-500 italic text-center py-8">No files matching this category in Knowledge Vault.</p>`;
-                return;
-            }
-
-            container.innerHTML = filtered.map(f => {
-                let typeIcon = 'fa-file-lines text-slate-400';
-                let badgeClass = 'bg-slate-800 text-slate-300';
-                if (f.type === 'mp3') { typeIcon = 'fa-file-audio text-gold'; badgeClass = 'bg-gold/10 text-gold border border-gold/30'; }
-                else if (f.type === 'mp4') { typeIcon = 'fa-file-video text-crimson'; badgeClass = 'bg-crimson/10 text-crimson border border-crimson/30'; }
-                else if (f.type === 'picture') { typeIcon = 'fa-file-image text-emeraldMoney'; badgeClass = 'bg-emeraldMoney/10 text-emeraldMoney border border-emeraldMoney/30'; }
-
-                const isPublic = f.access === 'public';
-
-                return `
-                <div class="bg-cardBg border border-panelBorder hover:border-gold/30 p-3.5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
-                    <div class="flex items-start gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-obsidian border border-panelBorder flex items-center justify-center shrink-0">
-                            <i class="fa-solid ${typeIcon} text-lg"></i>
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <h4 class="text-xs font-bold text-white font-mono">${f.smartName}</h4>
-                                <span class="text-[9px] px-2 py-0.5 rounded-full ${badgeClass} uppercase font-semibold">${f.type}</span>
-                            </div>
-                            <p class="text-[10px] text-slate-400 mt-0.5">Raw Original: <span class="italic text-slate-500">${f.rawName}</span> &bull; ${f.size} &bull; ${f.date}</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-2 self-end sm:self-center">
-                        <button type="button" onclick="toggleFileAccess('${f.id}')" class="px-2.5 py-1 rounded-xl text-[10px] font-bold flex items-center gap-1.5 transition-all ${isPublic ? 'bg-emeraldMoney/20 text-emeraldMoney border border-emeraldMoney/40' : 'bg-crimson/20 text-crimson border border-crimson/40'}">
-                            <i class="fa-solid ${isPublic ? 'fa-globe' : 'fa-lock'}"></i>
-                            <span>${isPublic ? 'Public AI' : 'Private'}</span>
-                        </button>
-                        
-                        <button type="button" onclick="convertFileToTask('${f.id}')" title="Convert to Task" class="px-2.5 py-1 bg-panelBorder hover:bg-gold hover:text-obsidian text-slate-300 rounded-xl text-[10px] font-bold transition-all flex items-center gap-1">
-                            <i class="fa-solid fa-plus"></i> Task
-                        </button>
-
-                        <button type="button" onclick="deleteVaultFile('${f.id}')" title="Delete Upload" class="px-2.5 py-1 bg-panelBorder hover:bg-crimson hover:text-white text-slate-400 rounded-xl text-[10px] font-bold transition-all flex items-center gap-1">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-                </div>
-                `;
-            }).join('');
-        }
-
-        function handleVaultChat(event) {
-            event.preventDefault();
-            const input = document.getElementById('chat-input-field');
-            const query = input.value.trim();
-            if (!query) return;
-
-            const chatMessages = document.getElementById('chat-messages');
-
-            chatMessages.innerHTML += `
-                <div class="bg-obsidian/80 rounded-xl p-3 border border-panelBorder text-xs text-right">
-                    <p class="text-slate-400 font-semibold mb-1">You</p>
-                    <p class="text-white">${query}</p>
-                </div>
-            `;
-
-            input.value = '';
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-
-            setTimeout(() => {
-                const publicFiles = state.vaultFiles.filter(f => f.access === 'public');
-                const fileNames = publicFiles.map(f => f.smartName).join(', ');
-                
-                chatMessages.innerHTML += `
-                    <div class="bg-panelBorder/40 rounded-xl p-3 border border-gold/30 text-xs">
-                        <p class="text-gold font-bold mb-1 flex items-center gap-1">
-                            <i class="fa-solid fa-sparkles"></i> Vault AI Assistant
-                        </p>
-                        <p class="text-slate-200">Based on indexed public files (<em>${fileNames || 'None'}</em>):</p>
-                        <p class="text-slate-300 mt-1 italic">"Key takeaway regarding '${query}': Leverage high yield cashflows and automate your video clip workflows for 85%+ viral reach."</p>
-                    </div>
-                `;
-                chatMessages.scrollTop = chatMessages.scrollHeight;
-            }, 600);
-        }
-
-        // ==========================================
-        // TAB 2: TASKS & INTERACTIVE CALENDAR
-        // ==========================================
-        function openAddTaskModal() { document.getElementById('addTaskModal').classList.remove('hidden'); }
-        function closeAddTaskModal() { document.getElementById('addTaskModal').classList.add('hidden'); }
-
-        function handleCreateTaskSubmit(event) {
-            event.preventDefault();
-            const title = document.getElementById('newTaskTitle').value;
-            const category = document.getElementById('newTaskCategory').value;
-            const date = document.getElementById('newTaskDate').value;
-            const notes = document.getElementById('newTaskNotes').value;
-
-            const newTask = {
-                id: 't_' + Date.now(),
-                title,
-                category,
-                date,
-                completed: false,
-                notes
-            };
-
-            state.tasks.unshift(newTask);
-            saveStateToLocal();
-            renderTasks();
-            renderCalendar();
-            closeAddTaskModal();
-            showToast("New task created!", "success");
-        }
-
-        function toggleTaskStatus(taskId) {
-            const task = state.tasks.find(t => t.id === taskId);
-            if (task) {
-                task.completed = !task.completed;
-                saveStateToLocal();
-                renderTasks();
-                renderCalendar();
-            }
-        }
-
-        function deleteTask(taskId) {
-            state.tasks = state.tasks.filter(t => t.id !== taskId);
-            saveStateToLocal();
-            renderTasks();
-            renderCalendar();
-            showToast("Task deleted.", "crimson");
-        }
-
-        function filterTasks(cat) {
-            state.activeTaskFilter = cat;
-            renderTasks();
-        }
-
-        function renderTasks() {
-            const container = document.getElementById('tasks-container');
-            if (!container) return;
-            const filtered = state.tasks.filter(t => state.activeTaskFilter === 'all' || t.category === state.activeTaskFilter);
-
-            if (filtered.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-500 italic text-center py-8">No tasks in this category.</p>`;
-                return;
-            }
-
-            container.innerHTML = filtered.map(t => {
-                let badgeClass = 'bg-gold/20 text-gold border-gold/40';
-                if (t.category === 'School') badgeClass = 'bg-emeraldMoney/20 text-emeraldMoney border-emeraldMoney/40';
-                if (t.category === 'Podcast') badgeClass = 'bg-crimson/20 text-crimson border-crimson/40';
-
-                return `
-                <div class="bg-obsidian border border-panelBorder hover:border-gold/30 p-3.5 rounded-xl flex items-center justify-between gap-3 transition-all ${t.completed ? 'opacity-50' : ''}">
-                    <div class="flex items-center gap-3">
-                        <input type="checkbox" ${t.completed ? 'checked' : ''} onchange="toggleTaskStatus('${t.id}')" class="accent-gold w-4 h-4 rounded cursor-pointer">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <h4 class="text-xs font-bold text-white ${t.completed ? 'line-through text-slate-500' : ''}">${t.title}</h4>
-                                <span class="text-[9px] px-2 py-0.2 rounded border ${badgeClass} font-semibold">${t.category}</span>
-                            </div>
-                            ${t.notes ? `<p class="text-[10px] text-slate-400 mt-0.5">${t.notes}</p>` : ''}
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-[10px] text-slate-400 font-mono"><i class="fa-solid fa-clock text-gold"></i> ${t.date}</span>
-                        <button type="button" onclick="deleteTask('${t.id}')" class="text-slate-500 hover:text-crimson text-xs"><i class="fa-solid fa-trash"></i></button>
-                    </div>
-                </div>
-                `;
-            }).join('');
-        }
-
-        function renderCalendar() {
-            const grid = document.getElementById('calendar-days-grid');
-            const deadlinePreview = document.getElementById('calendar-deadlines-preview');
-            if (!grid || !deadlinePreview) return;
-            grid.innerHTML = '';
-
-            for (let day = 1; day <= 30; day++) {
-                const dayStr = `2026-11-${day < 10 ? '0' + day : day}`;
-                const hasTasks = state.tasks.filter(t => t.date === dayStr);
-
-                let dotHtml = '';
-                if (hasTasks.length > 0) {
-                    dotHtml = `<div class="flex justify-center gap-0.5 mt-1">`;
-                    hasTasks.forEach(t => {
-                        let color = 'bg-gold';
-                        if (t.category === 'School') color = 'bg-emeraldMoney';
-                        if (t.category === 'Podcast') color = 'bg-crimson';
-                        dotHtml += `<span class="w-1.5 h-1.5 rounded-full ${color}"></span>`;
-                    });
-                    dotHtml += `</div>`;
-                }
-
-                grid.innerHTML += `
-                    <div class="p-2 rounded-xl border border-panelBorder/50 bg-obsidian/60 min-h-[42px] flex flex-col justify-between hover:border-gold/50 cursor-pointer">
-                        <span class="text-[10px] text-slate-300 font-bold">${day}</span>
-                        ${dotHtml}
-                    </div>
-                `;
-            }
-
-            const upcoming = state.tasks.filter(t => !t.completed).slice(0, 3);
-            if (upcoming.length === 0) {
-                deadlinePreview.innerHTML = `<p class="text-slate-500 italic">No upcoming pending deadlines.</p>`;
-            } else {
-                deadlinePreview.innerHTML = upcoming.map(t => `
-                    <div class="flex items-center justify-between bg-obsidian p-2 rounded-lg border border-panelBorder">
-                        <span class="text-slate-200 truncate max-w-[200px]">${t.title}</span>
-                        <span class="text-gold font-mono text-[10px]">${t.date}</span>
-                    </div>
-                `).join('');
-            }
-        }
-
-        // ==========================================
-        // TAB 3: AI VIDEO STUDIO & VIRAL CLIPPER
-        // ==========================================
-        function formatSeconds(sec) {
-            if (!sec || isNaN(sec)) return '00:45';
-            const hrs = Math.floor(sec / 3600);
-            const mins = Math.floor((sec % 3600) / 60);
-            const secs = Math.floor(sec % 60);
-            if (hrs > 0) {
-                return `${hrs}:${mins < 10 ? '0' + mins : mins}:${secs < 10 ? '0' + secs : secs}`;
-            }
-            return `${mins < 10 ? '0' + mins : mins}:${secs < 10 ? '0' + secs : secs}`;
-        }
-
-        function triggerStudioUpload() {
-            document.getElementById('studioFileInput').click();
-        }
-
-        function handleStudioUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            if (state.uploadedVideoUrl) {
-                URL.revokeObjectURL(state.uploadedVideoUrl);
-            }
-
-            const videoUrl = URL.createObjectURL(file);
-            state.uploadedVideoUrl = videoUrl;
-            state.uploadedVideoName = file.name;
-
-            const videoEl = document.getElementById('studio-video-player');
-            const bgPattern = document.getElementById('studio-video-bg-pattern');
-            
-            videoEl.src = videoUrl;
-            videoEl.classList.remove('hidden');
-            bgPattern.classList.add('hidden');
-            document.getElementById('studio-source-status').innerText = `Loaded: ${file.name.slice(0, 22)}...`;
-
-            videoEl.onloadedmetadata = () => {
-                const dur = videoEl.duration || 960;
-                state.uploadedVideoDurationSec = dur;
-                showToast(`Loaded "${file.name}" (${formatSeconds(dur)})! Analyzing viral hooks...`, "success");
-                runStudioClipper(true);
-            };
-
-            videoEl.ontimeupdate = () => {
-                const activeClip = state.viralShorts[state.selectedShortIndex];
-                if (!activeClip) return;
-
-                if (!activeClip.isMaster && videoEl.currentTime >= activeClip.endTime) {
-                    videoEl.currentTime = activeClip.startTime;
-                }
-
-                const clipDur = Math.max(1, (activeClip.endTime - activeClip.startTime));
-                const elapsed = Math.max(0, videoEl.currentTime - activeClip.startTime);
-                const pct = Math.min(100, (elapsed / clipDur) * 100);
-                
-                document.getElementById('studio-progress-bar').style.width = `${pct}%`;
-                document.getElementById('phone-timecode-display').innerText = `${formatSeconds(elapsed)} / ${formatSeconds(clipDur)}`;
-
-                if (activeClip.captions && activeClip.captions.length > 0) {
-                    const chunkDuration = Math.max(1.5, clipDur / activeClip.captions.length);
-                    const lineIdx = Math.min(activeClip.captions.length - 1, Math.floor(elapsed / chunkDuration));
-                    updateFormattedSubtitle(activeClip.captions[lineIdx]);
-                }
-            };
-        }
-
-        function updateFormattedSubtitle(rawLine) {
-            const captionEl = document.getElementById('phone-caption-preview');
-            if (!captionEl || !rawLine) return;
-            const words = rawLine.split(' ');
-            const highlightColor = state.captionStyleColor === 'emerald' ? 'text-emeraldMoney' :
-                                   state.captionStyleColor === 'crimson' ? 'text-crimson' : 'text-gold';
-            if (words.length >= 3) {
-                const mid = Math.floor(words.length / 2);
-                words[mid] = `<span class="${highlightColor}">${words[mid]}</span>`;
-            }
-            captionEl.innerHTML = words.join(' ');
-        }
-
-        function updatePlayButtonVisibility(isPlaying) {
-            const centerControls = document.getElementById('studio-center-controls');
-            const icon = document.getElementById('studio-play-icon');
-            if (!centerControls || !icon) return;
-
-            if (isPlaying) {
-                icon.className = 'fa-solid fa-pause text-base';
-                centerControls.classList.add('opacity-0', 'group-hover:opacity-100');
-            } else {
-                icon.className = 'fa-solid fa-play text-base ml-0.5';
-                centerControls.classList.remove('opacity-0', 'group-hover:opacity-100');
-            }
-        }
-
-        function toggleStudioVideoPlay() {
-            const videoEl = document.getElementById('studio-video-player');
-            
-            if (state.uploadedVideoUrl) {
-                if (videoEl.paused) {
-                    videoEl.play();
-                    state.isVideoPlaying = true;
-                    updatePlayButtonVisibility(true);
-                } else {
-                    videoEl.pause();
-                    state.isVideoPlaying = false;
-                    updatePlayButtonVisibility(false);
-                }
-            } else {
-                state.isVideoPlaying = !state.isVideoPlaying;
-                updatePlayButtonVisibility(state.isVideoPlaying);
-                showToast(state.isVideoPlaying ? "Playing Preview (Import an MP4 to preview your video)" : "Preview Paused", "info");
-            }
-        }
-
-        function seekStudioVideo(event) {
-            const videoEl = document.getElementById('studio-video-player');
-            const activeClip = state.viralShorts[state.selectedShortIndex];
-            if (!state.uploadedVideoUrl || !activeClip) return;
-
-            const rect = event.currentTarget.getBoundingClientRect();
-            const clickRatio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-            const clipDur = activeClip.endTime - activeClip.startTime;
-            videoEl.currentTime = activeClip.startTime + (clickRatio * clipDur);
-        }
-
-        function runStudioClipper(fromNewUpload = false) {
-            const btn = document.getElementById('runClipperBtn');
-            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Cutting Silences & Extracting 85%+ Viral Clips...`;
-            btn.disabled = true;
-
-            setTimeout(() => {
-                btn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> Generate Viral Shorts & Full Video`;
-                btn.disabled = false;
-
-                const totalDur = state.uploadedVideoDurationSec || 1200;
-                const cleanBaseName = state.uploadedVideoName.replace(/\.[^/.]+$/, "");
-                const editedMasterDur = Math.max(10, Math.floor(totalDur * 0.88));
-
-                const segLen = Math.min(58, Math.max(15, Math.floor(totalDur / 4)));
-                const t1 = Math.floor(totalDur * 0.1);
-                const t2 = Math.floor(totalDur * 0.45);
-                const t3 = Math.floor(totalDur * 0.75);
-
-                const generatedList = [
-                    {
-                        id: 'master_' + Date.now(),
-                        isMaster: true,
-                        title: `Full Edited Video: ${cleanBaseName} (Silences Stripped)`,
-                        virality: 91,
-                        duration: formatSeconds(editedMasterDur),
-                        startTime: 0,
-                        endTime: totalDur,
-                        hook: 'Multi-Cam + Silence Removal Complete',
-                        viewsEst: 'Full Master',
-                        captions: ['SILENCES REMOVED AUTOMATICALLY', 'MULTI-CAM ANGLES OPTIMIZED', 'READY FOR FULL YOUTUBE UPLOAD']
-                    },
-                    {
-                        id: 's1_' + Date.now(),
-                        isMaster: false,
-                        title: `Hook #1: The #1 Mistake Holding You Back`,
-                        virality: 96,
-                        duration: formatSeconds(segLen),
-                        startTime: t1,
-                        endTime: Math.min(totalDur, t1 + segLen),
-                        hook: '96% Retention Hook',
-                        viewsEst: '1.4M+',
-                        captions: ['MOST PEOPLE MAKE THIS MISTAKE', 'HERE IS HOW TO FIX IT FAST', 'WATCH UNTIL THE VERY END']
-                    },
-                    {
-                        id: 's2_' + Date.now(),
-                        isMaster: false,
-                        title: `Hook #2: The Strategy Nobody Talks About`,
-                        virality: 92,
-                        duration: formatSeconds(segLen),
-                        startTime: t2,
-                        endTime: Math.min(totalDur, t2 + segLen),
-                        hook: '92% Shareability Trigger',
-                        viewsEst: '920K+',
-                        captions: ['NOBODY TALKS ABOUT THIS STRATEGY', 'IT CHANGES EVERYTHING IN 2026', 'SAVE THIS REEL FOR LATER']
-                    },
-                    {
-                        id: 's3_' + Date.now(),
-                        isMaster: false,
-                        title: `Hook #3: 3 Steps To Execute Today`,
-                        virality: 88,
-                        duration: formatSeconds(segLen),
-                        startTime: t3,
-                        endTime: Math.min(totalDur, t3 + segLen),
-                        hook: '88% Comment Bait Hook',
-                        viewsEst: '680K+',
-                        captions: ['STEP ONE: AUDIT YOUR NUMBERS', 'STEP TWO: AUTOMATE YOUR FLOW', 'COMMENT YOUR BIGGEST TAKEAWAY']
-                    }
-                ];
-
-                if (totalDur >= 900) {
-                    const t4 = Math.floor(totalDur * 0.85);
-                    generatedList.push({
-                        id: 's4_' + Date.now(),
-                        isMaster: false,
-                        title: `Hook #4: The Closing Power Move`,
-                        virality: 89,
-                        duration: formatSeconds(segLen),
-                        startTime: t4,
-                        endTime: Math.min(totalDur, t4 + segLen),
-                        hook: '89% High Completion Rate',
-                        viewsEst: '740K+',
-                        captions: ['THIS IS THE CLOSING POWER MOVE', 'APPLY THIS TODAY FOR RESULTS', 'FOLLOW FOR MORE BREAKDOWNS']
-                    });
-                }
-
-                state.viralShorts = generatedList;
-                state.selectedShortIndex = 1;
-                renderStudioShorts();
-
-                const log = document.getElementById('video-prompt-log');
-                log.innerHTML += `<p class="text-emeraldMoney"><i class="fa-solid fa-check"></i> Processed "${state.uploadedVideoName}": Stripped silences & generated ${generatedList.length - 1} shorts (&ge;85% virality).</p>`;
-                log.scrollTop = log.scrollHeight;
-
-                showToast(`Generated Full Edited Video + ${generatedList.length - 1} Viral Shorts (>= 85% Virality)!`, "success");
-            }, 900);
-        }
-
-        function renderStudioShorts() {
-            const container = document.getElementById('shorts-list-container');
-            if (!container) return;
-
-            container.innerHTML = state.viralShorts.map((item, idx) => {
-                const isSelected = idx === state.selectedShortIndex;
-                return `
-                <div onclick="selectShortClip(${idx})" class="p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${isSelected ? 'bg-gold/15 border-gold shadow-lg' : 'bg-obsidian border-panelBorder hover:border-gold/30'}">
-                    <div class="flex items-center gap-3">
-                        <div class="w-8 h-8 rounded-lg ${item.isMaster ? 'bg-gold/20 text-gold border border-gold/40' : 'bg-crimson/20 text-crimson border border-crimson/40'} flex items-center justify-center shrink-0">
-                            <i class="fa-solid ${item.isMaster ? 'fa-film' : 'fa-fire'} text-xs"></i>
-                        </div>
-                        <div>
-                            <h5 class="text-xs font-bold text-white">${item.title}</h5>
-                            <p class="text-[10px] text-slate-400 mt-0.5">${item.hook} &bull; <span class="text-gold font-mono">${item.duration}</span></p>
-                        </div>
-                    </div>
-                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-emeraldMoney/20 text-emeraldMoney border border-emeraldMoney/40 font-bold shrink-0">${item.virality}% Viral</span>
-                </div>
-                `;
-            }).join('');
-
-            const activeShort = state.viralShorts[state.selectedShortIndex];
-            if (activeShort) {
-                const frameWrapper = document.getElementById('studio-frame-wrapper');
-                const phoneNotch = document.getElementById('studio-phone-notch');
-
-                if (activeShort.isMaster) {
-                    frameWrapper.style.width = '100%';
-                    frameWrapper.style.maxWidth = '380px';
-                    frameWrapper.style.height = '240px';
-                    frameWrapper.style.borderRadius = '20px';
-                    if (phoneNotch) phoneNotch.classList.add('hidden');
-                } else {
-                    frameWrapper.style.width = '270px';
-                    frameWrapper.style.maxWidth = '100%';
-                    frameWrapper.style.height = '480px';
-                    frameWrapper.style.borderRadius = '36px';
-                    if (phoneNotch) phoneNotch.classList.remove('hidden');
-                }
-
-                document.getElementById('current-preview-title').innerText = activeShort.title;
-                document.getElementById('current-preview-duration').innerText = `Duration: ${activeShort.duration}`;
-                document.getElementById('preview-virality-badge').innerText = `Virality Score: ${activeShort.virality}%`;
-                
-                const firstLine = (activeShort.captions && activeShort.captions[0]) ? activeShort.captions[0] : activeShort.title;
-                updateFormattedSubtitle(firstLine);
-
-                document.getElementById('phone-clip-badge').innerText = activeShort.isMaster ? '🎬 Full Master (16:9)' : '🔥 Viral Short (9:16)';
-                document.getElementById('phone-views-badge').innerHTML = `<i class="fa-solid fa-eye"></i> ${activeShort.viewsEst}`;
-                document.getElementById('phone-timecode-display').innerText = `00:00 / ${activeShort.duration}`;
-
-                const videoEl = document.getElementById('studio-video-player');
-                if (state.uploadedVideoUrl && videoEl) {
-                    videoEl.currentTime = activeShort.startTime || 0;
-                    videoEl.play().then(() => {
-                        state.isVideoPlaying = true;
-                        updatePlayButtonVisibility(true);
-                    }).catch(() => {});
-                }
-            }
-        }
-
-        function selectShortClip(index) {
-            state.selectedShortIndex = index;
-            renderStudioShorts();
-        }
-
-        function handleVideoEditPrompt(event) {
-            event.preventDefault();
-            const input = document.getElementById('video-edit-input');
-            const txt = input.value.trim();
-            if (!txt) return;
-
-            const log = document.getElementById('video-prompt-log');
-            log.innerHTML += `<p class="text-gold"><i class="fa-solid fa-sparkles"></i> AI Executed: "${txt}"</p>`;
-            input.value = '';
-            log.scrollTop = log.scrollHeight;
-
-            const lower = txt.toLowerCase();
-            const activeShort = state.viralShorts[state.selectedShortIndex];
-            const currentLine = (activeShort && activeShort.captions && activeShort.captions[0]) ? activeShort.captions[0] : 'WATCH UNTIL THE END';
-
-            if (lower.includes('gold')) {
-                state.captionStyleColor = 'gold';
-                updateFormattedSubtitle(currentLine);
-            } else if (lower.includes('emerald') || lower.includes('green')) {
-                state.captionStyleColor = 'emerald';
-                updateFormattedSubtitle(currentLine);
-            } else if (lower.includes('red') || lower.includes('crimson')) {
-                state.captionStyleColor = 'crimson';
-                updateFormattedSubtitle(currentLine);
-            } else if (lower.includes('hide caption') || lower.includes('no caption')) {
-                document.getElementById('phone-caption-container').classList.add('hidden');
-            } else if (lower.includes('show caption')) {
-                document.getElementById('phone-caption-container').classList.remove('hidden');
-            } else {
-                if (activeShort) {
-                    activeShort.captions = [txt.toUpperCase()];
-                }
-                updateFormattedSubtitle(txt.toUpperCase());
-            }
-
-            showToast("Video edit prompt applied to preview!", "success");
-        }
-
-        function downloadCurrentVideo() {
-            const activeShort = state.viralShorts[state.selectedShortIndex];
-            const clipTitle = activeShort ? activeShort.title.replace(/[^a-z0-9]/gi, '_') : 'LearnWTF_Viral_Clip';
-
-            if (state.uploadedVideoUrl) {
-                const a = document.createElement('a');
-                a.href = state.uploadedVideoUrl;
-                a.download = `${clipTitle}.mp4`;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                showToast(`Downloading "${clipTitle}.mp4"...`, "success");
-            } else {
-                const content = `LearnWTF Studio Export\nClip: ${activeShort?.title}\nVirality Score: ${activeShort?.virality}%\nDuration: ${activeShort?.duration}\nNote: Upload your raw MP4 in Tab 3 to export the rendered MP4 video file directly.`;
-                const blob = new Blob([content], { type: 'text/plain' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `${clipTitle}_EditSpec.txt`;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                URL.revokeObjectURL(url);
-                showToast("Downloaded clip spec! (Import an MP4 first to download the video file)", "info");
-            }
-        }
-
-        function transferToScheduler() {
-            const activeShort = state.viralShorts[state.selectedShortIndex];
-            if (!activeShort) return;
-
-            const queueItem = {
-                id: 'pq_' + Date.now(),
-                title: activeShort.title,
-                virality: activeShort.virality,
-                videoUrl: state.uploadedVideoUrl || null,
-                caption: `🔥 ${activeShort.title}! Learn the exact steps to build cashflows in 2026. Follow @LearnWTF for daily insights. 💸`,
-                hashtags: '#LearnWTF #FinancialFreedom #WealthBuilding #Shorts #ViralReels'
-            };
-
-            state.publisherQueue.unshift(queueItem);
-            state.selectedQueueIndex = 0;
-            renderPublisherQueue();
-            switchTab('tab-scheduler');
-            showToast(`Transferred "${activeShort.title}" to Tab 4 Post Scheduler!`, "success");
-        }
-
-        // ==========================================
-        // TAB 4: AUTO-SCHEDULER & PUBLISHER
-        // ==========================================
-        function toggleAccount(platform) {
-            const el = document.getElementById(`status-${platform}`);
-            if (el.innerText === 'Connected') {
-                el.innerText = 'Disconnected';
-                el.className = 'text-[10px] text-crimson';
-            } else {
-                el.innerText = 'Connected';
-                el.className = 'text-[10px] text-emeraldMoney';
-            }
-        }
-
-        function renderPublisherQueue() {
-            const container = document.getElementById('publisher-queue-list');
-            if (!container) return;
-            document.getElementById('queue-count-badge').innerHTML = `<strong>${state.publisherQueue.length}</strong> Clips Queued for Posting`;
-
-            if (state.publisherQueue.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-500 italic text-center py-8">Queue empty. Transfer clips from Tab 3.</p>`;
-                return;
-            }
-
-            container.innerHTML = state.publisherQueue.map((item, idx) => {
-                const isSelected = idx === state.selectedQueueIndex;
-                return `
-                <div onclick="selectQueueItem(${idx})" class="p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2 ${isSelected ? 'bg-gold/15 border-gold shadow-lg' : 'bg-obsidian border-panelBorder hover:border-gold/30'}">
-                    <div>
-                        <h5 class="text-xs font-bold text-white">${item.title}</h5>
-                        <p class="text-[10px] text-emeraldMoney mt-0.5">Ready for TikTok, IG, YT, FB</p>
-                    </div>
-                    <span class="text-[10px] px-2 py-0.5 rounded bg-emeraldMoney/20 text-emeraldMoney border border-emeraldMoney/40 font-bold">${item.virality}% Virality</span>
-                </div>
-                `;
-            }).join('');
-
-            const active = state.publisherQueue[state.selectedQueueIndex];
-            if (active) {
-                document.getElementById('post-caption-input').value = active.caption;
-                document.getElementById('post-hashtags-input').value = active.hashtags;
-            }
-        }
-
-        function selectQueueItem(idx) {
-            state.selectedQueueIndex = idx;
-            renderPublisherQueue();
-        }
-
-        function generateFreshCaptions() {
-            const captions = [
-                "🚨 Paper money loses value while asset holders get rich. Here is how to position yourself in 2026. Comment 'WEALTH' for full vault access! 📈💰",
-                "The secret tax strategies taught in private Ivy League lectures. Here is how top 1% investors protect their capital legally! 🛡️⚡",
-                "Stop saving cash in a standard bank account. Here are 3 alternative cashflow vehicles producing passive income today! 💸🔥"
-            ];
-            const rand = captions[Math.floor(Math.random() * captions.length)];
-            document.getElementById('post-caption-input').value = rand;
-            showToast("Generated new 9:16 mobile-optimized caption!", "success");
-        }
-
-        function publishNowAction() {
-            showToast("Post Published Immediately to TikTok, IG Reels, YT Shorts, FB Reels!", "success");
-        }
-
-        function schedulePostAction() {
-            const date = document.getElementById('schedule-date-input').value || '2026-11-12';
-            const time = document.getElementById('schedule-time-input').value || '18:30';
-            showToast(`Post scheduled for ${date} at ${time}!`, "success");
-        }
-
-        function downloadActivePostVideo() {
-            showToast("Downloading completed HD Video & Reels...", "success");
-        }
-
-        // ==========================================
-        // TAB 5: NICHE TRENDING CONTENT ENGINE
-        // ==========================================
-        function renderTrendingIdeas() {
-            const container = document.getElementById('trending-ideas-container');
-            if (!container) return;
-
-            if (state.trendingIdeas.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-500 italic text-center py-8">No trending ideas generated yet.</p>`;
-                return;
-            }
-
-            container.innerHTML = state.trendingIdeas.map((idea) => `
-                <div class="bg-obsidian border border-panelBorder hover:border-gold/40 p-3.5 rounded-xl space-y-2 transition-all">
-                    <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gold/10 text-gold border border-gold/30">${idea.category}</span>
-                        <span class="text-[10px] font-bold text-crimson flex items-center gap-1">
-                            <i class="fa-solid fa-fire text-xs"></i> ${idea.trendScore}
-                        </span>
-                    </div>
-                    <h4 class="text-xs font-bold text-white font-serif">${idea.title}</h4>
-                    <p class="text-[11px] text-slate-400 italic bg-panelBorder/30 p-2 rounded-lg border border-panelBorder/50">${idea.scriptHook}</p>
-                    <div class="flex justify-end pt-1">
-                        <button type="button" onclick="createTaskFromIdea('${idea.id}')" class="px-3 py-1 bg-panelBorder hover:bg-gold hover:text-obsidian text-slate-300 text-[10px] font-bold rounded-lg transition-all flex items-center gap-1">
-                            <i class="fa-solid fa-plus"></i> Add to Tasks
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function refreshTrendingIdeas() {
-            const freshIdeas = [
-                { id: 'i_' + Date.now() + '_1', title: 'The Hidden Cost of Holding Cash in 2026', category: 'Wealth Strategy', trendScore: '99% Trending', scriptHook: '"If you have more than $10k in a standard savings account, you are effectively burning money..."' },
-                { id: 'i_' + Date.now() + '_2', title: '3 Corporate Entities Every Creator Needs', category: 'Legal & School', trendScore: '96% Trending', scriptHook: '"Filing an LLC isn\'t enough. Here is how top podcasters structure holding companies..."' },
-                { id: 'i_' + Date.now() + '_3', title: 'Why 15-Minute Videos Are the Goldmine of 2026', category: 'Podcast & Shorts', trendScore: '93% Trending', scriptHook: '"Long-form establishes trust, but 9:16 vertical shorts build scale. Here is the dual engine..."' }
-            ];
-            state.trendingIdeas = freshIdeas;
-            renderTrendingIdeas();
-            showToast("Niche content trends updated!", "success");
-        }
-
-        function createTaskFromIdea(ideaId) {
-            const idea = state.trendingIdeas.find(i => i.id === ideaId);
-            if (!idea) return;
-
-            const newTask = {
-                id: 't_' + Date.now(),
-                title: `Produce Video: ${idea.title}`,
-                category: 'Podcast',
-                date: new Date().toISOString().split('T')[0],
-                completed: false,
-                notes: `Script Hook: ${idea.scriptHook}`
-            };
-            state.tasks.unshift(newTask);
-            saveStateToLocal();
-            renderTasks();
-            renderCalendar();
-            showToast(`Added "${idea.title}" to Tab 2 Tasks!`, "success");
-        }
-
-        // ==========================================
-        // TAB 6: COST ESTIMATOR LOGIC
-        // ==========================================
-        function calculateCosts() {
-            const modelEl = document.getElementById('costModelSelect');
-            if (!modelEl) return;
-            const model = modelEl.value;
-            const videoMins = parseFloat(document.getElementById('videoMinInput').value) || 0;
-            const promptsCount = parseFloat(document.getElementById('promptsInput').value) || 0;
-            const shortsCount = parseFloat(document.getElementById('shortsCountInput').value) || 0;
-
-            document.getElementById('video-min-display').innerText = `${videoMins} mins/mo`;
-            document.getElementById('prompts-count-display').innerText = `${promptsCount} queries/mo`;
-            document.getElementById('shorts-count-display').innerText = `${shortsCount} clips/mo`;
-
-            const whisperCost = videoMins * 0.006;
-
-            let inputPrice = 2.50;
-            let outputPrice = 10.00;
-            let badgeText = "GPT-4o ($2.50 / $10.00 per 1M tokens)";
-
-            if (model === 'gpt-4o-mini') {
-                inputPrice = 0.15;
-                outputPrice = 0.60;
-                badgeText = "GPT-4o-mini ($0.15 / $0.60 per 1M tokens)";
-            } else if (model === 'gpt-4-turbo') {
-                inputPrice = 10.00;
-                outputPrice = 30.00;
-                badgeText = "GPT-4 Turbo ($10.00 / $30.00 per 1M tokens)";
-            }
-            document.getElementById('model-pricing-badge').innerText = badgeText;
-
-            const vaultTokensInput = promptsCount * 1500;
-            const vaultTokensOutput = promptsCount * 300;
-            const vaultCost = ((vaultTokensInput / 1000000) * inputPrice) + ((vaultTokensOutput / 1000000) * outputPrice);
-
-            const shortsTokensInput = shortsCount * 2500;
-            const shortsTokensOutput = shortsCount * 600;
-            const shortsCost = ((shortsTokensInput / 1000000) * inputPrice) + ((shortsTokensOutput / 1000000) * outputPrice);
-
-            const totalApiCost = whisperCost + vaultCost + shortsCost;
-            const saasCost = 72.00;
-            const monthlySavings = Math.max(0, saasCost - totalApiCost);
-
-            document.getElementById('total-api-cost-display').innerText = `$${totalApiCost.toFixed(2)}`;
-            document.getElementById('breakdown-whisper').innerText = `$${whisperCost.toFixed(2)}`;
-            document.getElementById('breakdown-vault').innerText = `$${vaultCost.toFixed(2)}`;
-            document.getElementById('breakdown-shorts').innerText = `$${shortsCost.toFixed(2)}`;
-
-            document.getElementById('header-monthly-savings').innerText = `$${monthlySavings.toFixed(2)}/mo`;
-            document.getElementById('card-savings-display').innerText = `$${monthlySavings.toFixed(2)} / mo`;
-        }
-
-        function setCostPreset(type) {
-            if (type === 'casual') {
-                document.getElementById('videoMinInput').value = 45;
-                document.getElementById('promptsInput').value = 50;
-                document.getElementById('shortsCountInput').value = 10;
-            } else if (type === 'pro') {
-                document.getElementById('videoMinInput').value = 240;
-                document.getElementById('promptsInput').value = 250;
-                document.getElementById('shortsCountInput').value = 45;
-            } else if (type === 'agency') {
-                document.getElementById('videoMinInput').value = 800;
-                document.getElementById('promptsInput').value = 600;
-                document.getElementById('shortsCountInput').value = 150;
-            }
-            calculateCosts();
-            showToast(`Applied '${type.toUpperCase()}' usage preset!`, 'success');
-        }
-    </script>
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || "Image generation failed");
+        const b64 = data.data?.[0]?.b64_json;
+        const url = b64 ? `data:image/png;base64,${b64}` : data.data?.[0]?.url;
+
+        document.getElementById("visualOutput").innerHTML = `
+          <img src="${url}" alt="LearnWTF Generated Visual" style="width:100%; border-radius:6px; border:2px solid var(--red);" />
+          <div style="margin-top:10px;"><a class="primary" style="text-decoration:none; display:inline-block;" href="${url}" download="learnwtf-${mode}.png">Download PNG</a></div>
+        `;
+      } catch (err) {
+        document.getElementById("visualOutput").textContent = "Error: " + err.message;
+      } finally {
+        btn.textContent = "Generate Red / Black / White Visual";
+        btn.disabled = false;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+  </script>
 </body>
 </html>
