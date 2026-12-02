@@ -1,1242 +1,144 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LearnWTF — Forensic Finance & Content Studio</title>
-  <style>
-    :root {
-      --bg: #070709;
-      --panel: #111115;
-      --panel-2: #18181f;
-      --fg: #ffffff;
-      --muted: #b4b4c0;
-      --red: #e11d48;
-      --red-bright: #ff244e;
-      --border: #292933;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-    }
-
-    /* LOGIN GATE */
-    #loginGate {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: radial-gradient(circle at top, #1f0910 0%, #070709 60%);
-    }
-    .login-card {
-      width: 100%;
-      max-width: 490px;
-      background: var(--panel);
-      border: 2px solid var(--red);
-      border-radius: 8px;
-      padding: 28px;
-    }
-
-    header {
-      border-bottom: 2px solid var(--red);
-      padding: 16px 26px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #040406;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .brand { display: flex; align-items: center; gap: 14px; }
-    .wtf-badge {
-      background: var(--red);
-      color: #fff;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      padding: 6px 12px;
-      border-radius: 4px;
-      font-size: 18px;
-    }
-    .tag { color: var(--muted); font-size: 13px; }
-    nav {
-      display: flex;
-      gap: 8px;
-      padding: 12px 26px;
-      background: var(--panel);
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-    nav button {
-      background: transparent;
-      color: var(--fg);
-      border: 1px solid var(--border);
-      padding: 10px 15px;
-      cursor: pointer;
-      font-weight: 700;
-      border-radius: 4px;
-    }
-    nav button.active {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
-    }
-    main { max-width: 1280px; margin: 0 auto; padding: 24px 26px 64px; }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-    h1, h2, h3 { margin-top: 0; }
-    .accent { color: var(--red-bright); }
-    input, textarea, select {
-      width: 100%;
-      background: var(--panel-2);
-      color: var(--fg);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-family: inherit;
-    }
-    button.primary {
-      background: var(--red);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 4px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    button.primary:hover:not(:disabled) { background: var(--red-bright); }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    button.ghost {
-      background: var(--panel-2);
-      color: #fff;
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    button.ghost:hover { border-color: var(--red); }
-    .file-link {
-      color: var(--red-bright);
-      text-decoration: underline;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .pill {
-      display: inline-block;
-      background: var(--red);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 3px;
-      margin-right: 6px;
-    }
-    .reel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
-    .preview-916 {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      max-height: 360px;
-      background: #000;
-      border: 1px solid var(--red);
-      border-radius: 6px;
-      overflow: hidden;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-    }
-    .preview-916 video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .caption-overlay {
-      position: absolute;
-      bottom: 14px;
-      left: 10px;
-      right: 10px;
-      background: rgba(7, 7, 9, 0.88);
-      border-left: 3px solid var(--red);
-      padding: 6px 8px;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      pointer-events: none;
-    }
-    .chat-box { max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-    .msg { padding: 10px 12px; border-radius: 4px; font-size: 14px; white-space: pre-wrap; }
-    .msg.user { background: #261017; border-left: 3px solid var(--red); }
-    .msg.ai { background: var(--panel-2); border-left: 3px solid #fff; }
-    .todo-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
-    .todo-item.done span { text-decoration: line-through; color: var(--muted); }
-    .row-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>learnwtf — Creator Command Center</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--panel2:#1d1d1d;--line:#303030;--muted:#a5a5a5;--red:#ef233c;--red2:#b80f27;--white:#f7f7f7;--green:#56d68d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh}.top{position:sticky;top:0;z-index:10;background:#090909ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.topin{max-width:1440px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:950;letter-spacing:-1.8px;font-size:28px}.brand span{color:var(--red)}.subbrand{font-size:10px;letter-spacing:3px;color:#aaa;margin-top:-5px}.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#666}.dot.on{background:var(--green);box-shadow:0 0 10px #56d68d88}.keybar{max-width:1440px;margin:auto;padding:0 24px 14px;display:flex;gap:9px;align-items:center}.keybar input{flex:1;min-width:120px}.keybar small{color:var(--muted);max-width:260px}.wrap{max-width:1440px;margin:auto;padding:24px}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 18px;border-bottom:1px solid var(--line)}.tab{white-space:nowrap;background:transparent;border:1px solid var(--line);color:#bbb;padding:10px 15px;border-radius:8px;font-weight:750}.tab.active{background:var(--red);border-color:var(--red);color:white}.page{display:none;padding-top:24px}.page.active{display:block}.eyebrow{color:var(--red);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.heading{font-size:clamp(27px,4vw,40px);font-weight:950;letter-spacing:-1.5px;margin:5px 0 8px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;min-width:0}.c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}.card h3{margin:0 0 12px;font-size:16px}.btn{border:0;background:var(--red);color:white;padding:10px 14px;border-radius:8px;font-weight:850}.btn:hover{background:#ff4057}.btn.secondary{background:#292929;border:1px solid #444;color:white}.btn.ghost{background:transparent;border:1px solid #444;color:#ddd}.btn.danger{background:#42121a;border:1px solid #8d1b2c}.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.field{width:100%;background:#0d0d0d;border:1px solid #3a3a3a;border-radius:8px;color:white;padding:11px 12px;outline:none}.field:focus{border-color:var(--red)}textarea.field{min-height:100px;resize:vertical}.label{display:block;color:#bbb;font-size:12px;font-weight:750;margin:12px 0 6px}.drop{border:1px dashed #666;border-radius:12px;padding:28px;text-align:center;background:#101010}.drop.drag{border-color:var(--red);background:#240d12}.drop input{display:none}.filelist{display:grid;gap:8px;margin-top:14px}.file{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1c1c1c;border:1px solid #333;border-radius:9px;padding:10px 12px}.file button.name{background:none;border:0;color:white;text-align:left;font-weight:750;min-width:0;overflow-wrap:anywhere}.tag{font-size:10px;border:1px solid #555;border-radius:30px;padding:3px 8px;color:#ccc;white-space:nowrap}.preview{white-space:pre-wrap;background:#090909;border:1px solid #333;border-radius:9px;padding:13px;max-height:420px;overflow:auto;color:#ddd;font:13px/1.6 ui-monospace,monospace}.chatlog{height:380px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:#0c0c0c;border:1px solid #333;border-radius:10px}.bubble{max-width:88%;padding:11px 13px;border-radius:12px;white-space:pre-wrap}.bubble.user{align-self:flex-end;background:#5b101c}.bubble.ai{align-self:flex-start;background:#222}.bubble small{display:block;color:#aaa;font-size:10px;margin-bottom:4px}.metric{font-size:28px;font-weight:950}.metriclabel{font-size:11px;color:#999;text-transform:uppercase;letter-spacing:1px}.video{width:100%;max-height:440px;background:black;border-radius:10px}.idea,.task,.clip{padding:13px;background:#1d1d1d;border:1px solid #333;border-radius:10px;margin-top:9px}.idea h4,.clip h4{margin:0 0 5px}.score{color:#ff5368;font-weight:900}.pill{display:inline-block;background:#321018;color:#ff8796;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:850}.task{display:flex;gap:10px;align-items:flex-start}.task input{accent-color:var(--red);margin-top:5px}.task.done .tasktext{text-decoration:line-through;color:#777}.notice{padding:12px;border-left:3px solid var(--red);background:#211014;color:#ddd;border-radius:6px;font-size:12px}.small{font-size:12px}.hidden{display:none!important}.thumb{max-width:100%;max-height:360px;border-radius:10px;border:1px solid #333}.footer{color:#777;font-size:11px;padding:25px 0;text-align:center}.spin{display:inline-block;width:13px;height:13px;border:2px solid #ffffff55;border-top-color:white;border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:850px){.c8,.c7,.c6,.c5,.c4,.c3{grid-column:span 12}.topin{padding:13px 16px}.wrap{padding:16px}.keybar{padding:0 16px 12px;flex-wrap:wrap}.keybar small{max-width:none}.brand{font-size:24px}}
+</style>
 </head>
 <body>
+<div class="shell">
+<header class="top">
+ <div class="topin"><div><div class="brand">learn<span>wtf</span></div><div class="subbrand">THE CREATOR COMMAND CENTER</div></div><div class="status"><span class="dot" id="apiDot"></span><span id="apiStatus">API not connected</span></div></div>
+ <div class="keybar"><input class="field" id="apiKey" type="password" autocomplete="off" placeholder="Paste OpenAI API key to start this session"><button class="btn" id="connectBtn">Connect</button><button class="btn secondary" id="clearKeyBtn">Clear key</button><small>Key stays in memory only. Re-enter it after closing or refreshing this page.</small></div>
+</header>
+<main class="wrap">
+ <nav class="tabs">
+  <button class="tab active" data-tab="library">01 · Library + AI</button>
+  <button class="tab" data-tab="studio">02 · Video Studio</button>
+  <button class="tab" data-tab="ideas">03 · Content Radar</button>
+  <button class="tab" data-tab="tasks">04 · Action List</button>
+  <button class="tab" data-tab="visuals">05 · WTF Lab</button>
+ </nav>
 
-  <!-- SESSION LOGIN GATE (API KEY HELD IN MEMORY ONLY) -->
-  <div id="loginGate">
-    <div class="login-card">
-      <div class="brand" style="margin-bottom:14px;">
-        <div class="wtf-badge">WTF</div>
-        <div>
-          <strong style="font-size:20px;">LEARNWTF STUDIO</strong>
-          <div class="tag">25+ Years Forensic Accounting • Direct Financial Truth</div>
-        </div>
-      </div>
-      <p class="tag" style="line-height:1.5; margin-bottom:16px;">
-        Paste your OpenAI (<code>sk-...</code>), Gemini (<code>AQ.</code> / <code>AIza</code>), or Claude (<code>sk-ant-...</code>) API key. Auto-Detect routes it across all tabs.
-      </p>
-      <label class="tag">API Provider</label>
-      <select id="providerSelect">
-        <option value="auto">Auto-Detect from Key (Recommended)</option>
-        <option value="openai">OpenAI (Responses API / GPT-6.2)</option>
-        <option value="gemini">Google Gemini (AQ. / AIza)</option>
-        <option value="anthropic">Anthropic Claude (sk-ant-...)</option>
-      </select>
-      <label class="tag">API Key</label>
-      <input type="password" id="sessionApiKeyInput" placeholder="Paste sk-..., AQ...., AIza..., or sk-ant-... key..." autocomplete="off" />
-      <div class="row-actions">
-        <button class="primary" style="flex:1;" onclick="unlockApp()">Enter LearnWTF Studio</button>
-        <button class="ghost" onclick="unlockDemoMode()">Test in Demo Mode</button>
-      </div>
-      <div id="loginError" class="accent" style="font-size:13px; margin-top:10px;"></div>
-    </div>
+ <section class="page active" id="library">
+  <div class="eyebrow">Your brand brain</div><div class="heading">The knowledge vault.</div><p class="muted">Drop in brand docs, scripts, offers, FAQs and research. learnwtf reads supported files, suggests clear names and uses their text as context for the assistant.</p>
+  <div class="grid">
+   <div class="card c5">
+    <h3>Upload & organize</h3>
+    <div class="drop" id="fileDrop"><div style="font-size:28px">＋</div><b>Drop files here or browse</b><p class="muted small">PDF, TXT, MD, CSV, JSON, HTML, DOCX and common images. Stored in this browser.</p><label class="btn" for="files">Choose files</label><input id="files" type="file" multiple accept=".pdf,.txt,.md,.csv,.json,.html,.htm,.docx,.png,.jpg,.jpeg,.webp"></div>
+    <label class="label">Filter by type</label><select class="field" id="typeFilter"><option value="all">All file types</option><option>PDF</option><option>DOCX</option><option>TEXT</option><option>DATA</option><option>IMAGE</option><option>OTHER</option></select>
+    <div class="filelist" id="fileList"></div>
+   </div>
+   <div class="card c7">
+    <div class="row" style="justify-content:space-between"><h3>File preview</h3><span class="tag" id="fileCount">0 FILES</span></div>
+    <div id="filePreview" class="preview">Select a file name to preview its extracted content. Original file bytes are kept locally in this browser.</div>
+    <div class="row" style="margin-top:10px"><button class="btn secondary" id="renameAllBtn">AI-name all files</button><button class="btn danger" id="deleteAllBtn">Clear library</button></div>
+    <p class="muted small">For PDFs and DOCX, text extraction runs in your browser using open-source browser libraries. Scanned PDFs may need OCR and are not automatically read in this starter build.</p>
+   </div>
+   <div class="card c12">
+    <h3>Ask your brand assistant</h3><div class="chatlog" id="chatLog"><div class="bubble ai"><small>LEARNWTF ASSISTANT</small>I'm ready. Add brand files above, connect your OpenAI key, then ask me about your offers, audience, messaging or content.</div></div>
+    <div class="row" style="margin-top:10px"><input class="field" id="chatInput" placeholder="Ask a question about your brand knowledge base…"><button class="btn" id="sendChat">Send</button></div>
+   </div>
   </div>
+ </section>
 
-  <!-- MAIN APPLICATION -->
-  <div id="appShell" style="display:none;">
-    <header>
-      <div class="brand">
-        <div class="wtf-badge">WTF</div>
-        <div>
-          <strong>LEARNWTF</strong>
-          <div class="tag">Forensic Finance • Entrepreneurial Lifestyle • Straight-Talk Edition</div>
-        </div>
-      </div>
-      <div style="display:flex; align-items:center; gap:10px;">
-        <span class="tag" id="activeProviderLabel">Provider Active</span>
-        <button class="ghost" onclick="logoutSession()">Lock / Clear Key</button>
-      </div>
-    </header>
-
-    <nav id="tabs">
-      <button class="active" data-tab="vault">1. Vault & Forensic Chat</button>
-      <button data-tab="clips">2. Video & 9:16 Reel Suite</button>
-      <button data-tab="strategy">3. Multi-Platform & Shoot Radar</button>
-      <button data-tab="todo">4. Weekly To-Do & Email</button>
-      <button data-tab="visuals">5. WTF Visual Lab</button>
-    </nav>
-
-    <main>
-      <!-- TAB 1: UPLOAD, SORT BY TYPE, AUTO-RENAME BY CONTENT, PREVIEW & KB CHAT -->
-      <section id="vault" class="tab-panel active">
-        <div class="grid-2">
-          <div class="card">
-            <h2>Knowledge Base <span class="accent">Vault</span></h2>
-            <p class="tag">Upload files from your computer. Sorted by file type, auto-renamed by content, and shared across all tabs.</p>
-            <input type="file" id="vaultFileInput" multiple />
-            <button class="primary" id="uploadBtn" onclick="handleVaultUpload()">Upload & Auto-Rename</button>
-            <div id="vaultGroups" style="margin-top:16px;"></div>
-          </div>
-
-          <div class="card">
-            <h2>File <span class="accent">Preview</span> & Forensic Chatbot</h2>
-            <div id="filePreviewBox" class="msg ai" style="margin-bottom:14px; max-height:190px; overflow-y:auto;">Click any renamed file on the left to inspect its preview.</div>
-            <div id="chatBox" class="chat-box"></div>
-            <textarea id="chatInput" rows="2" placeholder="Ask LearnWTF about your uploaded docs, red flags, audit traps, or hooks..."></textarea>
-            <button class="primary" id="chatBtn" onclick="sendVaultChat()">Ask LearnWTF</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 2: SOCIAL MEDIA VIDEO SUITE -->
-      <section id="clips" class="tab-panel">
-        <div class="card">
-          <h2>Social Media <span class="accent">Video & Reel</span> Suite</h2>
-          <p class="tag">Max 2 hrs • Strips dead-air silences • 10 reels (1–2 hr), 5 reels (30–60 min), 3 reels (<15 min) • Virality scored • 9:16 preview & edit box</p>
-          <input type="file" id="videoInput" accept="video/*" onchange="onVideoSelected()" />
-          <div id="videoMetaInfo" class="tag" style="margin-bottom:10px;"></div>
-          <button class="primary" id="processVideoBtn" onclick="processVideoSuite()">Analyze, Strip Silences & Build 9:16 Reels</button>
-        </div>
-        <div id="longFormBox" class="card" style="display:none;"></div>
-        <div id="reelsGrid" class="reel-grid"></div>
-      </section>
-
-      <!-- TAB 3: CONTENT IDEAS + AUDIENCE + WHAT TO SHOOT NEXT -->
-      <section id="strategy" class="tab-panel">
-        <div class="grid-2">
-          <div class="card">
-            <h2>Audience & <span class="accent">Platform</span> Strategy</h2>
-            <label class="tag">Suggested Target Audience</label>
-            <textarea id="suggestedAudience" rows="2">Founders scaling past $1M, CFOs, operators, and investors tired of bad math and hype.</textarea>
-            <label class="tag">Actual Target Audience (From Your Analytics)</label>
-            <textarea id="actualAnalytics" rows="3">28–45 yr old business owners and finance learners; highest retention on forensic breakdowns and cash-flow leaks.</textarea>
-            <button class="primary" id="strategyBtn" onclick="generatePlatformStrategy()">Generate Ideas & What to Shoot Next</button>
-          </div>
-          <div class="card">
-            <h3>Suggested vs. <span class="accent">Actual Audience</span></h3>
-            <div id="audienceGap" class="msg ai">Run generator to compare target vs. actual audience behavior.</div>
-            <h3 style="margin-top:14px;">What to <span class="accent">Shoot Next</span></h3>
-            <div id="shootNextList"></div>
-          </div>
-        </div>
-        <div id="platformIdeasGrid" class="reel-grid"></div>
-      </section>
-
-      <!-- TAB 4: MINI TO-DO LIST + WEEKLY EMAIL DIGEST -->
-      <section id="todo" class="tab-panel">
-        <div class="card">
-          <h2>Weekly <span class="accent">To-Do List</span> & Email Dispatch</h2>
-          <p class="tag">Automatically populated from your vault uploads and checked content ideas.</p>
-          <label class="tag">Your Email Address for Weekly Digest</label>
-          <input type="email" id="founderEmailInput" placeholder="you@learnwtf.com" onchange="saveTodoState()" />
-          <div class="row-actions" style="margin-bottom:14px;">
-            <button class="primary" onclick="emailWeeklyDigest()">Open Weekly Email Digest</button>
-            <button class="ghost" onclick="copyWeeklyDigest()">Copy Weekly Digest</button>
-          </div>
-          <div id="todoStatus" class="tag" style="margin-bottom:10px;"></div>
-          <div id="todoList"></div>
-        </div>
-      </section>
-
-      <!-- TAB 5: WTF VISUAL LAB -->
-      <section id="visuals" class="tab-panel">
-        <div class="grid-2">
-          <div class="card">
-            <h2>LearnWTF <span class="accent">Creative Director</span> Lab</h2>
-            <label class="tag">Select Visual Format</label>
-            <select id="visualMode">
-              <option value="meme">Meme</option>
-              <option value="finance_graphic">Simple Illustration / Graphic of Finance Concept</option>
-              <option value="wtf_identifier">Consistent WTF Brand Identifier</option>
-              <option value="other">Other (Custom Director Request)</option>
-            </select>
-            <label class="tag">Concept / Brief (Uses Your Library Automatically)</label>
-            <textarea id="visualPrompt" rows="3" placeholder="e.g., Founder celebrating revenue growth while ignoring cash flow, or any custom visual idea..."></textarea>
-            <button class="primary" id="visualBtn" onclick="generateWtfVisual()">Generate Red / Black / White Visual</button>
-          </div>
-          <div class="card">
-            <h3>Generated <span class="accent">Brand Asset</span></h3>
-            <div id="visualOutput" class="tag">Select a format and generate your asset.</div>
-          </div>
-        </div>
-      </section>
-    </main>
+ <section class="page" id="studio">
+  <div class="eyebrow">Repurpose with intent</div><div class="heading">Video into a content engine.</div><p class="muted">Upload a source video, preview it, describe the audience and generate an AI-directed cut list, hooks, captions and posting copy. This browser-first version does not silently upload or edit your source video.</p>
+  <div class="grid">
+   <div class="card c5"><h3>Source video</h3><div class="drop"><label class="btn" for="videoFile">Choose video</label><input id="videoFile" type="file" accept="video/*"><p class="muted small" id="videoMeta">Up to 2 hours requested. Actual workable size depends on your laptop memory and browser.</p></div><video id="videoPreview" class="video hidden" controls></video>
+    <label class="label">Target audience</label><textarea class="field" id="videoAudience" placeholder="e.g. women building wealth, new investors, entrepreneurs…"></textarea>
+    <label class="label">Video transcript (optional, improves clip selection)</label><textarea class="field" id="transcript" placeholder="Paste a transcript or key talking points. Automatic transcription is not enabled in this browser-only starter."></textarea>
+    <label class="label">Editing direction</label><textarea class="field" id="editDirection" placeholder="Punchy, candid, useful, funny, strong opening hook…"></textarea>
+    <button class="btn" id="makeClips" style="margin-top:12px;width:100%">Generate clip plan + captions</button>
+   </div>
+   <div class="card c7"><div class="row" style="justify-content:space-between"><h3>Director's cut list</h3><span class="tag" id="clipCount">0 CLIPS</span></div><div id="clipResults" class="muted small">Your clip plan will appear here. Each suggestion includes a timestamp range, hook, caption, hashtags and a directional performance score.</div><label class="label">Suggestion edit box</label><textarea class="field" id="clipFeedback" placeholder="Tell the director what to change: stronger hooks, less jargon, more humor, different audience…"></textarea><button class="btn secondary" id="reviseClips" style="margin-top:9px">Revise clip plan</button><button class="btn ghost" id="downloadPlan" style="margin-top:9px">Download plan as .txt</button></div>
   </div>
-
-  <script>
-    // Ephemeral in-memory session state only (cleared on refresh/lock)
-    let SESSION_API_KEY = "";
-    let SESSION_PROVIDER = "openai";
-    let PROVIDER_SELECTION = "auto";
-    let DEMO_MODE = false;
-
-    let vaultFiles = safeLoad("learnwtf_vault", []);
-    let todoItems = safeLoad("learnwtf_todos", []);
-    let selectedVideoUrl = "";
-    let selectedVideoDuration = 0;
-    let currentReels = [];
-
-    const BRAND_SYSTEM_PROMPT = `
-You are the AI brain, forensic accountant, and social creative director for LearnWTF:
-financial education and entrepreneurial lifestyle founded by a forensic accountant with 25+ years
-of real-world experience spotting bad numbers, cash-flow traps, and sloppy assumptions.
-Keep her candid, punchy, straight-talking voice (casual terms like "stupid" or "ass" are fine when natural),
-while keeping all content clean enough to publish online across major social platforms.
-`;
-
-    function safeLoad(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-
-    function safeSave(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch {
-        // Ignore storage quota issues in restricted preview frames
-      }
-    }
-
-    function detectProviderFromKey(key) {
-      const k = (key || "").trim();
-      if (k.startsWith("AQ.") || k.startsWith("AIza")) return "gemini";
-      if (k.startsWith("sk-ant-")) return "anthropic";
-      if (k.startsWith("sk-")) return "openai";
-      return "openai";
-    }
-
-    function resolveProvider(choice, key) {
-      if (choice && choice !== "auto") return choice;
-      return detectProviderFromKey(key);
-    }
-
-    function unlockApp() {
-      const key = document.getElementById("sessionApiKeyInput").value.trim();
-      const choice = document.getElementById("providerSelect").value;
-      if (!key) {
-        document.getElementById("loginError").textContent = "Please enter an API key or click Test in Demo Mode.";
-        return;
-      }
-      DEMO_MODE = false;
-      SESSION_API_KEY = key;
-      PROVIDER_SELECTION = choice;
-      SESSION_PROVIDER = resolveProvider(choice, key);
-      enterStudio(`Provider: ${SESSION_PROVIDER.toUpperCase()}`);
-      document.getElementById("sessionApiKeyInput").value = "";
-    }
-
-    function unlockDemoMode() {
-      DEMO_MODE = true;
-      SESSION_API_KEY = "demo-session";
-      PROVIDER_SELECTION = "demo";
-      SESSION_PROVIDER = "demo";
-      enterStudio("DEMO MODE (Simulated AI)");
-    }
-
-    function enterStudio(label) {
-      document.getElementById("activeProviderLabel").textContent = label;
-      document.getElementById("loginError").textContent = "";
-      document.getElementById("loginGate").style.display = "none";
-      document.getElementById("appShell").style.display = "block";
-      try {
-        document.getElementById("founderEmailInput").value = localStorage.getItem("learnwtf_email") || "";
-      } catch {}
-      renderVault();
-      renderTodos();
-    }
-
-    function logoutSession() {
-      SESSION_API_KEY = "";
-      DEMO_MODE = false;
-      document.getElementById("appShell").style.display = "none";
-      document.getElementById("loginGate").style.display = "flex";
-    }
-
-    document.querySelectorAll("nav button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("nav button").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
-    });
-
-    function extractJsonString(text) {
-      const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
-      if (fenced) return fenced[1].trim();
-      const firstBrace = text.indexOf("{");
-      const lastBrace = text.lastIndexOf("}");
-      if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-        return text.slice(firstBrace, lastBrace + 1);
-      }
-      return text.trim();
-    }
-
-    function extractResponsesText(data) {
-      if (typeof data.output_text === "string" && data.output_text.trim()) {
-        return data.output_text;
-      }
-      if (!Array.isArray(data.output)) return "";
-      const chunks = [];
-      for (const item of data.output) {
-        if (item.type === "message" && Array.isArray(item.content)) {
-          for (const part of item.content) {
-            if (part.type === "output_text" && typeof part.text === "string") {
-              chunks.push(part.text);
-            } else if (typeof part.text === "string") {
-              chunks.push(part.text);
-            }
-          }
-        } else if (typeof item.text === "string") {
-          chunks.push(item.text);
-        }
-      }
-      return chunks.join("");
-    }
-
-    function demoResponse(userPrompt, jsonOutput) {
-      if (jsonOutput) {
-        if (userPrompt.includes("slug") && userPrompt.includes("summary")) {
-          return JSON.stringify({
-            slug: "forensic-cash-flow-audit-notes",
-            summary: "Highlights cash burn vs. accrued revenue and flags unverified receivables. Useful source material for straight-talk founder breakdowns."
-          });
-        }
-        if (userPrompt.includes("silenceRemovalNotes") && userPrompt.includes("reels")) {
-          const countMatch = userPrompt.match(/exactly\s+(\d+)\s+9:16/i);
-          const count = countMatch ? Math.min(10, Math.max(1, parseInt(countMatch[1], 10))) : 3;
-          const reels = Array.from({ length: count }, (_, i) => ({
-            index: i + 1,
-            title: `Cash Leak #${i + 1}: Stop Calling IOUs Revenue`,
-            startSec: i * 25 + 5,
-            endSec: i * 25 + 40,
-            viralityScore: 94 - i * 2,
-            viralityWhy: "Immediate forensic callout + high retention hook in the first 3 seconds.",
-            onScreenCaption: `REVENUE ≠ CASH IN THE BANK (#${i + 1})`,
-            socialCaption: "25+ years of forensic accounting taught me one brutal truth: paper profit won't make payroll.",
-            hashtags: ["#LearnWTF", "#ForensicAccounting", "#CashFlow"],
-            bestPostingTime: "Thu 12:00 PM EST"
-          }));
-          return JSON.stringify({
-            longFormTitle: "Forensic Cut — No Dead Air, Pure Numbers",
-            silenceRemovalNotes: "Removed pauses longer than 1.2s and tightened openings for immediate pacing.",
-            reels
-          });
-        }
-        if (userPrompt.includes("audienceGapAnalysis") && userPrompt.includes("whatToShootNext")) {
-          return JSON.stringify({
-            audienceGapAnalysis: "Your core viewers are hands-on operators and learners who stay longest when you show exact red flags rather than generic motivation.",
-            platforms: {
-              Facebook: ["3 balance-sheet myths keeping small businesses broke", "Comment 'AUDIT' for a 5-point cash check"],
-              Instagram: ["9:16 whiteboard callout on fake runway math", "Carousel: 4 signs your bookkeeper missed a red flag"],
-              YouTube: ["25 Years Forensic Accounting: Spotting Cooked Books Early", "Deep dive: Why growing fast still kills cash flow"],
-              LinkedIn: ["What a 25-year forensic CPA checks before backing an operator", "Accrual vs. cash reality check for founders"],
-              TikTok: ["POV: You ask for the cash flow statement and get excuses", "Stop celebrating top-line hype without checking margin"]
-            },
-            whatToShootNext: [
-              { hook: "Show me your net income and I'll show you where the cash went.", format: "60s 9:16 Direct-to-Camera", whyItHits: "Direct challenge drives saves and shares." },
-              { hook: "Three numbers that expose a bad deal in 90 seconds.", format: "90s Breakdown + Red/Black/White Chart", whyItHits: "Matches highest-retention forensic format." }
-            ]
-          });
-        }
-        return JSON.stringify({
-          title: "Tighter Forensic Hook",
-          onScreenCaption: "CHECK THE CASH FIRST",
-          socialCaption: "Updated hook with sharper punch and zero fluff.",
-          hashtags: ["#LearnWTF", "#ForensicFinance"],
-          bestPostingTime: "Wed 11:00 AM EST",
-          viralityScore: 95,
-          viralityWhy: "Tightened opening line increases completion rate."
-        });
-      }
-      return "LearnWTF Forensic Read: Look at cash conversion and verify every assumption on paper before trusting the story. (Running in Demo Mode — enter a live API key on login for model responses.)";
-    }
-
-    async function invokeSingleProvider(provider, apiKey, systemPrompt, finalPrompt, jsonOutput) {
-      if (provider === "openai") {
-        const headers = {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${apiKey}`
-        };
-        const textModels = ["gpt-6.2-sol", "gpt-6.1-terra", "gpt-6.2-astra", "gpt-6-luna"];
-        let lastErr = "OpenAI Responses API error";
-
-        for (const model of textModels) {
-          const res = await fetch("https://api.openai.com/v1/responses", {
-            method: "POST",
-            headers,
-            body: JSON.stringify({
-              model,
-              instructions: systemPrompt,
-              input: finalPrompt,
-              store: false,
-              ...(jsonOutput ? { text: { format: { type: "json_object" } } } : {})
-            })
-          });
-          const data = await res.json().catch(() => ({}));
-          if (res.ok) {
-            const out = extractResponsesText(data);
-            return jsonOutput ? extractJsonString(out) : out;
-          }
-          lastErr = `${data.error?.message || "OpenAI API error"} (HTTP ${res.status} on ${model})`;
-          if (res.status === 401 || res.status === 403) {
-            throw new Error(lastErr);
-          }
-        }
-        throw new Error(lastErr);
-      }
-
-      if (provider === "gemini") {
-        const headers = {
-          "Content-Type": "application/json",
-          "x-goog-api-key": apiKey
-        };
-
-        let candidateModels = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
-        try {
-          const listRes = await fetch("https://generativelanguage.googleapis.com/v1beta/models", { headers });
-          if (listRes.ok) {
-            const listData = await listRes.json();
-            const supported = (listData.models || [])
-              .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
-              .map((m) => (m.name || "").replace(/^models\//, ""))
-              .filter(Boolean);
-            const flashFirst = supported.filter((name) => name.includes("flash"));
-            const merged = [...flashFirst, ...supported, ...candidateModels];
-            candidateModels = merged.filter((m, idx) => m && merged.indexOf(m) === idx);
-          }
-        } catch {
-          // Keep candidate list if discovery is blocked
-        }
-
-        let lastErr = "Gemini API error";
-        for (const model of candidateModels) {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-          const res = await fetch(url, {
-            method: "POST",
-            headers,
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: systemPrompt }] },
-              contents: [{ role: "user", parts: [{ text: finalPrompt }] }],
-              ...(jsonOutput ? { generationConfig: { responseMimeType: "application/json" } } : {})
-            })
-          });
-          const data = await res.json().catch(() => ({}));
-          if (res.ok) {
-            const out = data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
-            return jsonOutput ? extractJsonString(out) : out;
-          }
-          lastErr = `${data.error?.message || "Gemini API error"} (HTTP ${res.status} on ${model})`;
-          if (res.status === 401 || res.status === 403) {
-            throw new Error(lastErr);
-          }
-        }
-        throw new Error(lastErr);
-      }
-
-      if (provider === "anthropic") {
-        const res = await fetch("https://api.anthropic.com/v1/messages", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-api-key": apiKey,
-            "anthropic-version": "2023-06-01",
-            "anthropic-dangerous-direct-browser-access": "true"
-          },
-          body: JSON.stringify({
-            model: "claude-sonnet-5-5",
-            max_tokens: 2048,
-            system: systemPrompt,
-            messages: [{ role: "user", content: finalPrompt }]
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(`${data.error?.message || "Claude API error"} (HTTP ${res.status})`);
-        const out = data.content?.map((c) => c.text || "").join("") || "";
-        return jsonOutput ? extractJsonString(out) : out;
-      }
-
-      throw new Error("Unsupported provider.");
-    }
-
-    async function callAIText(systemPrompt, userPrompt, jsonOutput = false) {
-      if (DEMO_MODE) {
-        return demoResponse(userPrompt, jsonOutput);
-      }
-
-      const finalPrompt = jsonOutput
-        ? `${userPrompt}\n\nRespond ONLY with valid JSON.`
-        : userPrompt;
-
-      const inferred = detectProviderFromKey(SESSION_API_KEY);
-      const order = [SESSION_PROVIDER, inferred, "openai", "gemini", "anthropic"].filter(
-        (p, i, arr) => p && arr.indexOf(p) === i
-      );
-
-      let lastErr = null;
-      for (const provider of order) {
-        try {
-          const result = await invokeSingleProvider(provider, SESSION_API_KEY, systemPrompt, finalPrompt, jsonOutput);
-          if (provider !== SESSION_PROVIDER) {
-            SESSION_PROVIDER = provider;
-            document.getElementById("activeProviderLabel").textContent = `Provider: ${provider.toUpperCase()}`;
-          }
-          return result;
-        } catch (err) {
-          lastErr = err;
-        }
-      }
-      throw lastErr || new Error("Unable to complete request with provided API key.");
-    }
-
-    // TAB 1: UPLOAD, CATEGORIZE BY FILE TYPE, AUTO-RENAME BY CONTENT, PREVIEW & KB CHAT
-    function detectCategory(filename) {
-      const ext = (filename.split(".").pop() || "").toLowerCase();
-      if (["mp4", "mov", "webm", "mkv", "avi"].includes(ext)) return "Video";
-      if (["mp3", "wav", "m4a"].includes(ext)) return "Audio";
-      if (["csv", "xlsx", "xls", "pdf", "doc", "docx", "txt", "md", "json"].includes(ext)) return "Documents & Spreadsheets";
-      if (["png", "jpg", "jpeg", "webp"].includes(ext)) return "Images";
-      return "Other";
-    }
-
-    async function handleVaultUpload() {
-      const input = document.getElementById("vaultFileInput");
-      if (!input.files.length) return;
-      const btn = document.getElementById("uploadBtn");
-      btn.textContent = "Analyzing & Renaming...";
-      btn.disabled = true;
-
-      try {
-        for (const file of Array.from(input.files)) {
-          const ext = file.name.includes(".") ? "." + file.name.split(".").pop().toLowerCase() : "";
-          const category = detectCategory(file.name);
-          let rawPreview = "";
-
-          if (file.type.startsWith("text/") || /\.(txt|md|csv|json)$/i.test(file.name)) {
-            rawPreview = (await file.text()).slice(0, 6000);
-          } else {
-            rawPreview = `Binary file (${category}) • Original name: ${file.name} • Size: ${Math.max(1, Math.round(file.size / 1024))} KB`;
-          }
-
-          const rawJson = await callAIText(
-            BRAND_SYSTEM_PROMPT,
-            `Rename this file based on its content/purpose and write a 2-sentence forensic summary.
-Return strict JSON: {"slug":"short-kebab-case-name","summary":"2-sentence summary"}
-File info/content:\n${rawPreview.slice(0, 2500)}`,
-            true
-          );
-          const parsed = JSON.parse(rawJson);
-          const cleanSlug = (parsed.slug || "learnwtf-doc").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "") || "learnwtf-doc";
-          const renamed = `${cleanSlug}${ext}`;
-
-          const record = {
-            id: "f_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-            originalName: file.name,
-            renamed,
-            category,
-            preview: rawPreview,
-            summary: parsed.summary || ""
-          };
-          vaultFiles.unshift(record);
-          todoItems.unshift({
-            id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
-            text: `Turn uploaded ${category} (${renamed}) into LearnWTF content`,
-            done: false,
-            source: "Upload"
-          });
-        }
-        safeSave("learnwtf_vault", vaultFiles);
-        saveTodoState();
-        renderVault();
-        renderTodos();
-        input.value = "";
-      } catch (err) {
-        alert("Upload error: " + err.message);
-      } finally {
-        btn.textContent = "Upload & Auto-Rename";
-        btn.disabled = false;
-      }
-    }
-
-    function renderVault() {
-      const grouped = {};
-      vaultFiles.forEach((f) => {
-        grouped[f.category] = grouped[f.category] || [];
-        grouped[f.category].push(f);
-      });
-      const el = document.getElementById("vaultGroups");
-      el.innerHTML = Object.keys(grouped).length
-        ? Object.entries(grouped)
-            .map(
-              ([cat, list]) => `
-            <div style="margin-bottom:14px;">
-              <div class="pill">${escapeHtml(cat)}</div>
-              ${list
-                .map(
-                  (f) =>
-                    `<div style="margin-top:6px;"><span class="file-link" data-preview-id="${escapeHtml(f.id)}">${escapeHtml(f.renamed)}</span> <span class="tag">(${escapeHtml(f.originalName)})</span></div>`
-                )
-                .join("")}
-            </div>`
-            )
-            .join("")
-        : '<div class="tag">No files uploaded yet.</div>';
-
-      el.querySelectorAll("[data-preview-id]").forEach((node) => {
-        node.addEventListener("click", () => previewVaultFile(node.dataset.previewId));
-      });
-    }
-
-    function previewVaultFile(id) {
-      const f = vaultFiles.find((x) => x.id === id);
-      if (!f) return;
-      document.getElementById("filePreviewBox").textContent =
-        `RENAMED: ${f.renamed}\nTYPE: ${f.category}\nSUMMARY: ${f.summary}\n\nCONTENT PREVIEW:\n${f.preview}`;
-    }
-
-    function getVaultSummary() {
-      return vaultFiles.map((f) => `${f.renamed} (${f.category}): ${f.summary}`).join(" | ");
-    }
-
-    async function sendVaultChat() {
-      const input = document.getElementById("chatInput");
-      const q = input.value.trim();
-      if (!q) return;
-      const btn = document.getElementById("chatBtn");
-      const box = document.getElementById("chatBox");
-      box.innerHTML += `<div class="msg user">${escapeHtml(q)}</div>`;
-      input.value = "";
-      btn.disabled = true;
-
-      const kb = vaultFiles
-        .slice(0, 8)
-        .map((f) => `FILE: ${f.renamed}\nSUMMARY: ${f.summary}\nEXCERPT: ${f.preview.slice(0, 1200)}`)
-        .join("\n---\n");
-
-      try {
-        const reply = await callAIText(
-          `${BRAND_SYSTEM_PROMPT}\nAnswer strictly grounded in the uploaded LearnWTF knowledge base below.`,
-          `KNOWLEDGE BASE:\n${kb || "No files uploaded yet."}\n\nQUESTION:\n${q}`
-        );
-        box.innerHTML += `<div class="msg ai">${escapeHtml(reply)}</div>`;
-        box.scrollTop = box.scrollHeight;
-      } catch (err) {
-        box.innerHTML += `<div class="msg ai">Error: ${escapeHtml(err.message)}</div>`;
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    // TAB 2: VIDEO SUITE
-    function onVideoSelected() {
-      const file = document.getElementById("videoInput").files[0];
-      if (!file) return;
-      if (selectedVideoUrl) URL.revokeObjectURL(selectedVideoUrl);
-      selectedVideoUrl = URL.createObjectURL(file);
-
-      const probe = document.createElement("video");
-      probe.preload = "metadata";
-      probe.src = selectedVideoUrl;
-      probe.onloadedmetadata = () => {
-        if (probe.duration > 7200) {
-          alert("Max video length is 2 hours (120 minutes).");
-          document.getElementById("videoInput").value = "";
-          return;
-        }
-        selectedVideoDuration = Math.round(probe.duration);
-        const mins = Math.round(selectedVideoDuration / 60);
-        const target = mins >= 60 ? 10 : mins >= 30 ? 5 : 3;
-        document.getElementById("videoMetaInfo").textContent =
-          `Loaded: ${file.name} (${mins} min ${selectedVideoDuration % 60}s) → Will generate ${target} 9:16 reels + cleaned long-form cut.`;
-      };
-    }
-
-    async function processVideoSuite() {
-      const file = document.getElementById("videoInput").files[0];
-      if (!file) return alert("Select a video file first (max 2 hours).");
-
-      const mins = selectedVideoDuration / 60;
-      const reelCount = mins >= 60 ? 10 : mins >= 30 ? 5 : 3;
-      const btn = document.getElementById("processVideoBtn");
-      btn.textContent = "Stripping Silences & Scoring Reels...";
-      btn.disabled = true;
-
-      try {
-        const rawJson = await callAIText(
-          BRAND_SYSTEM_PROMPT,
-          `A creator uploaded "${file.name}" (${Math.max(1, Math.round(mins))} minutes long, max 120 min).
-Vault context: ${getVaultSummary() || "Forensic accounting, bad books, cash flow traps"}
-Create a silence-trimmed long-form plan AND exactly ${reelCount} 9:16 short-form reels.
-Return strict JSON:
-{
-  "longFormTitle": "string",
-  "silenceRemovalNotes": "string",
-  "reels": [
-    {
-      "index": 1,
-      "title": "string",
-      "startSec": 15,
-      "endSec": 50,
-      "viralityScore": 91,
-      "viralityWhy": "string",
-      "onScreenCaption": "PUNCHY 9:16 BURNED CAPTION",
-      "socialCaption": "Full post caption",
-      "hashtags": ["#LearnWTF", "#ForensicAccounting"],
-      "bestPostingTime": "Tue 11:30 AM EST"
-    }
-  ]
-}`,
-          true
-        );
-        const plan = JSON.parse(rawJson);
-
-        const lf = document.getElementById("longFormBox");
-        lf.style.display = "block";
-        lf.innerHTML = `
-          <h3>Cleaned Long-Form Master: <span class="accent">${escapeHtml(plan.longFormTitle || file.name)}</span></h3>
-          <p class="tag">${escapeHtml(plan.silenceRemovalNotes || "Dead air and pauses flagged for removal.")}</p>
-          <video src="${selectedVideoUrl}" controls style="width:100%; max-height:300px; background:#000;"></video>
-          <div style="margin-top:8px;"><a class="file-link" href="${selectedVideoUrl}" download="learnwtf-longform-${escapeHtml(file.name)}">Download Long-Form Video</a></div>
-        `;
-
-        currentReels = (plan.reels || []).slice(0, reelCount);
-        renderReels();
-      } catch (err) {
-        alert("Video suite error: " + err.message);
-      } finally {
-        btn.textContent = "Analyze, Strip Silences & Build 9:16 Reels";
-        btn.disabled = false;
-      }
-    }
-
-    function renderReels() {
-      const grid = document.getElementById("reelsGrid");
-      grid.innerHTML = currentReels
-        .map(
-          (r, idx) => `
-          <div class="card">
-            <div class="pill">VIRALITY: ${escapeHtml(r.viralityScore)}/100</div>
-            <span class="tag">${escapeHtml(r.bestPostingTime || "")}</span>
-            <h3 style="margin-top:8px;">#${escapeHtml(r.index || idx + 1)}: ${escapeHtml(r.title)}</h3>
-            <div class="preview-916">
-              <video id="vid_${idx}" src="${selectedVideoUrl}#t=${Number(r.startSec) || 0},${Number(r.endSec) || 35}" controls muted playsinline></video>
-              <div class="caption-overlay">${escapeHtml(r.onScreenCaption || "")}</div>
-            </div>
-            <p style="font-size:13px;"><strong>Post Caption:</strong> ${escapeHtml(r.socialCaption || "")}</p>
-            <p class="tag">${(r.hashtags || []).map(escapeHtml).join(" ")}</p>
-            <p class="tag">${escapeHtml(r.viralityWhy || "")}</p>
-            <input type="text" id="reelEdit_${idx}" placeholder="Suggestion edit box (e.g., sharper hook, shorter caption)..." />
-            <div class="row-actions">
-              <button class="ghost" onclick="editReel(${idx})">Apply Edit</button>
-              <button class="primary" onclick="downloadReelPack(${idx})">Download 9:16 Clip + Captions</button>
-            </div>
-          </div>`
-        )
-        .join("");
-    }
-
-    async function editReel(idx) {
-      const note = document.getElementById(`reelEdit_${idx}`).value.trim();
-      if (!note) return;
-      try {
-        const updatedJson = await callAIText(
-          BRAND_SYSTEM_PROMPT,
-          `Revise this reel using the creator's suggestion. Return strict JSON with "title", "onScreenCaption", "socialCaption", "hashtags", "bestPostingTime", "viralityScore", "viralityWhy".
-Current Reel: ${JSON.stringify(currentReels[idx])}
-Creator Edit Suggestion: ${note}`,
-          true
-        );
-        currentReels[idx] = { ...currentReels[idx], ...JSON.parse(updatedJson) };
-        renderReels();
-      } catch (err) {
-        alert("Edit error: " + err.message);
-      }
-    }
-
-    function downloadReelPack(idx) {
-      const r = currentReels[idx];
-      if (!r) return;
-      const text = `${r.title}\nVirality: ${r.viralityScore}/100\nBest Time: ${r.bestPostingTime}\nTimestamps: ${r.startSec}s - ${r.endSec}s\nOn-Screen Caption: ${r.onScreenCaption}\n\nSocial Caption:\n${r.socialCaption}\n\nHashtags: ${(r.hashtags || []).join(" ")}`;
-      const blob = new Blob([text], { type: "text/plain" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `learnwtf-reel-${r.index || idx + 1}-9x16-kit.txt`;
-      a.click();
-    }
-
-    // TAB 3: CONTENT IDEAS + AUDIENCE GAP + WHAT TO SHOOT NEXT
-    async function generatePlatformStrategy() {
-      const btn = document.getElementById("strategyBtn");
-      btn.textContent = "Analyzing Audiences & Platforms...";
-      btn.disabled = true;
-
-      try {
-        const rawJson = await callAIText(
-          BRAND_SYSTEM_PROMPT,
-          `Generate platform-tailored content ideas and next-shoot recommendations for LearnWTF.
-Vault Library: ${getVaultSummary() || "Forensic audits, cash-flow manipulation, founder comp"}
-Suggested Target Audience: ${document.getElementById("suggestedAudience").value}
-Actual Target Audience (Analytics): ${document.getElementById("actualAnalytics").value}
-
-Return strict JSON:
-{
-  "audienceGapAnalysis": "string",
-  "platforms": {
-    "Facebook": ["idea 1", "idea 2"],
-    "Instagram": ["idea 1", "idea 2"],
-    "YouTube": ["idea 1", "idea 2"],
-    "LinkedIn": ["idea 1", "idea 2"],
-    "TikTok": ["idea 1", "idea 2"]
-  },
-  "whatToShootNext": [
-    { "hook": "string", "format": "string", "whyItHits": "string" }
-  ]
-}`,
-          true
-        );
-        const data = JSON.parse(rawJson);
-        document.getElementById("audienceGap").textContent = data.audienceGapAnalysis || "";
-        document.getElementById("shootNextList").innerHTML = (data.whatToShootNext || [])
-          .map(
-            (s) =>
-              `<div class="msg user"><strong>${escapeHtml(s.hook)}</strong> (${escapeHtml(s.format)})<br><span class="tag">${escapeHtml(s.whyItHits)}</span></div>`
-          )
-          .join("");
-
-        const ideasGrid = document.getElementById("platformIdeasGrid");
-        ideasGrid.innerHTML = Object.entries(data.platforms || {})
-          .map(
-            ([platform, ideas]) => `
-            <div class="card">
-              <h3><span class="accent">${escapeHtml(platform)}</span></h3>
-              ${(ideas || [])
-                .map(
-                  (idea) => `
-                  <div style="margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:8px;">
-                    <div style="font-size:14px;">${escapeHtml(idea)}</div>
-                    <button class="ghost" style="margin-top:6px;" data-todo-text="${escapeHtml(`[${platform}] ${idea}`)}">✓ Check into Weekly To-Do</button>
-                  </div>`
-                )
-                .join("")}
-            </div>`
-          )
-          .join("");
-
-        ideasGrid.querySelectorAll("[data-todo-text]").forEach((b) => {
-          b.addEventListener("click", () => checkIdeaToTodo(b.dataset.todoText));
-        });
-      } catch (err) {
-        alert("Strategy error: " + err.message);
-      } finally {
-        btn.textContent = "Generate Ideas & What to Shoot Next";
-        btn.disabled = false;
-      }
-    }
-
-    // TAB 4: MINI TO-DO LIST & WEEKLY EMAIL DIGEST
-    function checkIdeaToTodo(text) {
-      todoItems.unshift({
-        id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
-        text,
-        done: false,
-        source: "Checked Idea"
-      });
-      saveTodoState();
-      renderTodos();
-      document.getElementById("todoStatus").textContent = `Added to Weekly To-Do List: ${text}`;
-    }
-
-    function saveTodoState() {
-      safeSave("learnwtf_todos", todoItems);
-      try {
-        localStorage.setItem("learnwtf_email", document.getElementById("founderEmailInput").value.trim());
-      } catch {}
-    }
-
-    function renderTodos() {
-      const el = document.getElementById("todoList");
-      el.innerHTML = todoItems.length
-        ? todoItems
-            .map(
-              (t) => `
-              <div class="todo-item ${t.done ? "done" : ""}">
-                <input type="checkbox" ${t.done ? "checked" : ""} style="width:auto; margin:0;" data-toggle-id="${escapeHtml(t.id)}" />
-                <span><strong>[${escapeHtml(t.source)}]</strong> ${escapeHtml(t.text)}</span>
-              </div>`
-            )
-            .join("")
-        : '<div class="tag">No items yet. Upload files in Tab 1 or check ideas in Tab 3.</div>';
-
-      el.querySelectorAll("[data-toggle-id]").forEach((cb) => {
-        cb.addEventListener("change", () => toggleTodo(cb.dataset.toggleId));
-      });
-    }
-
-    function toggleTodo(id) {
-      const item = todoItems.find((x) => x.id === id);
-      if (item) item.done = !item.done;
-      saveTodoState();
-      renderTodos();
-    }
-
-    function buildWeeklyDigestText() {
-      const open = todoItems.filter((t) => !t.done);
-      return (
-        "LEARNWTF WEEKLY ACTION LIST\n===========================\n\n" +
-        (open.length
-          ? open.map((t, i) => `${i + 1}. [${t.source}] ${t.text}`).join("\n")
-          : "All tasks completed this week.")
-      );
-    }
-
-    function copyWeeklyDigest() {
-      const text = buildWeeklyDigestText();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
-      document.getElementById("todoStatus").textContent = "Weekly digest copied to clipboard.";
-    }
-
-    function emailWeeklyDigest() {
-      const email = document.getElementById("founderEmailInput").value.trim();
-      const subject = encodeURIComponent("LearnWTF Weekly Hit List");
-      const body = encodeURIComponent(buildWeeklyDigestText());
-      window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
-    }
-
-    // TAB 5: IMAGE GENERATION (GPT-IMAGE-2.6 FOR OPENAI + RED/BLACK/WHITE ASSET RENDERER)
-    function renderCanvasVisual(mode, concept, headline, subline) {
-      const canvas = document.createElement("canvas");
-      canvas.width = 1024;
-      canvas.height = 1024;
-      const ctx = canvas.getContext("2d");
-
-      ctx.fillStyle = "#070709";
-      ctx.fillRect(0, 0, 1024, 1024);
-
-      ctx.strokeStyle = "#e11d48";
-      ctx.lineWidth = 10;
-      ctx.strokeRect(36, 36, 952, 952);
-
-      ctx.fillStyle = "#e11d48";
-      ctx.fillRect(76, 76, 150, 64);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "900 36px Inter, system-ui, sans-serif";
-      ctx.fillText("WTF", 104, 121);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "700 22px Inter, system-ui, sans-serif";
-      ctx.fillText(`LEARNWTF • ${mode.replace("_", " ").toUpperCase()}`, 250, 116);
-
-      ctx.fillStyle = "#e11d48";
-      ctx.fillRect(76, 210, 12, 540);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "900 54px Inter, system-ui, sans-serif";
-      const words = (headline || concept || "CHECK THE NUMBERS").split(/\s+/);
-      let line = "";
-      let y = 265;
-      for (const w of words) {
-        const test = line ? `${line} ${w}` : w;
-        if (ctx.measureText(test).width > 820) {
-          ctx.fillText(line, 116, y);
-          line = w;
-          y += 66;
-        } else {
-          line = test;
-        }
-      }
-      if (line) {
-        ctx.fillText(line, 116, y);
-        y += 80;
-      }
-
-      ctx.fillStyle = "#e11d48";
-      ctx.font = "800 28px Inter, system-ui, sans-serif";
-      ctx.fillText("FORENSIC REALITY CHECK", 116, Math.max(y + 10, 560));
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "500 28px Inter, system-ui, sans-serif";
-      const subWords = (subline || concept).split(/\s+/);
-      let sLine = "";
-      let sy = Math.max(y + 52, 602);
-      for (const w of subWords) {
-        const test = sLine ? `${sLine} ${w}` : w;
-        if (ctx.measureText(test).width > 820) {
-          ctx.fillText(sLine, 116, sy);
-          sLine = w;
-          sy += 38;
-        } else {
-          sLine = test;
-        }
-      }
-      if (sLine) ctx.fillText(sLine, 116, sy);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "700 22px Inter, system-ui, sans-serif";
-      ctx.fillText("25+ YRS FORENSIC ACCOUNTING • NO FLUFF", 76, 936);
-
-      return canvas.toDataURL("image/png");
-    }
-
-    async function generateWtfVisual() {
-      const mode = document.getElementById("visualMode").value;
-      const concept = document.getElementById("visualPrompt").value.trim();
-      if (!concept) return alert("Enter a concept or brief first.");
-
-      const btn = document.getElementById("visualBtn");
-      btn.textContent = "Generating Red / Black / White Asset...";
-      btn.disabled = true;
-
-      const modeInstructions = {
-        meme: "Design a sharp, publishable social media meme for LearnWTF (25-year forensic accountant exposing bad business numbers). Bold high-contrast typography, stark black background, pure white text, high-emphasis crimson red accents.",
-        finance_graphic: "Design a clean, minimalist editorial finance concept illustration/diagram for LearnWTF. Strict three-color palette ONLY: jet black (#070709), pure white (#ffffff), and high-emphasis red (#e11d48).",
-        wtf_identifier: "Design a consistent, iconic 'WTF' brand identifier stamp/badge/emblem for LearnWTF. Bold geometric 'WTF' monogram, jet black background, pure white and high-emphasis crimson red (#e11d48) forensic audit stamp aesthetic.",
-        other: "Act as the creative director for LearnWTF and fulfill whatever custom visual request the user describes while honoring the brand's forensic finance & entrepreneurial voice and strict red, black, and white color palette."
-      };
-
-      const prompt = `${modeInstructions[mode]}
-Concept: ${concept}
-Brand Library Context: ${getVaultSummary().slice(0, 600)}
-STRICT COLOR RULE: Use ONLY red, black, and white.`;
-
-      try {
-        let imgUrl = "";
-        let usedOpenAiImage = false;
-
-        if (SESSION_PROVIDER === "openai" && !DEMO_MODE) {
-          const imageModels = ["gpt-image-2.6-flare", "gpt-image-2.6-sunburst", "gpt-image-2.6"];
-          for (const model of imageModels) {
-            const res = await fetch("https://api.openai.com/v1/images/generations", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${SESSION_API_KEY}`
-              },
-              body: JSON.stringify({
-                model,
-                prompt,
-                size: "1024x1024"
-              })
-            });
-            const data = await res.json().catch(() => ({}));
-            if (res.ok) {
-              imgUrl = data.data?.[0]?.b64_json
-                ? `data:image/png;base64,${data.data[0].b64_json}`
-                : data.data?.[0]?.url;
-              usedOpenAiImage = Boolean(imgUrl);
-              if (usedOpenAiImage) break;
-            }
-          }
-        }
-
-        if (!usedOpenAiImage) {
-          const copyJson = await callAIText(
-            BRAND_SYSTEM_PROMPT,
-            `Create a punchy visual headline (max 7 words) and short subline (max 14 words) for a ${mode} about: ${concept}.
-Return strict JSON: {"headline":"string","subline":"string"}`,
-            true
-          );
-          const parsed = JSON.parse(copyJson);
-          imgUrl = renderCanvasVisual(mode, concept, parsed.headline, parsed.subline);
-        }
-
-        document.getElementById("visualOutput").innerHTML = `
-          <img src="${imgUrl}" alt="LearnWTF Generated Visual" style="width:100%; border-radius:6px; border:2px solid var(--red);" />
-          <div style="margin-top:10px;"><a class="primary" style="text-decoration:none; display:inline-block;" href="${imgUrl}" download="learnwtf-${escapeHtml(mode)}.png">Download PNG</a></div>
-        `;
-      } catch (err) {
-        document.getElementById("visualOutput").textContent = "Error: " + err.message;
-      } finally {
-        btn.textContent = "Generate Red / Black / White Visual";
-        btn.disabled = false;
-      }
-    }
-
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&", "<": "<", ">": ">", '"': """, "'": "'" }[c]));
-    }
-  </script>
+  <div class="notice" style="margin-top:15px">Production note: the AI proposes edits and timestamps; it does not render finished reels, remove silence, or create downloadable 9:16 video files in this browser-only prototype. A real rendered export needs a video-processing engine such as FFmpeg.wasm and significant local memory for long source files.</div>
+ </section>
+
+ <section class="page" id="ideas">
+  <div class="eyebrow">Find the next conversation</div><div class="heading">Content radar.</div><p class="muted">Build ideas from your existing library, stated audience and any analytics you upload or paste. Live trend discovery and private account analytics require platform access; this version works from your own supplied data and AI reasoning.</p>
+  <div class="grid">
+   <div class="card c4"><h3>Audience & goals</h3><label class="label">Your intended audience</label><textarea class="field" id="targetAudience" placeholder="Who do you want to reach?"></textarea><label class="label">Actual audience / analytics notes</label><textarea class="field" id="actualAudience" placeholder="Age ranges, top locations, saves, watch time, comments, audience questions…"></textarea><label class="label">Primary goal</label><select class="field" id="contentGoal"><option>Grow reach and followers</option><option>Build trust and authority</option><option>Generate leads</option><option>Sell a product or service</option><option>Increase community engagement</option></select><button class="btn" id="generateIdeas" style="margin-top:13px;width:100%">Generate content opportunities</button></div>
+   <div class="card c8"><div class="row" style="justify-content:space-between"><h3>Platform opportunity board</h3><span class="tag">5 CHANNELS</span></div><div class="row" style="margin-bottom:12px"><span class="pill">FACEBOOK</span><span class="pill">INSTAGRAM</span><span class="pill">YOUTUBE</span><span class="pill">LINKEDIN</span><span class="pill">TIKTOK</span></div><div id="ideaResults" class="muted small">Generate a board of platform-specific ideas, hooks and what to shoot next.</div></div>
+  </div>
+ </section>
+
+ <section class="page" id="tasks">
+  <div class="eyebrow">Turn ideas into output</div><div class="heading">The action list.</div><p class="muted">A lightweight local task board. Uploads and checked content ideas can be turned into tasks. Weekly email reminders can be prepared in your mail app; a browser-only page cannot send itself a scheduled email while closed.</p>
+  <div class="grid">
+   <div class="card c5"><h3>Add a task</h3><input class="field" id="taskInput" placeholder="What needs to get done?"><div class="row" style="margin-top:9px"><select class="field" id="taskPriority" style="flex:1"><option>High</option><option selected>Normal</option><option>Low</option></select><button class="btn" id="addTask">Add task</button></div><label class="label">Weekly email recipient</label><input class="field" id="emailTo" type="email" placeholder="you@example.com"><button class="btn secondary" id="emailTasks" style="margin-top:10px;width:100%">Prepare weekly email</button><p class="muted small">Opens a pre-filled email draft using your device's mail handler. It does not send automatically.</p></div>
+   <div class="card c7"><div class="row" style="justify-content:space-between"><h3>This week's priorities</h3><span class="tag" id="taskCount">0 OPEN</span></div><div id="taskList"></div></div>
+  </div>
+ </section>
+
+ <section class="page" id="visuals">
+  <div class="eyebrow">Meme it. Teach it. Brand it.</div><div class="heading">The WTF lab.</div><p class="muted">Create shareable memes, finance explainers and branded social graphics using your library as creative context. Red, black and white only. Edgy, sharp and candid without hateful or explicit content.</p>
+  <div class="grid">
+   <div class="card c4"><h3>Creative brief</h3><label class="label">Format</label><select class="field" id="visualType"><option value="Meme">Meme</option><option value="Finance concept illustration">Finance concept illustration / graphic</option><option value="WTF brand social graphic">WTF brand social graphic</option></select><label class="label">Topic / message</label><textarea class="field" id="visualPrompt" placeholder="e.g. compound interest explained like your money finally got a job…"></textarea><label class="label">Aspect ratio</label><select class="field" id="visualRatio"><option value="1024x1024">Square — 1:1</option><option value="1024x1536">Portrait — 2:3</option><option value="1536x1024">Landscape — 3:2</option></select><button class="btn" id="generateImage" style="margin-top:13px;width:100%">Generate WTF visual</button></div>
+   <div class="card c8"><h3>Creative preview</h3><div id="imageOutput" class="drop" style="min-height:300px">Your generated artwork appears here.</div><div class="row" style="margin-top:10px"><button class="btn secondary" id="downloadImage" disabled>Download image</button><button class="btn ghost" id="imageCaption" disabled>Write caption + hashtags</button></div><div id="imageCopy" class="preview hidden" style="margin-top:10px"></div></div>
+  </div>
+ </section>
+ <div class="footer">learnwtf · Browser-first creator workspace · Keep your API key private. Never paste it into shared or public computers.</div>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let apiKey='', files=[], selectedFile=null, clipPlan='', imageData='', ideas=[], tasks=JSON.parse(localStorage.getItem('learnwtf_tasks')||'[]'), videoUrl='';
+const DB_NAME='learnwtf_local_v1';
+let db;
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id'});r.onsuccess=()=>{db=r.result;resolve(db)};r.onerror=()=>reject(r.error)})}
+function dbPut(v){return new Promise((res,rej)=>{const t=db.transaction('files','readwrite');t.objectStore('files').put(v);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+function dbAll(){return new Promise((res,rej)=>{const r=db.transaction('files').objectStore('files').getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function dbDelete(id){return new Promise((res,rej)=>{const t=db.transaction('files','readwrite');t.objectStore('files').delete(id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+function connect(){const k=$('apiKey').value.trim();if(!k){alert('Paste your OpenAI API key first.');return}apiKey=k;$('apiDot').classList.add('on');$('apiStatus').textContent='OpenAI key active · memory only';$('apiKey').value='';}
+function clearKey(){apiKey='';$('apiDot').classList.remove('on');$('apiStatus').textContent='API not connected';}
+$('connectBtn').onclick=connect;$('clearKeyBtn').onclick=clearKey;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
+async function openai(path,body,opts={}){if(!apiKey)throw Error('Connect your OpenAI API key first.');const headers={Authorization:'Bearer '+apiKey,...(opts.headers||{})};let res;if(opts.form){res=await fetch('https://api.openai.com/v1/'+path,{method:'POST',headers,body});}else{headers['Content-Type']='application/json';res=await fetch('https://api.openai.com/v1/'+path,{method:'POST',headers,body:JSON.stringify(body)});}const data=await res.json().catch(()=>({}));if(!res.ok)throw Error(data.error?.message||'OpenAI request failed ('+res.status+').');return data}
+async function ask(prompt,system='You are learnwtf, a sharp, strategic social media creative director. Be useful, candid, brand-safe and specific.'){const d=await openai('chat/completions',{model:'gpt-4o-mini',temperature:.7,messages:[{role:'system',content:system},{role:'user',content:prompt}]});return d.choices?.[0]?.message?.content||'No response returned.'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function ext(n){return (n.split('.').pop()||'').toLowerCase()}
+function kind(f){const e=ext(f.name);if(e==='pdf')return'PDF';if(e==='docx')return'DOCX';if(['txt','md','html','htm'].includes(e))return'TEXT';if(['csv','json','xlsx'].includes(e))return'DATA';if(['png','jpg','jpeg','webp'].includes(e))return'IMAGE';return'OTHER'}
+function contentName(text,name){const clean=(text||'').replace(/\s+/g,' ').trim();if(!clean)return name.replace(/\.[^.]+$/,'');return clean.split(/[.!?]/)[0].slice(0,65).replace(/[^\p{L}\p{N}\s-]/gu,'').trim()||name}
+async function extract(f){const e=ext(f.name);if(['txt','md','csv','json','html','htm'].includes(e))return await f.text();if(e==='pdf'){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;let out='';for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p);const c=await page.getTextContent();out+=c.items.map(x=>x.str).join(' ')+'\\n'}return out}if(e==='docx'){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js');const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});return r.value}return '[No text extraction for this file type. Original file is available locally.]'}
+function loadScript(src){return new Promise((res,rej)=>{if([...document.scripts].some(s=>s.src===src))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(Error('Could not load browser file reader. Check internet access.'));document.head.appendChild(s)})}
+async function addFiles(list){for(const f of list){try{const text=await extract(f),id=crypto.randomUUID(),item={id,originalName:f.name,name:contentName(text,f.name),type:kind(f),size:f.size,text,blob:f};files.push(item);await dbPut(item)}catch(e){alert('Could not read '+f.name+': '+e.message)}}renderFiles()}
+function renderFiles(){const filter=$('typeFilter').value;const shown=files.filter(f=>filter==='all'||f.type===filter);$('fileCount').textContent=files.length+' FILES';$('fileList').innerHTML=shown.map(f=>`<div class="file"><button class="name" data-open="${f.id}">${esc(f.name)}</button><span class="tag">${f.type}</span><button class="btn ghost" data-del="${f.id}">×</button></div>`).join('')||'<p class="muted small">No files in this category yet.</p>';document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>previewFile(b.dataset.open));document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{await dbDelete(b.dataset.del);files=files.filter(x=>x.id!==b.dataset.del);renderFiles()})}
+function previewFile(id){selectedFile=files.find(f=>f.id===id);$('filePreview').textContent=selectedFile?(selectedFile.text||'[No preview available]'):'Select a file.'}
+$('files').onchange=e=>addFiles(e.target.files);$('typeFilter').onchange=renderFiles;
+const drop=$('fileDrop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');addFiles(e.dataTransfer.files)};
+$('deleteAllBtn').onclick=async()=>{if(!confirm('Delete all files from this browser library?'))return;for(const f of files)await dbDelete(f.id);files=[];renderFiles();$('filePreview').textContent='Library cleared.'};
+$('renameAllBtn').onclick=async()=>{try{if(!files.length)return alert('Upload files first.');for(const f of files){if(!f.text||f.text.startsWith('[No text'))continue;f.name=(await ask('Give this file a concise descriptive filename based on its contents. Return only the filename without extension.\\n\\n'+f.text.slice(0,5000))).trim().replace(/[\\/:*?"<>|]/g,'').slice(0,80)||f.name;await dbPut(f)}renderFiles()}catch(e){alert(e.message)}};
+function addBubble(role,text){const d=document.createElement('div');d.className='bubble '+role;d.innerHTML='<small>'+(role==='user'?'YOU':'LEARNWTF ASSISTANT')+'</small>'+esc(text);$('chatLog').appendChild(d);$('chatLog').scrollTop=$('chatLog').scrollHeight}
+async function sendChat(){const q=$('chatInput').value.trim();if(!q)return;addBubble('user',q);$('chatInput').value='';$('sendChat').disabled=true;try{const context=files.filter(f=>f.text).map(f=>'FILE: '+f.name+'\\n'+f.text.slice(0,9000)).join('\\n\\n').slice(0,45000);const a=await ask('Use this knowledge base when relevant. If information is missing, say so.\\n\\nKNOWLEDGE BASE:\\n'+context+'\\n\\nUSER QUESTION:\\n'+q);addBubble('ai',a)}catch(e){addBubble('ai','Error: '+e.message)}finally{$('sendChat').disabled=false}}
+$('sendChat').onclick=sendChat;$('chatInput').onkeydown=e=>{if(e.key==='Enter')sendChat()};
+$('videoFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(f);$('videoPreview').src=videoUrl;$('videoPreview').classList.remove('hidden');$('videoMeta').textContent=f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB · '+( $('videoPreview').duration?$('videoPreview').duration.toFixed(0)+' sec':'Preview loaded')};
+$('videoPreview').onloadedmetadata=()=>{$('videoMeta').textContent=$('videoFile').files[0].name+' · '+($('videoFile').files[0].size/1048576).toFixed(1)+' MB · '+($('videoPreview').duration/60).toFixed(1)+' min'};
+function seconds(s){const n=Math.max(0,Math.round(s));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+async function makeClips(revision=''){const f=$('videoFile').files[0];if(!f)return alert('Choose a video first.');const duration=$('videoPreview').duration||0;if(duration>7200)return alert('This file is longer than two hours.');const mins=duration/60;const count=mins>=60?10:mins>=30?5:mins<15?3:4;$('makeClips').disabled=true;$('makeClips').innerHTML='<span class="spin"></span> Directing…';try{const prompt=`Create exactly ${count} strong short-form clip suggestions from this video. Video length: ${mins.toFixed(1)} minutes. Return valid JSON only: {"clips":[{"title":"","start_seconds":0,"end_seconds":45,"hook":"","caption":"","hashtags":["#"],"virality_score":80,"why_it_works":""}]}. Timecodes must fit the video. Aim for 20-60 sec clips, varied moments, strong hooks. Score is a directional creative estimate, not a prediction. Include a concise long-form improvement checklist after JSON only if schema supports? Do not add extra keys. Audience: ${$('videoAudience').value}. Direction: ${$('editDirection').value}. Transcript/notes: ${$('transcript').value.slice(0,18000)}. Revision request: ${revision}.`;const raw=await ask(prompt,'You are an expert short-form video editor and social strategist. Return strict JSON only.');const json=JSON.parse(raw.replace(/```json|```/g,'').trim());clipPlan=JSON.stringify(json,null,2);renderClips(json.clips||[])}catch(e){$('clipResults').textContent='Could not create clip plan: '+e.message+' — If the model returned non-JSON, try again.'}finally{$('makeClips').disabled=false;$('makeClips').textContent='Generate clip plan + captions'}}
+function renderClips(clips){$('clipCount').textContent=clips.length+' CLIPS';$('clipResults').innerHTML=clips.map((c,i)=>`<div class="clip"><div class="row" style="justify-content:space-between"><h4>${i+1}. ${esc(c.title)}</h4><span class="score">${esc(c.virality_score)}/100</span></div><span class="tag">${seconds(c.start_seconds)} – ${seconds(c.end_seconds)}</span><p><b>Hook:</b> ${esc(c.hook)}</p><p>${esc(c.caption)}</p><p class="muted small">${(c.hashtags||[]).map(esc).join(' ')}</p><p class="muted small">${esc(c.why_it_works)}</p><button class="btn ghost" data-taskclip="${i}">Add to action list</button></div>`).join('')||'No clips returned.';document.querySelectorAll('[data-taskclip]').forEach(b=>b.onclick=()=>{const c=clips[+b.dataset.taskclip];addTask('Edit clip: '+c.title,'High')})}
+$('makeClips').onclick=()=>makeClips();$('reviseClips').onclick=()=>{if(!clipPlan)return alert('Generate a clip plan first.');makeClips($('clipFeedback').value)};
+$('downloadPlan').onclick=()=>{if(!clipPlan)return alert('No plan yet.');download(new Blob([clipPlan],{type:'text/plain'}),'learnwtf-clip-plan.txt')};
+function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+$('generateIdeas').onclick=async()=>{if(!apiKey)return alert('Connect your API key first.');$('generateIdeas').disabled=true;$('ideaResults').textContent='Finding the next useful angle…';try{const kb=files.filter(f=>f.text).map(f=>f.name+': '+f.text.slice(0,2500)).join('\\n').slice(0,14000);const prompt=`Create 10 specific content ideas, distributed across Facebook, Instagram, YouTube, LinkedIn and TikTok. Ground in the content library and audience data below. Include platform, idea title, hook, suggested format, what to shoot next, and directional score /100. Flag any assumptions. Return JSON array only. Brand library: ${kb}. Intended audience: ${$('targetAudience').value}. Actual audience analytics supplied by user: ${$('actualAudience').value}. Goal: ${$('contentGoal').value}.`;const raw=await ask(prompt,'You are a social media strategist who develops original platform-native content. Return strict JSON array only.');ideas=JSON.parse(raw.replace(/```json|```/g,'').trim());renderIdeas()}catch(e){$('ideaResults').textContent='Could not generate ideas: '+e.message}finally{$('generateIdeas').disabled=false}};
+function renderIdeas(){$('ideaResults').innerHTML=ideas.map((x,i)=>`<div class="idea"><div class="row" style="justify-content:space-between"><h4>${esc(x.title)}</h4><span class="score">${esc(x.score)}/100</span></div><span class="pill">${esc(x.platform)}</span><p><b>Hook:</b> ${esc(x.hook)}</p><p>${esc(x.format||'')}</p><p><b>Shoot next:</b> ${esc(x.shoot_next||x.what_to_shoot_next||'')}</p><label class="row small"><input type="checkbox" data-idea="${i}"> Add to my action list</label></div>`).join('');document.querySelectorAll('[data-idea]').forEach(c=>c.onchange=()=>{if(c.checked){const x=ideas[+c.dataset.idea];addTask('Shoot: '+x.title,'Normal')}})}
+function saveTasks(){localStorage.setItem('learnwtf_tasks',JSON.stringify(tasks));renderTasks()}
+function addTask(t,p='Normal'){if(!t)return;tasks.unshift({id:crypto.randomUUID(),text:t,priority:p,done:false,created:new Date().toISOString()});saveTasks()}
+$('addTask').onclick=()=>{addTask($('taskInput').value.trim(),$('taskPriority').value);$('taskInput').value=''};
+function renderTasks(){const open=tasks.filter(t=>!t.done).length;$('taskCount').textContent=open+' OPEN';$('taskList').innerHTML=tasks.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-done="${t.id}" ${t.done?'checked':''}><div class="tasktext" style="flex:1"><b>${esc(t.text)}</b><div class="muted small">${esc(t.priority)} priority · ${new Date(t.created).toLocaleDateString()}</div></div><button class="btn ghost" data-remove="${t.id}">×</button></div>`).join('')||'<p class="muted small">No tasks yet. Add one or send ideas here.</p>';document.querySelectorAll('[data-done]').forEach(c=>c.onchange=()=>{const t=tasks.find(t=>t.id===c.dataset.done);t.done=c.checked;saveTasks()});document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{tasks=tasks.filter(t=>t.id!==b.dataset.remove);saveTasks()})}
+function weeklyEmail(){const to=$('emailTo').value.trim();if(!to)return alert('Enter your email address first.');const body='LEARNWTF — WEEKLY ACTION LIST\\n\\n'+tasks.filter(t=>!t.done).map(t=>'['+t.priority.toUpperCase()+'] '+t.text).join('\\n')+'\\n\\nCompleted: '+tasks.filter(t=>t.done).length+'\\n\\nSent from learnwtf.';location.href='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent('learnwtf weekly action list')+'&body='+encodeURIComponent(body)}
+$('emailTasks').onclick=weeklyEmail;
+$('generateImage').onclick=async()=>{const prompt=$('visualPrompt').value.trim();if(!prompt)return alert('Add a creative topic first.');if(!apiKey)return alert('Connect your OpenAI API key first.');$('generateImage').disabled=true;$('imageOutput').textContent='Creating artwork…';try{const kb=files.filter(f=>f.text).map(f=>f.text.slice(0,1200)).join('\\n').slice(0,7000);const full=`Create a polished ${$('visualType').value} for the learnwtf brand. Topic: ${prompt}. Reference brand knowledge: ${kb}. Art direction: bold, irreverent, intelligent, high contrast, editorial design. STRICT palette: black, white, vivid red only. Include a small consistent "learnwtf" wordmark/identifier in the lower edge. No green, gold, gradients outside red/black/white, no inappropriate imagery, no hateful content. Avoid tiny illegible text; prioritize a clear visual metaphor.`;const d=await openai('images/generations',{model:'gpt-image-1',prompt:full,size:$('visualRatio').value,quality:'medium',n:1});imageData=d.data?.[0]?.b64_json;if(!imageData)throw Error('No image data returned.');$('imageOutput').innerHTML='<img class="thumb" alt="Generated learnwtf graphic" src="data:image/png;base64,'+imageData+'">';$('downloadImage').disabled=false;$('imageCaption').disabled=false}catch(e){$('imageOutput').textContent='Image generation failed: '+e.message}finally{$('generateImage').disabled=false}};
+$('downloadImage').onclick=()=>{if(imageData)download(dataURLBlob('data:image/png;base64,'+imageData),'learnwtf-visual.png')};
+function dataURLBlob(u){const [meta,b64]=u.split(',');const bytes=atob(b64);const arr=new Uint8Array(bytes.length);for(let i=0;i<bytes.length;i++)arr[i]=bytes.charCodeAt(i);return new Blob([arr],{type:'image/png'})}
+$('imageCaption').onclick=async()=>{try{$('imageCopy').classList.remove('hidden');$('imageCopy').textContent=await ask('Write a social caption and 8 relevant hashtags for this learnwtf visual. Topic: '+$('visualPrompt').value)}catch(e){alert(e.message)}};
+(async()=>{try{await openDB();files=await dbAll();renderFiles()}catch(e){console.error(e)}renderTasks()})();
+window.addEventListener('beforeunload',()=>{clearKey();if(videoUrl)URL.revokeObjectURL(videoUrl)});
+</script>
 </body>
 </html>
