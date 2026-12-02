@@ -34,7 +34,7 @@
     }
     .login-card {
       width: 100%;
-      max-width: 480px;
+      max-width: 490px;
       background: var(--panel);
       border: 2px solid var(--red);
       border-radius: 8px;
@@ -200,17 +200,17 @@
         </div>
       </div>
       <p class="tag" style="line-height:1.5; margin-bottom:16px;">
-        Paste any Gemini (<code>AQ.</code> / <code>AIza</code>), OpenAI (<code>sk-</code>), or Claude (<code>sk-ant-</code>) API key. Auto-Detect routes it cleanly across all tabs.
+        Paste your OpenAI (<code>sk-...</code>), Gemini (<code>AQ.</code> / <code>AIza</code>), or Claude (<code>sk-ant-...</code>) API key. Auto-Detect routes it across all tabs.
       </p>
       <label class="tag">API Provider</label>
       <select id="providerSelect">
         <option value="auto">Auto-Detect from Key (Recommended)</option>
+        <option value="openai">OpenAI (Responses API / GPT-6.2)</option>
         <option value="gemini">Google Gemini (AQ. / AIza)</option>
-        <option value="openai">OpenAI (sk-...)</option>
-        <option value="anthropic">Anthropic (sk-ant-...)</option>
+        <option value="anthropic">Anthropic Claude (sk-ant-...)</option>
       </select>
       <label class="tag">API Key</label>
-      <input type="password" id="sessionApiKeyInput" placeholder="Paste AQ...., AIza..., sk-..., or sk-ant-... key..." autocomplete="off" />
+      <input type="password" id="sessionApiKeyInput" placeholder="Paste sk-..., AQ...., AIza..., or sk-ant-... key..." autocomplete="off" />
       <div class="row-actions">
         <button class="primary" style="flex:1;" onclick="unlockApp()">Enter LearnWTF Studio</button>
         <button class="ghost" onclick="unlockDemoMode()">Test in Demo Mode</button>
@@ -343,7 +343,7 @@
   <script>
     // Ephemeral in-memory session state only (cleared on refresh/lock)
     let SESSION_API_KEY = "";
-    let SESSION_PROVIDER = "gemini";
+    let SESSION_PROVIDER = "openai";
     let PROVIDER_SELECTION = "auto";
     let DEMO_MODE = false;
 
@@ -378,13 +378,12 @@ while keeping all content clean enough to publish online across major social pla
       }
     }
 
-    // Detects AQ. and AIza as Gemini, sk-ant- as Anthropic, and sk- as OpenAI
     function detectProviderFromKey(key) {
       const k = (key || "").trim();
       if (k.startsWith("AQ.") || k.startsWith("AIza")) return "gemini";
       if (k.startsWith("sk-ant-")) return "anthropic";
       if (k.startsWith("sk-")) return "openai";
-      return "gemini";
+      return "openai";
     }
 
     function resolveProvider(choice, key) {
@@ -454,6 +453,28 @@ while keeping all content clean enough to publish online across major social pla
       return text.trim();
     }
 
+    function extractResponsesText(data) {
+      if (typeof data.output_text === "string" && data.output_text.trim()) {
+        return data.output_text;
+      }
+      if (!Array.isArray(data.output)) return "";
+      const chunks = [];
+      for (const item of data.output) {
+        if (item.type === "message" && Array.isArray(item.content)) {
+          for (const part of item.content) {
+            if (part.type === "output_text" && typeof part.text === "string") {
+              chunks.push(part.text);
+            } else if (typeof part.text === "string") {
+              chunks.push(part.text);
+            }
+          }
+        } else if (typeof item.text === "string") {
+          chunks.push(item.text);
+        }
+      }
+      return chunks.join("");
+    }
+
     function demoResponse(userPrompt, jsonOutput) {
       if (jsonOutput) {
         if (userPrompt.includes("slug") && userPrompt.includes("summary")) {
@@ -509,18 +530,50 @@ while keeping all content clean enough to publish online across major social pla
           viralityWhy: "Tightened opening line increases completion rate."
         });
       }
-      return "LearnWTF Forensic Read: Look at cash conversion and verify every assumption on paper before trusting the story. (Running in Demo Mode — enter any API key on login for live model responses.)";
+      return "LearnWTF Forensic Read: Look at cash conversion and verify every assumption on paper before trusting the story. (Running in Demo Mode — enter a live API key on login for model responses.)";
     }
 
     async function invokeSingleProvider(provider, apiKey, systemPrompt, finalPrompt, jsonOutput) {
+      if (provider === "openai") {
+        const headers = {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${apiKey}`
+        };
+        const textModels = ["gpt-6.2-sol", "gpt-6.1-terra", "gpt-6.2-astra", "gpt-6-luna"];
+        let lastErr = "OpenAI Responses API error";
+
+        for (const model of textModels) {
+          const res = await fetch("https://api.openai.com/v1/responses", {
+            method: "POST",
+            headers,
+            body: JSON.stringify({
+              model,
+              instructions: systemPrompt,
+              input: finalPrompt,
+              store: false,
+              ...(jsonOutput ? { text: { format: { type: "json_object" } } } : {})
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            const out = extractResponsesText(data);
+            return jsonOutput ? extractJsonString(out) : out;
+          }
+          lastErr = `${data.error?.message || "OpenAI API error"} (HTTP ${res.status} on ${model})`;
+          if (res.status === 401 || res.status === 403) {
+            throw new Error(lastErr);
+          }
+        }
+        throw new Error(lastErr);
+      }
+
       if (provider === "gemini") {
         const headers = {
           "Content-Type": "application/json",
           "x-goog-api-key": apiKey
         };
 
-        // Discover active models for this key so deprecated/restricted model IDs do not cause a 404
-        let candidateModels = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"];
+        let candidateModels = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
         try {
           const listRes = await fetch("https://generativelanguage.googleapis.com/v1beta/models", { headers });
           if (listRes.ok) {
@@ -534,34 +587,29 @@ while keeping all content clean enough to publish online across major social pla
             candidateModels = merged.filter((m, idx) => m && merged.indexOf(m) === idx);
           }
         } catch {
-          // Fall back to static candidate list if /models discovery is blocked
+          // Keep candidate list if discovery is blocked
         }
 
-        const apiVersions = ["v1beta", "v1"];
-        let lastErr = "Gemini API error (HTTP 404)";
-
+        let lastErr = "Gemini API error";
         for (const model of candidateModels) {
-          for (const ver of apiVersions) {
-            const url = `https://generativelanguage.googleapis.com/${ver}/models/${encodeURIComponent(model)}:generateContent`;
-            const body = {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+          const res = await fetch(url, {
+            method: "POST",
+            headers,
+            body: JSON.stringify({
               systemInstruction: { parts: [{ text: systemPrompt }] },
               contents: [{ role: "user", parts: [{ text: finalPrompt }] }],
-              ...(jsonOutput && ver === "v1beta" ? { generationConfig: { responseMimeType: "application/json" } } : {})
-            };
-            const res = await fetch(url, {
-              method: "POST",
-              headers,
-              body: JSON.stringify(body)
-            });
-            const data = await res.json().catch(() => ({}));
-            if (res.ok) {
-              const out = data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
-              return jsonOutput ? extractJsonString(out) : out;
-            }
-            lastErr = `${data.error?.message || "Gemini API error"} (HTTP ${res.status} on ${ver}/${model})`;
-            if (res.status !== 404 && res.status !== 400) {
-              throw new Error(lastErr);
-            }
+              ...(jsonOutput ? { generationConfig: { responseMimeType: "application/json" } } : {})
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            const out = data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+            return jsonOutput ? extractJsonString(out) : out;
+          }
+          lastErr = `${data.error?.message || "Gemini API error"} (HTTP ${res.status} on ${model})`;
+          if (res.status === 401 || res.status === 403) {
+            throw new Error(lastErr);
           }
         }
         throw new Error(lastErr);
@@ -583,34 +631,15 @@ while keeping all content clean enough to publish online across major social pla
             messages: [{ role: "user", content: finalPrompt }]
           })
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error?.message || "Claude API error");
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(`${data.error?.message || "Claude API error"} (HTTP ${res.status})`);
         const out = data.content?.map((c) => c.text || "").join("") || "";
         return jsonOutput ? extractJsonString(out) : out;
       }
 
-      const res = await fetch("https://api.openai.com/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${apiKey}`
-        },
-        body: JSON.stringify({
-          model: "gpt-6.2-sol",
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: finalPrompt }
-          ],
-          ...(jsonOutput ? { response_format: { type: "json_object" } } : {})
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || "OpenAI API error");
-      const out = data.choices?.[0]?.message?.content || "";
-      return jsonOutput ? extractJsonString(out) : out;
+      throw new Error("Unsupported provider.");
     }
 
-    // Tries primary provider first, then automatically tries remaining providers if needed
     async function callAIText(systemPrompt, userPrompt, jsonOutput = false) {
       if (DEMO_MODE) {
         return demoResponse(userPrompt, jsonOutput);
@@ -621,7 +650,7 @@ while keeping all content clean enough to publish online across major social pla
         : userPrompt;
 
       const inferred = detectProviderFromKey(SESSION_API_KEY);
-      const order = [SESSION_PROVIDER, inferred, "gemini", "openai", "anthropic"].filter(
+      const order = [SESSION_PROVIDER, inferred, "openai", "gemini", "anthropic"].filter(
         (p, i, arr) => p && arr.indexOf(p) === i
       );
 
@@ -1056,7 +1085,7 @@ Return strict JSON:
       window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
     }
 
-    // TAB 5: IMAGE GENERATION (WORKS ACROSS ALL PROVIDERS + DEMO MODE)
+    // TAB 5: IMAGE GENERATION (GPT-IMAGE-2.6 FOR OPENAI + RED/BLACK/WHITE ASSET RENDERER)
     function renderCanvasVisual(mode, concept, headline, subline) {
       const canvas = document.createElement("canvas");
       canvas.width = 1024;
@@ -1157,24 +1186,28 @@ STRICT COLOR RULE: Use ONLY red, black, and white.`;
         let usedOpenAiImage = false;
 
         if (SESSION_PROVIDER === "openai" && !DEMO_MODE) {
-          const res = await fetch("https://api.openai.com/v1/images/generations", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Authorization": `Bearer ${SESSION_API_KEY}`
-            },
-            body: JSON.stringify({
-              model: "gpt-image-2.6",
-              prompt,
-              size: "1024x1024"
-            })
-          });
-          const data = await res.json();
-          if (res.ok) {
-            imgUrl = data.data?.[0]?.b64_json
-              ? `data:image/png;base64,${data.data[0].b64_json}`
-              : data.data?.[0]?.url;
-            usedOpenAiImage = Boolean(imgUrl);
+          const imageModels = ["gpt-image-2.6-flare", "gpt-image-2.6-sunburst", "gpt-image-2.6"];
+          for (const model of imageModels) {
+            const res = await fetch("https://api.openai.com/v1/images/generations", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${SESSION_API_KEY}`
+              },
+              body: JSON.stringify({
+                model,
+                prompt,
+                size: "1024x1024"
+              })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok) {
+              imgUrl = data.data?.[0]?.b64_json
+                ? `data:image/png;base64,${data.data[0].b64_json}`
+                : data.data?.[0]?.url;
+              usedOpenAiImage = Boolean(imgUrl);
+              if (usedOpenAiImage) break;
+            }
           }
         }
 
